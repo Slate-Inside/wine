@@ -1,4 +1,4 @@
-# Windows games and programs: what Raye says before the download
+# Windows games and programs: what Slate says before the download
 
 Three things live here. Two are data, one is the reader, and the whole
 point of all three is to say "no" **before** somebody waits forty
@@ -6,17 +6,17 @@ gigabytes to be told it.
 
 ```
 titles/00-upstream.titles   249 titles, generated: what publishers did
-titles/50-raye.titles       what Raye verified itself
+titles/50-slate.titles       what Slate verified itself
 profiles/*.profile          which download is which title
-raye-windows-titles         the reader the Store and the games space call
-REPLACES                    the one profile raye-base also has a file for
+slate-windows-titles         the reader the Store and the games space call
+REPLACES                    the one profile slate-base also has a file for
 ```
 
 ## The two columns that must not be confused
 
 | | says | written by |
 |---|---|---|
-| `state` | what **Raye** verified, on a real machine, on a day | a person, after playing it |
+| `state` | what **Slate** verified, on a real machine, on a day | a person, after playing it |
 | `upstream` | what the **publisher** did about Linux | the generator, from a dated list |
 
 `state` is one of five words: `works`, `offline-only`, `partial`,
@@ -44,7 +44,7 @@ and 67 + 22 titles have had it switched on by their publisher - but a
 module nobody ships is a module nobody runs.
 
 So `upstream = runtime-enabled` on 89 titles is a true statement about
-those publishers and says nothing about Raye. Their `state` is
+those publishers and says nothing about Slate. Their `state` is
 `untested`, and it would stay that way even on a machine with a GPU.
 
 What it would take is a decision, not a patch, and it belongs to the
@@ -66,31 +66,31 @@ Files are read from two folders, in this order, and **the last file that
 names a title wins**:
 
 ```
-/usr/share/raye/windows-titles/*.titles    shipped in the package
-/var/lib/raye/windows-titles/*.titles      dropped in later
+/usr/share/slate/windows-titles/*.titles    shipped in the package
+/var/lib/slate/windows-titles/*.titles      dropped in later
 ```
 
 inside each folder, in file-name order. So, lowest answer to highest:
 
 ```
 00-upstream.titles   generated, 249 titles, nothing but publishers
-50-raye.titles       verified here -- overrides the generated answer
+50-slate.titles       verified here -- overrides the generated answer
 /var/lib/.../70-*    anything dropped in later -- overrides both
 ```
 
 The numbers are the mechanism, not decoration. An anti-cheat changes
 side on a Tuesday; waiting for an image rebuild would mean telling
 people something false for a month. Dropping one file in
-`/var/lib/raye/windows-titles` changes the answer on the next read, and
+`/var/lib/slate/windows-titles` changes the answer on the next read, and
 a regenerated list can never bury a verdict somebody measured.
 
 ```
-raye-windows-titles                      every title
-raye-windows-titles roblox               one, in the session's language
-raye-windows-titles --state roblox       the word alone
-raye-windows-titles --json roblox        the record, with where it came from
-raye-windows-titles --file Setup.exe     which title a download is
-raye-windows-titles --where              the folders it read, in order
+slate-windows-titles                      every title
+slate-windows-titles roblox               one, in the session's language
+slate-windows-titles --state roblox       the word alone
+slate-windows-titles --json roblox        the record, with where it came from
+slate-windows-titles --file Setup.exe     which title a download is
+slate-windows-titles --where              the folders it read, in order
 ```
 
 Exit 0 when the title is known, **3 when it is not** - not knowing is
@@ -113,17 +113,17 @@ here needs to be understood.
 
 ⏳ **Two things are NOT done, and they are not mine to do:**
 
-1. `raye-run-windows` lives in raye-base and reads only
-   `/usr/share/raye/windows-profiles`. It ignores `title=` today, so a
+1. `slate-run-windows` lives in slate-base and reads only
+   `/usr/share/slate/windows-profiles`. It ignores `title=` today, so a
    double-clicked installer of a blocked game still opens a space and
    starts. The one-line change it needs is to read `title=`, ask
-   `raye-windows-titles --state`, and show `why_*` with a single "open
+   `slate-windows-titles --state`, and show `why_*` with a single "open
    anyway" button instead of running it. Until then this data answers
    the Store, not the double-click.
-2. `profiles/obs.profile` is **not installed by this package**: raye-base
+2. `profiles/obs.profile` is **not installed by this package**: slate-base
    already owns that path and dpkg refuses two packages over one file.
    See `REPLACES`. Adopting it is one line in
-   `raye-base/debian/raye-release-paths`.
+   `slate-base/debian/slate-release-paths`.
 
 ## Never
 

@@ -1,7 +1,7 @@
-Subject: dxgi: Duplicate outputs through rayecap
+Subject: dxgi: Duplicate outputs through slatecap
 
 DuplicateOutput and DuplicateOutput1 were not implemented. When the
-Windows layer provides rayecap.dll, hand them to it: its duplication
+Windows layer provides slatecap.dll, hand them to it: its duplication
 object only uses the public D3D11 interface of our device. Without it the
 old answer, DXGI_ERROR_UNSUPPORTED, stays.
 ---
@@ -15,16 +15,16 @@ index 8814f5c..e6ed406 100644
        return E_INVALIDARG;
 -    
 +
-+    // Raye's Windows layer answers screen duplication with the desktop's
++    // Slate's Windows layer answers screen duplication with the desktop's
 +    // screens, through the system share picker. The object it returns only
 +    // uses the public D3D11 interface of the device, so it works on ours.
-+    using PFN_RayeCaptureDuplicateOutput = HRESULT (WINAPI *)(
++    using PFN_SlateCaptureDuplicateOutput = HRESULT (WINAPI *)(
 +      IDXGIOutput*, IUnknown*, UINT, const int*, IDXGIOutputDuplication**);
 +
-+    static PFN_RayeCaptureDuplicateOutput s_duplicate = [] () -> PFN_RayeCaptureDuplicateOutput {
-+      HMODULE module = ::LoadLibraryA("rayecap.dll");
-+      return module ? reinterpret_cast<PFN_RayeCaptureDuplicateOutput>(
-+        reinterpret_cast<void*>(::GetProcAddress(module, "RayeCaptureDuplicateOutput"))) : nullptr;
++    static PFN_SlateCaptureDuplicateOutput s_duplicate = [] () -> PFN_SlateCaptureDuplicateOutput {
++      HMODULE module = ::LoadLibraryA("slatecap.dll");
++      return module ? reinterpret_cast<PFN_SlateCaptureDuplicateOutput>(
++        reinterpret_cast<void*>(::GetProcAddress(module, "SlateCaptureDuplicateOutput"))) : nullptr;
 +    } ();
 +
 +    if (s_duplicate) {

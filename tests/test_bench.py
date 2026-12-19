@@ -91,10 +91,10 @@ xwininfo: Window id: 0x3d1 (the root window) (has no name)
 class Guard(unittest.TestCase):
     def test_refuses_the_build_machine(self):
         self.assertIsNotNone(bench.refuse_here("claude-code", lambda p: False))
-        self.assertIsNotNone(bench.refuse_here("raye-test", lambda p: p == "/srv/raye"))
+        self.assertIsNotNone(bench.refuse_here("slate-test", lambda p: p == "/srv/slate"))
 
     def test_runs_in_the_test_vm(self):
-        self.assertIsNone(bench.refuse_here("raye-test", lambda p: False))
+        self.assertIsNone(bench.refuse_here("slate-test", lambda p: False))
 
 
 class Compare(unittest.TestCase):

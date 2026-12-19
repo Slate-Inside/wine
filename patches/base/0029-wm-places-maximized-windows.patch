@@ -1,7 +1,7 @@
 Subject: winex11: let the window manager place a window it maximized
 
 A caption-less program (FL Studio) that maximizes asks for the work area
-as its client rect; when the window manager decorates it anyway (Raye's
+as its client rect; when the window manager decorates it anyway (Slate's
 window rule gives FL Studio a title bar), KWin honoured that request on a
 screen without a top panel and put the frame's title bar above the
 screen, with its buttons out of reach. While the window manager has the

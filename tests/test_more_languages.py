@@ -16,7 +16,7 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 LANGUAGES = ["es", "de", "pt_BR", "it"]
 PATCH = ROOT / "patches" / "base" / "0028-names-in-more-languages.patch"
-CRASH = ["A program on your system has crashed, but Raye could not collect the details.",
+CRASH = ["A program on your system has crashed, but Slate could not collect the details.",
          "You can save these details to a file with the \\\"Save As\\\" button",
          "See what you can try</a>."]
 

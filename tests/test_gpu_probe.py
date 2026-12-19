@@ -1,4 +1,4 @@
-"""raye-wine-gpu: Direct3D on Vulkan only where DXVK can start.
+"""slate-wine-gpu: Direct3D on Vulkan only where DXVK can start.
 
 A Dell Latitude E5450 (Intel HD Graphics 5500, Mesa 26.0.8) reports
 Vulkan 1.3 but has no descriptor indexing: DXVK 3.1.1 found no adapter
@@ -16,12 +16,12 @@ import time
 import unittest
 
 HERE = pathlib.Path(__file__).resolve().parent
-TOOL = HERE.parent / "tools" / "raye-wine-gpu.c"
+TOOL = HERE.parent / "tools" / "slate-wine-gpu.c"
 FAKE = HERE / "samples" / "fake-vulkan" / "fake_vulkan.c"
 GPUS = HERE / "samples" / "gpus"
-BUILTIN = "RAYE_WINE_OVERRIDES='d3d8,d3d9,d3d10core,d3d11,dxgi,d3d12,d3d12core=b'"
-VULKAN = "RAYE_WINE_OVERRIDES=''"
-NVAPI = "RAYE_WINE_OVERRIDES='nvapi,nvapi64,nvofapi64=n'\nDXVK_ENABLE_NVAPI=1"
+BUILTIN = "SLATE_WINE_OVERRIDES='d3d8,d3d9,d3d10core,d3d11,dxgi,d3d12,d3d12core=b'"
+VULKAN = "SLATE_WINE_OVERRIDES=''"
+NVAPI = "SLATE_WINE_OVERRIDES='nvapi,nvapi64,nvofapi64=n'\nDXVK_ENABLE_NVAPI=1"
 
 
 @unittest.skipUnless(shutil.which("cc") and pathlib.Path("/usr/include/vulkan/vulkan.h").exists(),
@@ -31,7 +31,7 @@ class GpuProbeTest(unittest.TestCase):
     def setUpClass(cls):
         cls.dir = pathlib.Path(tempfile.mkdtemp())
         subprocess.run(["cc", "-shared", "-fPIC", "-o", str(cls.dir / "libvulkan.so.1"), str(FAKE)], check=True)
-        subprocess.run(["cc", "-O2", "-Wall", "-Werror", "-o", str(cls.dir / "raye-wine-gpu"), str(TOOL), "-ldl"],
+        subprocess.run(["cc", "-O2", "-Wall", "-Werror", "-o", str(cls.dir / "slate-wine-gpu"), str(TOOL), "-ldl"],
                        check=True)
 
     @classmethod
@@ -57,14 +57,14 @@ class GpuProbeTest(unittest.TestCase):
 
     def env(self, gpus, **more):
         env = {"PATH": "/usr/bin:/bin", "LD_LIBRARY_PATH": str(self.dir), "HOME": str(self.home),
-               "RAYE_WINE_GPU_ROOT": str(self.root), "RAYE_WINE_GPU_LOG": str(self.log)}
+               "SLATE_WINE_GPU_ROOT": str(self.root), "SLATE_WINE_GPU_LOG": str(self.log)}
         if gpus:
             env["FAKE_VK_SPEC"] = str(gpus if os.path.isabs(str(gpus)) else GPUS / gpus)
         env.update(more)
         return env
 
     def run_tool(self, gpus, *args, **more):
-        return subprocess.run([str(self.dir / "raye-wine-gpu"), *args], env=self.env(gpus, **more),
+        return subprocess.run([str(self.dir / "slate-wine-gpu"), *args], env=self.env(gpus, **more),
                               capture_output=True, text=True)
 
     def overrides(self, gpus, *args, **more):
@@ -89,7 +89,7 @@ class GpuProbeTest(unittest.TestCase):
             self.run_tool("intel-hd5500.txt", "--env")
         lines = self.journal()
         self.assertEqual(len(lines), 1, lines)
-        self.assertIn("Raye WinLayer: Intel(R) HD Graphics 5500 (BDW GT2) cannot run Direct3D on Vulkan", lines[0])
+        self.assertIn("Slate WinLayer: Intel(R) HD Graphics 5500 (BDW GT2) cannot run Direct3D on Vulkan", lines[0])
         self.assertIn("(it lacks descriptorIndexing), so Windows games draw with OpenGL", lines[0])
         self.assertNotIn("Wine", lines[0].replace("WinLayer", ""))
 
@@ -170,25 +170,25 @@ class GpuProbeTest(unittest.TestCase):
     # ---- the person's choice -----------------------------------------
 
     def test_a_choice_wins_over_the_probe(self):
-        conf = self.home / ".config/raye"
+        conf = self.home / ".config/slate"
         conf.mkdir(parents=True)
         system = self.home / "etc-windows.conf"
         space = self.home / "space"
         space.mkdir()
         # forced Vulkan on the HD 5500 (the person knows better), said once
-        self.assertEqual(self.overrides("intel-hd5500.txt", RAYE_WINDOWS_DIRECT3D="vulkan"), VULKAN)
+        self.assertEqual(self.overrides("intel-hd5500.txt", SLATE_WINDOWS_DIRECT3D="vulkan"), VULKAN)
         self.assertIn("This graphics card may not run it, so games may not start.", self.journal()[-1])
         system.write_text("debug=off\ndirect3d = opengl\n")
-        self.assertEqual(self.overrides("amd-rx6600.txt", RAYE_WINDOWS_CONF=str(system)), BUILTIN)
+        self.assertEqual(self.overrides("amd-rx6600.txt", SLATE_WINDOWS_CONF=str(system)), BUILTIN)
         (conf / "windows.conf").write_text("direct3d=vulkan\n")
-        self.assertEqual(self.overrides("intel-hd5500.txt", RAYE_WINDOWS_CONF=str(system)), VULKAN)
-        (space / ".raye-windows.conf").write_text("direct3d=opengl\n")
+        self.assertEqual(self.overrides("intel-hd5500.txt", SLATE_WINDOWS_CONF=str(system)), VULKAN)
+        (space / ".slate-windows.conf").write_text("direct3d=opengl\n")
         self.assertEqual(self.overrides("amd-rx6600.txt", "--space", str(space)), BUILTIN)
         self.assertIn("as set in the program's settings", self.journal()[-1])
-        self.assertEqual(self.overrides("amd-rx6600.txt", "--space", str(space), RAYE_WINDOWS_DIRECT3D="vulkan"),
+        self.assertEqual(self.overrides("amd-rx6600.txt", "--space", str(space), SLATE_WINDOWS_DIRECT3D="vulkan"),
                          VULKAN)
         # auto, or a word it does not know, leaves the probe's answer
-        (space / ".raye-windows.conf").write_text("direct3d=auto\n")
+        (space / ".slate-windows.conf").write_text("direct3d=auto\n")
         (conf / "windows.conf").write_text("direct3d=metal\n")
         self.assertEqual(self.overrides("intel-hd5500.txt", "--space", str(space)), BUILTIN)
 
@@ -197,14 +197,14 @@ class GpuProbeTest(unittest.TestCase):
         self.assertEqual((done.returncode, done.stdout.strip()), (1, "PROTON_USE_WINED3D=1"))
         shutil.rmtree(self.home / ".cache")    # another computer
         self.assertEqual(self.run_tool("amd-rx6600.txt", "--proton").stdout.strip(), "")
-        self.assertEqual(self.run_tool("intel-hd5500.txt", "--proton", RAYE_WINDOWS_DIRECT3D="vulkan").stdout.strip(),
+        self.assertEqual(self.run_tool("intel-hd5500.txt", "--proton", SLATE_WINDOWS_DIRECT3D="vulkan").stdout.strip(),
                          "")
 
     # ---- the kept answer ---------------------------------------------
 
     def test_the_answer_is_kept_until_the_driver_or_the_gpu_changes(self):
         self.assertEqual(self.overrides("intel-hd5500.txt"), BUILTIN)
-        self.assertTrue((self.home / ".cache/raye/winlayer-gpu").is_file())
+        self.assertTrue((self.home / ".cache/slate/winlayer-gpu").is_file())
         # kept: the same machine is not asked again, whatever the fake says
         self.assertEqual(self.overrides("amd-rx6600.txt"), BUILTIN)
         # a Mesa update replaces the driver library
@@ -227,7 +227,7 @@ class GpuProbeTest(unittest.TestCase):
     def test_a_verdict_of_the_older_probes_is_not_read_back(self):
         runtime = pathlib.Path(tempfile.mkdtemp(dir=self.dir))
         boot = pathlib.Path("/proc/sys/kernel/random/boot_id").read_text().strip()
-        for name in ("raye-wine-gpu", "raye-wine-gpu.2"):
+        for name in ("slate-wine-gpu", "slate-wine-gpu.2"):
             (runtime / name).write_text(f"{boot} 1 0\n")
         self.assertEqual(self.overrides("intel-hd5500.txt", XDG_RUNTIME_DIR=str(runtime)), BUILTIN)
 

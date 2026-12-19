@@ -46,11 +46,11 @@ static int guest(HWND host)
 
     wc.lpfnWndProc = child_proc;
     wc.hInstance = GetModuleHandleA(NULL);
-    wc.lpszClassName = "raye_guest";
+    wc.lpszClassName = "slate_guest";
     wc.hbrBackground = GetStockObject(WHITE_BRUSH);
     RegisterClassA(&wc);
     GetClientRect(host, &rc);
-    child = CreateWindowExA(0, "raye_guest", "", WS_CHILD | WS_VISIBLE,
+    child = CreateWindowExA(0, "slate_guest", "", WS_CHILD | WS_VISIBLE,
                             20, 20, rc.right - 40, rc.bottom - 40, host, NULL, wc.hInstance, NULL);
     if (!child) return 3;
     PostMessageA(host, WM_APP, 0, (LPARAM)child);
@@ -140,10 +140,10 @@ int main(int argc, char **argv)
 
     wc.lpfnWndProc = host_proc;
     wc.hInstance = GetModuleHandleA(NULL);
-    wc.lpszClassName = "raye_host";
+    wc.lpszClassName = "slate_host";
     wc.hbrBackground = GetStockObject(GRAY_BRUSH);
     RegisterClassA(&wc);
-    host = CreateWindowExA(0, "raye_host", "Child focus check", WS_OVERLAPPEDWINDOW | WS_VISIBLE,
+    host = CreateWindowExA(0, "slate_host", "Child focus check", WS_OVERLAPPEDWINDOW | WS_VISIBLE,
                            100, 100, 500, 360, NULL, NULL, wc.hInstance, NULL);
     SetForegroundWindow(host);
     SetFocus(host);

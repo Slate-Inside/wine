@@ -16,7 +16,7 @@ set -u
 bin=$1; shift
 here=$(cd "$(dirname "$0")" && pwd)
 export XDG_RUNTIME_DIR=/run/user/$(id -u)
-export WINEPREFIX=${WINEPREFIX:-$HOME/.local/share/raye/audio-test-$(basename "$(dirname "$bin")")}
+export WINEPREFIX=${WINEPREFIX:-$HOME/.local/share/slate/audio-test-$(basename "$(dirname "$bin")")}
 export WINEDEBUG=${WINEDEBUG:--all} WINEDLLOVERRIDES="mscoree,mshtml=" DISPLAY=
 unset WAYLAND_DISPLAY
 

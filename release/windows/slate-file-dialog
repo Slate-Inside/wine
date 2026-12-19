@@ -1,10 +1,10 @@
 #!/usr/bin/python3 -I
 # SPDX-License-Identifier: GPL-3.0-or-later
 """The file dialog a Windows program gets when it asks for a file or a
-folder: Raye's File Explorer chooser through the desktop portal, in place
+folder: Slate's File Explorer chooser through the desktop portal, in place
 of the one the layer draws. comdlg32 calls this and waits.
 
-    raye-file-dialog --mode open|open-multiple|save|folder --out FILE
+    slate-file-dialog --mode open|open-multiple|save|folder --out FILE
                      [--title T] [--dir D] [--name N] [--parent XID]
                      [--filter 'Text files|*.txt;*.log']... [--filter-index N]
 
@@ -112,7 +112,7 @@ def parse(argv):
 def main(argv):
     opts = parse(argv)
     if opts is None:
-        print("usage: raye-file-dialog --mode open|open-multiple|save|folder --out FILE ...", file=sys.stderr)
+        print("usage: slate-file-dialog --mode open|open-multiple|save|folder --out FILE ...", file=sys.stderr)
         return 2
     if not os.environ.get("DISPLAY") and not os.environ.get("WAYLAND_DISPLAY"):
         return 3

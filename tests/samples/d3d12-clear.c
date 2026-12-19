@@ -1,6 +1,6 @@
 /*
  * Direct3D 12 test: a swap chain cleared to a colour that slowly moves
- * between Raye night and Raye violet. The title names the adapter.
+ * between Slate night and Slate grey. The title names the adapter.
  * d3d12-clear.exe 10 closes by itself after 10 seconds.
  */
 #define COBJMACROS
@@ -121,7 +121,7 @@ int main(int argc, char **argv)
             DispatchMessageW(&msg);
         }
         if (end && GetTickCount() > end) break;
-        /* #0e0a17 to #7b3cff */
+        /* #0c0c0c to #666b77 */
         colour[0] = (0x0e + t * (0x7b - 0x0e)) / 255.0f;
         colour[1] = (0x0a + t * (0x3c - 0x0a)) / 255.0f;
         colour[2] = (0x17 + t * (0xff - 0x17)) / 255.0f;

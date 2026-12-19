@@ -31,7 +31,7 @@ index 779e92f..3d3d2cc 100644
 +extern HRESULT WINAPI winegstreamer_enum_video_capture(WCHAR ***names, WCHAR ***links, UINT32 *count);
 +extern HRESULT WINAPI winegstreamer_create_video_capture_source(const WCHAR *link, IMFMediaSource **source);
 +
-+static const GUID KSCATEGORY_VIDEO_CAMERA = {0xe5323777, 0xf976, 0x4f5b, {0x9b, 0x55, 0xb9, 0x46, 0x99, 0xc4, 0x6e, 0x44}};
++static const GUID KSCATEGORY_VIDEO_CAMERA = {0xe5323777, 0xf976, 0x4f5b, {0x6f, 0x73, 0x7b, 0x46, 0x99, 0xc4, 0x6e, 0x44}};
 +
 +static HRESULT video_capture_create_object(IMFAttributes *attributes, void *user_context, IUnknown **obj)
 +{
@@ -306,7 +306,7 @@ index 0000000..fc1f2ee
 +/*
 + * Video capture media source
 + *
-+ * Copyright 2026 Raye Linux
++ * Copyright 2026 SlateOS
 + *
 + * This library is free software; you can redistribute it and/or
 + * modify it under the terms of the GNU Lesser General Public
@@ -1236,7 +1236,7 @@ index 0000000..875c669
 +/*
 + * Video capture devices, read with GStreamer
 + *
-+ * Copyright 2026 Raye Linux
++ * Copyright 2026 SlateOS
 + *
 + * This library is free software; you can redistribute it and/or
 + * modify it under the terms of the GNU Lesser General Public

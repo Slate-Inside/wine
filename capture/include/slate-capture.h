@@ -3,7 +3,7 @@
  * through the ScreenCast portal and PipeWire.
  *
  * The Windows layer loads this library on first use (dlopen) from win32u
- * (GDI reads of the desktop) and from rayecap (DXGI duplication). Both end
+ * (GDI reads of the desktop) and from slatecap (DXGI duplication). Both end
  * up in the same copy of the library, so a program sees one share picker
  * for all its capture calls, and the choice is remembered for that program
  * with a portal restore token.
@@ -17,8 +17,8 @@
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
 
-#ifndef RAYE_CAPTURE_H
-#define RAYE_CAPTURE_H
+#ifndef SLATE_CAPTURE_H
+#define SLATE_CAPTURE_H
 
 #include <stdint.h>
 

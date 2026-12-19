@@ -5,7 +5,7 @@ python3 -I -B -m unittest discover -s tests        # 139 checks, ~12 s, no Wine 
 ```
 
 Run by `build.sh` before it builds anything, and by
-`/srv/raye/iso/tools/raye-tests --repo wine`.
+`/srv/slate/iso/tools/slate-tests --repo wine`.
 
 | file | checks | about |
 |---|---|---|
@@ -15,11 +15,11 @@ Run by `build.sh` before it builds anything, and by
 | `test_names.py` | 12 | the upstream name never reaching a user |
 | `test_i18n.py` | 19 | the French of everything this repository ships: the rename table, the 255 per-title answers, and the strings a patch ADDS |
 | `test_packaging.py` | 6 | the build tree gets what the packaging reaches for, and no dpkg conflict |
-| `test_fonts.py` | 12 | font names programs ask for map to fonts Raye ships; MS Sans Serif to Tahoma |
+| `test_fonts.py` | 12 | font names programs ask for map to fonts Slate ships; MS Sans Serif to Tahoma |
 | `test_package.py` | 25 | Store packages (.msix, .appx, bundles): what runs, what is refused, safe unpacking |
 | `test_proton_parity.py` | 4 | WINE_LARGE_ADDRESS_AWARE gives 32-bit programs 4 GB |
 | `test_file_dialog.py` | 30 | Open, Save and folder dialogs go to the desktop's own dialog; when the old one stays |
-| `test_gpu_probe.py` | 13 | raye-wine-gpu: Direct3D on Vulkan only where DXVK 3.1 can start (every feature and extension it requires), Direct3D 12 only where VKD3D-Proton 3.1 can; the HD 5500, AMD, NVIDIA, hybrid laptops and no Vulkan as made-up GPUs (samples/gpus); the person's choice, Proton, the kept answer and the one log line |
+| `test_gpu_probe.py` | 13 | slate-wine-gpu: Direct3D on Vulkan only where DXVK 3.1 can start (every feature and extension it requires), Direct3D 12 only where VKD3D-Proton 3.1 can; the HD 5500, AMD, NVIDIA, hybrid laptops and no Vulkan as made-up GPUs (samples/gpus); the person's choice, Proton, the kept answer and the one log line |
 | `test_camera.py` | 15 | cameras in Media Foundation (from GStreamer, the formats they give, 32-bit entries), the qcap fixes, the probe |
 
 ## The gaps, named
@@ -30,11 +30,11 @@ a failure would look like if it happened.
 
 **Not covered at all**
 
-- **`tools/raye-wine-gpu.c` on real GPUs.** `test_gpu_probe.py` plays the
+- **`tools/slate-wine-gpu.c` on real GPUs.** `test_gpu_probe.py` plays the
   GPUs through a made-up Vulkan loader; what a real driver answers is
   only checked in the test VM. A wrong answer either way shows: DXVK
   finds no adapter and the game does not start, or a GPU that could run
-  Vulkan draws with OpenGL (`journalctl -t raye-winlayer` says which).
+  Vulkan draws with OpenGL (`journalctl -t slate-winlayer` says which).
 - **`capture/`.** `capture/tests/test-logic.c` exists and runs, but only
   inside the package build (`override_dh_auto_test`). A broken share
   picker means programs that read the screen get a black rectangle.
@@ -82,7 +82,7 @@ a failure would look like if it happened.
 
 **Covered, but by a copy of the thing rather than the thing**
 
-- `test_profiles.py` reimplements `raye-run-windows`' `sed` expression
+- `test_profiles.py` reimplements `slate-run-windows`' `sed` expression
   instead of running the runner, which lives in another repository. If
   the runner changes how it parses a profile, every test here still
   passes and every profile silently stops being read. The reimplementation
@@ -94,7 +94,7 @@ a failure would look like if it happened.
 
 **Not a gap in the tests, a gap in the layer**
 
-- `raye-run-windows` ignores `title=`, so double-clicking the installer
+- `slate-run-windows` ignores `title=`, so double-clicking the installer
   of a game its anti-cheat blocks still opens a space and starts it. The
   per-title answer reaches the Store, not the double-click, until that
-  one line is added in raye-base. See `../release/windows/README.md`.
+  one line is added in slate-base. See `../release/windows/README.md`.

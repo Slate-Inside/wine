@@ -3,7 +3,7 @@
 """Checks the packages a build made before anything ships them.
 
     check-debs.py out/*.deb
-    check-debs.py --against old/raye-wine_11.21-1~raye3_amd64.deb out/*.deb
+    check-debs.py --against old/slate-wine_11.21-1~slate3_amd64.deb out/*.deb
 
 Every package must stay under MAX_BYTES: the apt archive is mirrored on
 GitHub Pages, which refuses any file of 100 MB or more. No path may be in

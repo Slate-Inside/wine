@@ -3,8 +3,8 @@
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
 
-#ifndef RAYE_CAPTURE_SESSION_H
-#define RAYE_CAPTURE_SESSION_H
+#ifndef SLATE_CAPTURE_SESSION_H
+#define SLATE_CAPTURE_SESSION_H
 
 #include <pthread.h>
 #include <stdint.h>

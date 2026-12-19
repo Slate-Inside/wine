@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-"""MIDI with nothing plugged in (audio/0010): Raye's synth is the first MIDI
+"""MIDI with nothing plugged in (audio/0010): Slate's synth is the first MIDI
 output, like the synth Windows ships, and starts when a program opens it.
 
     python3 -I -B -m unittest discover -s tests
@@ -27,9 +27,9 @@ class BuiltInSynth(unittest.TestCase):
 
     def test_name_and_starter(self):
         text = added()
-        self.assertIn('synth_name[] = "Raye Synth"', text)
-        # the program raye-base ships for it
-        self.assertIn('synth_starter[] = "/usr/libexec/raye-synth"', text)
+        self.assertIn('synth_name[] = "Slate Synth"', text)
+        # the program slate-base ships for it
+        self.assertIn('synth_starter[] = "/usr/libexec/slate-synth"', text)
         self.assertNotRegex(text, r'"[^"]*\b(Wine|WINE|FluidSynth|FLUID)\b[^"]*"')
 
     def test_listed_first_and_started_on_open(self):

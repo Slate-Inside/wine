@@ -1,8 +1,8 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-"""raye-wine comes in parts, each small enough for the archive mirrors.
+"""slate-wine comes in parts, each small enough for the archive mirrors.
 
 GitHub Pages carries a copy of the apt archive and refuses any file of
-100 MB or more; raye-wine in one piece was 238 MB. The parts have to stay
+100 MB or more; slate-wine in one piece was 238 MB. The parts have to stay
 under the limit, hold between them exactly what the single package held,
 and move together on every update.
 """
@@ -17,9 +17,9 @@ import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-PARTS = ["raye-wine-i386", "raye-wine-mono", "raye-wine-gecko",
-         "raye-wine-gecko-i386", "raye-wine-extras"]
-LAST_SINGLE = "11.21-1~raye3"
+PARTS = ["slate-wine-i386", "slate-wine-mono", "slate-wine-gecko",
+         "slate-wine-gecko-i386", "slate-wine-extras"]
+LAST_SINGLE = "11.21-1~slate3"
 
 spec = importlib.util.spec_from_file_location("check_debs", ROOT / "tools" / "check-debs.py")
 check_debs = importlib.util.module_from_spec(spec)
@@ -94,7 +94,7 @@ def fake_deb(folder, package, files):
 
 class TheControlFile(unittest.TestCase):
     def test_the_core_pulls_every_part_at_its_own_version(self):
-        depends = stanzas()["raye-wine"]["Depends"]
+        depends = stanzas()["slate-wine"]["Depends"]
         for part in PARTS:
             self.assertIn("%s (= ${binary:Version})" % part, depends)
 
@@ -102,8 +102,8 @@ class TheControlFile(unittest.TestCase):
         pkgs = stanzas()
         for part in PARTS:
             for f in ("Breaks", "Replaces"):
-                m = re.search(r"raye-wine \(<< ([^)]+)\)", pkgs[part].get(f, ""))
-                self.assertTrue(m, "%s has no %s on the single raye-wine" % (part, f))
+                m = re.search(r"slate-wine \(<< ([^)]+)\)", pkgs[part].get(f, ""))
+                self.assertTrue(m, "%s has no %s on the single slate-wine" % (part, f))
                 self.assertTrue(newer(m.group(1), LAST_SINGLE))
                 self.assertFalse(newer(m.group(1), version()))
 
@@ -119,7 +119,7 @@ class TheInstallFiles(unittest.TestCase):
 
     def test_no_path_is_dealt_to_two_packages(self):
         seen = {}
-        for package in ["raye-wine"] + PARTS:
+        for package in ["slate-wine"] + PARTS:
             for line in self.lines(package):
                 self.assertNotIn(line, seen)
                 seen[line] = package
@@ -170,7 +170,7 @@ class TheBuiltPackages(unittest.TestCase):
 
     def built(self):
         v = version()
-        debs = sorted(str(p) for p in (ROOT / "out").glob("raye-wine*_%s_*.deb" % v))
+        debs = sorted(str(p) for p in (ROOT / "out").glob("slate-wine*_%s_*.deb" % v))
         if not debs:
             self.skipTest("no %s packages in out/ yet" % v)
         return debs
@@ -179,9 +179,9 @@ class TheBuiltPackages(unittest.TestCase):
         self.assertEqual(check_debs.check(self.built()), [])
 
     def test_they_hold_the_files_of_the_single_package(self):
-        old = os.environ.get("RAYE_WINE_SINGLE_DEB")
+        old = os.environ.get("SLATE_WINE_SINGLE_DEB")
         if not old or not os.path.isfile(old):
-            self.skipTest("RAYE_WINE_SINGLE_DEB does not name the %s package" % LAST_SINGLE)
+            self.skipTest("SLATE_WINE_SINGLE_DEB does not name the %s package" % LAST_SINGLE)
         self.assertEqual(check_debs.check(self.built(), against=old), [])
 
 

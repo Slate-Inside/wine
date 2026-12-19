@@ -1,6 +1,6 @@
 #!/bin/sh
-# Builds raye-wine: the Wine release named in UPSTREAM with the Raye
-# patches on top, installed in /opt/raye-wine so it never meets another
+# Builds slate-wine: the Wine release named in UPSTREAM with the Slate
+# patches on top, installed in /opt/slate-wine so it never meets another
 # Wine on the system. Runs in a resolute system that has git and the build
 # dependencies of debian/control (a chroot is fine).
 #
@@ -35,7 +35,7 @@ url=$(upstream url)
 sum=$(upstream sha256)
 [ -n "$version" ] && [ -n "$url" ] && [ -n "$sum" ] || die "UPSTREAM is incomplete"
 tarball=$cache/${url##*/}
-tree=$work/raye-wine-$version
+tree=$work/slate-wine-$version
 
 # patch files of one folder, in series order
 series() {
@@ -103,7 +103,7 @@ prepare_dxvk() {
 
 case ${1:-} in
     --check)
-        WORK=$(mktemp -d) && work=$WORK && tree=$work/raye-wine-$version
+        WORK=$(mktemp -d) && work=$WORK && tree=$work/slate-wine-$version
         trap 'rm -rf "$work"' EXIT
         prepare
         if [ -d "$cache/dxvk-$(sh "$here/tools/fetch-third-party.sh" --version dxvk-src)" ]; then
@@ -127,10 +127,10 @@ cp "$here/third-party/sources.txt" "$tree/third-party/"
 cp -a "$cache" "$tree/third-party/cache"
 prepare_dxvk
 
-say "building raye-wine with $jobs jobs"
+say "building slate-wine with $jobs jobs"
 (cd "$tree" && DEB_BUILD_OPTIONS="parallel=$jobs ${DEB_BUILD_OPTIONS:-}" dpkg-buildpackage -b -us -uc)
 mkdir -p "$out"
 deb_version=$(dpkg-parsechangelog -l "$here/debian/changelog" -S Version)
-mv "$work"/raye-wine*_"$deb_version"_*.deb "$work"/raye-wine_*.buildinfo "$work"/raye-wine_*.changes "$out"/ 2>/dev/null || true
-python3 -I -B "$here/tools/check-debs.py" "$out"/raye-wine*_"$deb_version"_*.deb || die "a package is too big or files went missing"
-say "done: $(ls "$out"/raye-wine*_"$deb_version"_*.deb)"
+mv "$work"/slate-wine*_"$deb_version"_*.deb "$work"/slate-wine_*.buildinfo "$work"/slate-wine_*.changes "$out"/ 2>/dev/null || true
+python3 -I -B "$here/tools/check-debs.py" "$out"/slate-wine*_"$deb_version"_*.deb || die "a package is too big or files went missing"
+say "done: $(ls "$out"/slate-wine*_"$deb_version"_*.deb)"

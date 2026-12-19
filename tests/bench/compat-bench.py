@@ -3,13 +3,13 @@
 """Opens the Windows programs of programs.tsv with a build of the layer and
 says, for each one, whether its window came up.
 
-    compat-bench.py run --label before [--wine /opt/raye-wine] [--out DIR] [--only ID,ID]
+    compat-bench.py run --label before [--wine /opt/slate-wine] [--out DIR] [--only ID,ID]
     compat-bench.py pin                      # print the hash of "first" rows
     compat-bench.py compare A.json B.json    # Markdown table, A against B
 
 It runs in the test VM, never on the build machine: the files are vendor
 downloads, and a Windows program has no business running where the
-sources and the signing keys live. It refuses when /srv/raye is there.
+sources and the signing keys live. It refuses when /srv/slate is there.
 
 Each run gets a fresh space (WINEPREFIX) and its own X server (Xvfb), so
 nothing on the desktop of the VM is touched and two runs never share
@@ -40,7 +40,7 @@ FIELDS = ("id", "arch", "kind", "url", "sha256", "hash", "args", "run", "window"
 KINDS = {"exe", "zip", "installer", "msi"}
 CRASH_TITLES = re.compile(r"^Program Error")
 CRASH_LOG = re.compile(r"Unhandled (exception|page fault)|wine: Unhandled")
-AGENT = "raye-compat-bench/1"
+AGENT = "slate-compat-bench/1"
 
 
 def read_list(path=LIST):
@@ -61,7 +61,7 @@ def read_list(path=LIST):
 def refuse_here(hostname=None, exists=os.path.exists):
     """Why this machine must not run the bench, or None."""
     hostname = hostname or socket.gethostname()
-    if hostname == "claude-code" or exists("/srv/raye"):
+    if hostname == "claude-code" or exists("/srv/slate"):
         return "this is the build machine: run the bench in the test VM"
     return None
 
@@ -292,11 +292,11 @@ def cmd_pin(a):
 def main(argv=None):
     p = argparse.ArgumentParser(prog="compat-bench")
     sub = p.add_subparsers(dest="cmd", required=True)
-    cache = os.path.expanduser("~/.cache/raye-compat-bench")
+    cache = os.path.expanduser("~/.cache/slate-compat-bench")
     r = sub.add_parser("run")
     r.add_argument("--label", required=True)
-    r.add_argument("--wine", default="/opt/raye-wine")
-    r.add_argument("--out", default=os.path.expanduser("~/raye-compat-bench"))
+    r.add_argument("--wine", default="/opt/slate-wine")
+    r.add_argument("--out", default=os.path.expanduser("~/slate-compat-bench"))
     r.add_argument("--cache", default=cache)
     r.add_argument("--only")
     s = sub.add_parser("pin")

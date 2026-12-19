@@ -98,12 +98,12 @@ diff --git a/po/es.po b/po/es.po
  #: dlls/cryptui/cryptui.rc:316
  msgid ""
 -"Wine can automatically select the certificate store, or you can specify a "
-+"Raye can automatically select the certificate store, or you can specify a "
++"Slate can automatically select the certificate store, or you can specify a "
  "location for the certificates."
  msgstr ""
 -"Wine puede seleccionar el almacén de certificados automáticamente, o puedes "
 -"seleccionar una ubicación para los certificados."
-+"Raye puede seleccionar automáticamente el almacén de certificados, o puedes "
++"Slate puede seleccionar automáticamente el almacén de certificados, o puedes "
 +"especificar una ubicación para los certificados."
  
  #: dlls/cryptui/cryptui.rc:318
@@ -179,8 +179,8 @@ diff --git a/po/es.po b/po/es.po
  #: dlls/shell32/shell32.rc:331
 -msgid "Wine was brought to you by:"
 -msgstr "Wine es posible gracias a:"
-+msgid "Windows programs in Raye exist thanks to:"
-+msgstr "Los programas de Windows existen en Raye gracias a:"
++msgid "Windows programs in Slate exist thanks to:"
++msgstr "Los programas de Windows existen en Slate gracias a:"
  
  #: dlls/shell32/shell32.rc:336
  msgid "Run"
@@ -189,13 +189,13 @@ diff --git a/po/es.po b/po/es.po
  #: dlls/shell32/shell32.rc:340
  msgid ""
 -"Type the name of a program, folder, document, or Internet resource, and Wine "
-+"Type the name of a program, folder, document, or Internet resource, and Raye "
++"Type the name of a program, folder, document, or Internet resource, and Slate "
  "will open it for you."
  msgstr ""
 -"Introduzca el nombre de un programa, carpeta, documento o recurso de "
 -"Internet, y Wine lo abrirá para usted."
 +"Escribe el nombre de un programa, carpeta, documento o recurso de Internet y "
-+"Raye lo abrirá."
++"Slate lo abrirá."
  
  #: dlls/shell32/shell32.rc:341
  msgid "&Open:"
@@ -419,14 +419,14 @@ diff --git a/po/es.po b/po/es.po
  msgid ""
  "Dynamic Link Libraries can be specified individually to be either builtin "
 -"(provided by Wine) or native (taken from Windows or provided by the "
-+"(provided by Raye) or native (taken from Windows or provided by the "
++"(provided by Slate) or native (taken from Windows or provided by the "
  "application)."
  msgstr ""
 -"Se puede seleccionar cada Librería de Enlace Dinámico (DLL) para que sea "
 -"interna (proporcionada por Wine) o bien nativa (obtenida de Windows o "
 -"proporcionada por la aplicación)."
 +"Las bibliotecas de vínculos dinámicos se pueden especificar individualmente "
-+"como integradas (proporcionadas por Raye) o nativas (tomadas de Windows o "
++"como integradas (proporcionadas por Slate) o nativas (tomadas de Windows o "
 +"proporcionadas por la aplicación)."
  
  #: programs/winecfg/winecfg.rc:200
@@ -437,8 +437,8 @@ diff --git a/po/es.po b/po/es.po
  #: programs/winecfg/winecfg.rc:215
 -msgid "&Builtin (Wine)"
 -msgstr "&Interna (Wine)"
-+msgid "&Builtin (Raye)"
-+msgstr "&Integrada (Raye)"
++msgid "&Builtin (Slate)"
++msgstr "&Integrada (Slate)"
  
  #: programs/winecfg/winecfg.rc:216
  msgid "&Native (Windows)"
@@ -502,13 +502,13 @@ diff --git a/po/es.po b/po/es.po
 -"Wine. Quizá quieras verificar en <a href=\"https://appdb.winehq.org\">Base "
 -"de Aplicaciones</a> consejos sobre cómo ejecutar esta aplicación."
 +"This can be caused by a problem in the program, or by a part of Windows that "
-+"Raye does not provide yet. <a href=\""
-+"https://rayelinux.com/en/windows-programs/#missing\">See what you can "
++"Slate does not provide yet. <a href=\""
++"https://slateos.invalid/en/windows-programs/#missing\">See what you can "
 +"try</a>."
 +msgstr ""
-+"Puede deberse a un problema del programa o a una parte de Windows que Raye "
++"Puede deberse a un problema del programa o a una parte de Windows que Slate "
 +"todavía no proporciona. <a href=\""
-+"https://rayelinux.com/en/windows-programs/#missing\">Mira qué puedes "
++"https://slateos.invalid/en/windows-programs/#missing\">Mira qué puedes "
 +"probar</a>."
  
  #: programs/winedbg/winedbg.rc:63
@@ -536,11 +536,11 @@ diff --git a/po/es.po b/po/es.po
  msgid ""
 -"A program on your system has crashed, but WineDbg was unable to attach to "
 -"the process to obtain a backtrace."
-+"A program on your system has crashed, but Raye could not collect the details."
++"A program on your system has crashed, but Slate could not collect the details."
  msgstr ""
 -"Un programa en su sistema se ha bloqueado, pero WineDbg no pudo conectarse "
 -"al proceso para obtener un seguimiento de trazas."
-+"Un programa del sistema se bloqueó, pero Raye no pudo recopilar los detalles."
++"Un programa del sistema se bloqueó, pero Slate no pudo recopilar los detalles."
  
  #: programs/winedbg/winedbg.rc:41
  msgid "(unidentified)"
@@ -726,12 +726,12 @@ diff --git a/po/de.po b/po/de.po
  #: dlls/cryptui/cryptui.rc:316
  msgid ""
 -"Wine can automatically select the certificate store, or you can specify a "
-+"Raye can automatically select the certificate store, or you can specify a "
++"Slate can automatically select the certificate store, or you can specify a "
  "location for the certificates."
  msgstr ""
 -"Wine kann automatisch einen Zertifikatsspeicher wählen, oder Sie wählen "
 -"einen aus."
-+"Raye kann den Zertifikatspeicher automatisch auswählen, oder Sie können "
++"Slate kann den Zertifikatspeicher automatisch auswählen, oder Sie können "
 +"einen Speicherort für die Zertifikate angeben."
  
  #: dlls/cryptui/cryptui.rc:318
@@ -806,8 +806,8 @@ diff --git a/po/de.po b/po/de.po
  #: dlls/shell32/shell32.rc:331
 -msgid "Wine was brought to you by:"
 -msgstr "Wine wurde für Sie gekeltert von:"
-+msgid "Windows programs in Raye exist thanks to:"
-+msgstr "Windows-Programme gibt es in Raye dank:"
++msgid "Windows programs in Slate exist thanks to:"
++msgstr "Windows-Programme gibt es in Slate dank:"
  
  #: dlls/shell32/shell32.rc:336
  msgid "Run"
@@ -816,13 +816,13 @@ diff --git a/po/de.po b/po/de.po
  #: dlls/shell32/shell32.rc:340
  msgid ""
 -"Type the name of a program, folder, document, or Internet resource, and Wine "
-+"Type the name of a program, folder, document, or Internet resource, and Raye "
++"Type the name of a program, folder, document, or Internet resource, and Slate "
  "will open it for you."
  msgstr ""
 -"Geben sie den Namen eines Programms, eines Ordners, eines Dokuments oder "
 -"einer Internet-Ressource ein, und Wine wird es für Sie öffnen."
 +"Geben Sie den Namen eines Programms, Ordners, Dokuments oder einer "
-+"Internetressource an, und Raye öffnet es für Sie."
++"Internetressource an, und Slate öffnet es für Sie."
  
  #: dlls/shell32/shell32.rc:341
  msgid "&Open:"
@@ -1045,13 +1045,13 @@ diff --git a/po/de.po b/po/de.po
  msgid ""
  "Dynamic Link Libraries can be specified individually to be either builtin "
 -"(provided by Wine) or native (taken from Windows or provided by the "
-+"(provided by Raye) or native (taken from Windows or provided by the "
++"(provided by Slate) or native (taken from Windows or provided by the "
  "application)."
  msgstr ""
 -"DLLs (Dynamic Link Libraries) können einzeln eingestellt werden, entweder "
 -"Builtin (gestellt durch Wine) oder Native (von Windows oder durch die "
 -"Anwendung gestellt)."
-+"Dynamische Bibliotheken (DLLs) können einzeln als integriert (von Raye "
++"Dynamische Bibliotheken (DLLs) können einzeln als integriert (von Slate "
 +"bereitgestellt) oder nativ (aus Windows übernommen oder von der Anwendung "
 +"bereitgestellt) festgelegt werden."
  
@@ -1063,8 +1063,8 @@ diff --git a/po/de.po b/po/de.po
  #: programs/winecfg/winecfg.rc:215
 -msgid "&Builtin (Wine)"
 -msgstr "&Builtin (Wine)"
-+msgid "&Builtin (Raye)"
-+msgstr "&Integriert (Raye)"
++msgid "&Builtin (Slate)"
++msgstr "&Integriert (Slate)"
  
  #: programs/winecfg/winecfg.rc:216
  msgid "&Native (Windows)"
@@ -1126,13 +1126,13 @@ diff --git a/po/de.po b/po/de.po
 -"können in der <a href=\"https://appdb.winehq.org\">Anwendungsdatenbank</a> "
 -"Tipps zum Ausführen der Anwendung einholen."
 +"This can be caused by a problem in the program, or by a part of Windows that "
-+"Raye does not provide yet. <a href=\""
-+"https://rayelinux.com/en/windows-programs/#missing\">See what you can "
++"Slate does not provide yet. <a href=\""
++"https://slateos.invalid/en/windows-programs/#missing\">See what you can "
 +"try</a>."
 +msgstr ""
 +"Ursache kann ein Problem im Programm sein oder ein Teil von Windows, den "
-+"Raye noch nicht bereitstellt. <a href=\""
-+"https://rayelinux.com/en/windows-programs/#missing\">Lösungsvorschläge "
++"Slate noch nicht bereitstellt. <a href=\""
++"https://slateos.invalid/en/windows-programs/#missing\">Lösungsvorschläge "
 +"anzeigen</a>."
  
  #: programs/winedbg/winedbg.rc:63
@@ -1161,11 +1161,11 @@ diff --git a/po/de.po b/po/de.po
  msgid ""
 -"A program on your system has crashed, but WineDbg was unable to attach to "
 -"the process to obtain a backtrace."
-+"A program on your system has crashed, but Raye could not collect the details."
++"A program on your system has crashed, but Slate could not collect the details."
  msgstr ""
 -"Ein Programm auf Ihrem System ist abgestürzt, aber WineDbg konnte nicht an "
 -"den Prozess anknüpfen, um eine Backtrace zu erstellen."
-+"Ein Programm auf Ihrem System ist abgestürzt, aber Raye konnte die Details "
++"Ein Programm auf Ihrem System ist abgestürzt, aber Slate konnte die Details "
 +"nicht erfassen."
  
  #: programs/winedbg/winedbg.rc:41
@@ -1350,12 +1350,12 @@ diff --git a/po/pt_BR.po b/po/pt_BR.po
  #: dlls/cryptui/cryptui.rc:316
  msgid ""
 -"Wine can automatically select the certificate store, or you can specify a "
-+"Raye can automatically select the certificate store, or you can specify a "
++"Slate can automatically select the certificate store, or you can specify a "
  "location for the certificates."
  msgstr ""
 -"O Wine pode automaticamente selecionar o conjunto de certificados ou você "
 -"pode especificar a localização para os certificados."
-+"O Raye pode selecionar automaticamente o repositório de certificados, ou "
++"O Slate pode selecionar automaticamente o repositório de certificados, ou "
 +"você pode especificar um local para os certificados."
  
  #: dlls/cryptui/cryptui.rc:318
@@ -1431,8 +1431,8 @@ diff --git a/po/pt_BR.po b/po/pt_BR.po
  #: dlls/shell32/shell32.rc:331
 -msgid "Wine was brought to you by:"
 -msgstr "Wine foi disponibilizado por:"
-+msgid "Windows programs in Raye exist thanks to:"
-+msgstr "Os programas do Windows existem no Raye graças a:"
++msgid "Windows programs in Slate exist thanks to:"
++msgstr "Os programas do Windows existem no Slate graças a:"
  
  #: dlls/shell32/shell32.rc:336
  msgid "Run"
@@ -1441,13 +1441,13 @@ diff --git a/po/pt_BR.po b/po/pt_BR.po
  #: dlls/shell32/shell32.rc:340
  msgid ""
 -"Type the name of a program, folder, document, or Internet resource, and Wine "
-+"Type the name of a program, folder, document, or Internet resource, and Raye "
++"Type the name of a program, folder, document, or Internet resource, and Slate "
  "will open it for you."
  msgstr ""
 -"Digite o nome do programa, pasta, documento ou endereço de Internet que o "
 -"Wine irá abri-lo."
 +"Digite o nome de um programa, pasta, documento ou recurso da Internet, e o "
-+"Raye o abrirá para você."
++"Slate o abrirá para você."
  
  #: dlls/shell32/shell32.rc:341
  msgid "&Open:"
@@ -1670,13 +1670,13 @@ diff --git a/po/pt_BR.po b/po/pt_BR.po
  msgid ""
  "Dynamic Link Libraries can be specified individually to be either builtin "
 -"(provided by Wine) or native (taken from Windows or provided by the "
-+"(provided by Raye) or native (taken from Windows or provided by the "
++"(provided by Slate) or native (taken from Windows or provided by the "
  "application)."
  msgstr ""
 -"As bibliotecas dinâmicas podem ser especificadas individualmente como "
 -"embutidas (fornecidas pelo Wine) ou nativas (tiradas do Windows ou "
 +"As bibliotecas de vínculo dinâmico podem ser especificadas individualmente "
-+"como internas (fornecidas pelo Raye) ou nativas (obtidas do Windows ou "
++"como internas (fornecidas pelo Slate) ou nativas (obtidas do Windows ou "
  "fornecidas pelo aplicativo)."
  
  #: programs/winecfg/winecfg.rc:200
@@ -1686,8 +1686,8 @@ diff --git a/po/pt_BR.po b/po/pt_BR.po
  #: programs/winecfg/winecfg.rc:215
 -msgid "&Builtin (Wine)"
 -msgstr "&Embutida (Wine)"
-+msgid "&Builtin (Raye)"
-+msgstr "&Interna (Raye)"
++msgid "&Builtin (Slate)"
++msgstr "&Interna (Slate)"
  
  #: programs/winecfg/winecfg.rc:216
  msgid "&Native (Windows)"
@@ -1749,13 +1749,13 @@ diff --git a/po/pt_BR.po b/po/pt_BR.po
 -"visitar o <a href=\"https://appdb.winehq.org\">Banco de Dados de Aplicativos "
 -"</a> para dicas de como rodar este aplicativo."
 +"This can be caused by a problem in the program, or by a part of Windows that "
-+"Raye does not provide yet. <a href=\""
-+"https://rayelinux.com/en/windows-programs/#missing\">See what you can "
++"Slate does not provide yet. <a href=\""
++"https://slateos.invalid/en/windows-programs/#missing\">See what you can "
 +"try</a>."
 +msgstr ""
 +"Isso pode ser causado por um problema no programa ou por uma parte do "
-+"Windows que o Raye ainda não oferece. <a href=\""
-+"https://rayelinux.com/en/windows-programs/#missing\">Veja o que você pode "
++"Windows que o Slate ainda não oferece. <a href=\""
++"https://slateos.invalid/en/windows-programs/#missing\">Veja o que você pode "
 +"tentar</a>."
  
  #: programs/winedbg/winedbg.rc:63
@@ -1783,11 +1783,11 @@ diff --git a/po/pt_BR.po b/po/pt_BR.po
  msgid ""
 -"A program on your system has crashed, but WineDbg was unable to attach to "
 -"the process to obtain a backtrace."
-+"A program on your system has crashed, but Raye could not collect the details."
++"A program on your system has crashed, but Slate could not collect the details."
  msgstr ""
 -"Um programa ou sistema teve uma falha, mas WineDbg não foi capaz de se "
 -"conectar ao processo para obter os logs da pilha."
-+"Um programa do sistema travou, mas o Raye não conseguiu coletar os detalhes."
++"Um programa do sistema travou, mas o Slate não conseguiu coletar os detalhes."
  
  #: programs/winedbg/winedbg.rc:41
  msgid "(unidentified)"
@@ -1980,12 +1980,12 @@ diff --git a/po/it.po b/po/it.po
  #: dlls/cryptui/cryptui.rc:316
  msgid ""
 -"Wine can automatically select the certificate store, or you can specify a "
-+"Raye can automatically select the certificate store, or you can specify a "
++"Slate can automatically select the certificate store, or you can specify a "
  "location for the certificates."
  msgstr ""
 -"Wine può selezionare automaticamente il deposito certificati, oppure puoi "
 -"specificare una locazione per i certificati."
-+"Raye può selezionare automaticamente l'archivio certificati, oppure puoi "
++"Slate può selezionare automaticamente l'archivio certificati, oppure puoi "
 +"specificare una posizione per i certificati."
  
  #: dlls/cryptui/cryptui.rc:318
@@ -2061,8 +2061,8 @@ diff --git a/po/it.po b/po/it.po
  #: dlls/shell32/shell32.rc:331
 -msgid "Wine was brought to you by:"
 -msgstr "Wine è disponibile grazie a:"
-+msgid "Windows programs in Raye exist thanks to:"
-+msgstr "I programmi Windows esistono in Raye grazie a:"
++msgid "Windows programs in Slate exist thanks to:"
++msgstr "I programmi Windows esistono in Slate grazie a:"
  
  #: dlls/shell32/shell32.rc:336
  #, fuzzy
@@ -2071,13 +2071,13 @@ diff --git a/po/it.po b/po/it.po
  #: dlls/shell32/shell32.rc:340
  msgid ""
 -"Type the name of a program, folder, document, or Internet resource, and Wine "
-+"Type the name of a program, folder, document, or Internet resource, and Raye "
++"Type the name of a program, folder, document, or Internet resource, and Slate "
  "will open it for you."
  msgstr ""
 -"Digitare il nome del programma, della cartella, del documento o della "
 -"risorsa internet, e Wine la aprirà."
 +"Digita il nome di un programma, una cartella, un documento o una risorsa "
-+"Internet e Raye lo aprirà."
++"Internet e Slate lo aprirà."
  
  #: dlls/shell32/shell32.rc:341
  msgid "&Open:"
@@ -2304,13 +2304,13 @@ diff --git a/po/it.po b/po/it.po
  msgid ""
  "Dynamic Link Libraries can be specified individually to be either builtin "
 -"(provided by Wine) or native (taken from Windows or provided by the "
-+"(provided by Raye) or native (taken from Windows or provided by the "
++"(provided by Slate) or native (taken from Windows or provided by the "
  "application)."
  msgstr ""
 -"Le Dynamic Link Libraries possono essere specificate individualmente per "
 -"essere integrate (fornite da Wine) o native (prese da Windows o fornite "
 +"Le librerie a collegamento dinamico possono essere specificate singolarmente "
-+"come integrate (fornite da Raye) o native (prese da Windows o fornite "
++"come integrate (fornite da Slate) o native (prese da Windows o fornite "
  "dall'applicazione)."
  
  #: programs/winecfg/winecfg.rc:200
@@ -2320,8 +2320,8 @@ diff --git a/po/it.po b/po/it.po
  #: programs/winecfg/winecfg.rc:215
 -msgid "&Builtin (Wine)"
 -msgstr "&Integrata (Wine)"
-+msgid "&Builtin (Raye)"
-+msgstr "&Integrata (Raye)"
++msgid "&Builtin (Slate)"
++msgstr "&Integrata (Slate)"
  
  #: programs/winecfg/winecfg.rc:216
  msgid "&Native (Windows)"
@@ -2384,13 +2384,13 @@ diff --git a/po/it.po b/po/it.po
 -"appdb.winehq.org\">Database delle applicazioni</a> per consigli su questa "
 -"applicazione."
 +"This can be caused by a problem in the program, or by a part of Windows that "
-+"Raye does not provide yet. <a href=\""
-+"https://rayelinux.com/en/windows-programs/#missing\">See what you can "
++"Slate does not provide yet. <a href=\""
++"https://slateos.invalid/en/windows-programs/#missing\">See what you can "
 +"try</a>."
 +msgstr ""
 +"Può essere causato da un problema del programma o da una parte di Windows "
-+"che Raye non fornisce ancora. <a href=\""
-+"https://rayelinux.com/en/windows-programs/#missing\">Scopri cosa puoi "
++"che Slate non fornisce ancora. <a href=\""
++"https://slateos.invalid/en/windows-programs/#missing\">Scopri cosa puoi "
 +"provare</a>."
  
  #: programs/winedbg/winedbg.rc:63
@@ -2418,9 +2418,9 @@ diff --git a/po/it.po b/po/it.po
  msgid ""
 -"A program on your system has crashed, but WineDbg was unable to attach to "
 -"the process to obtain a backtrace."
-+"A program on your system has crashed, but Raye could not collect the details."
++"A program on your system has crashed, but Slate could not collect the details."
  msgstr ""
-+"Un programma del sistema si è arrestato in modo anomalo, ma Raye non è "
++"Un programma del sistema si è arrestato in modo anomalo, ma Slate non è "
 +"riuscito a raccogliere i dettagli."
  
  #: programs/winedbg/winedbg.rc:41

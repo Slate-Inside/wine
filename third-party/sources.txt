@@ -1,4 +1,4 @@
-# Files shipped inside raye-wine, checked by SHA-256 before use.
+# Files shipped inside slate-wine, checked by SHA-256 before use.
 # dxvk-src is built from source (the capture patches change its dxgi):
 # its third column is the commit of the release tag, checked with git,
 # and the submodules come pinned by that commit.

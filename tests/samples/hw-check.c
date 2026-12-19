@@ -398,7 +398,7 @@ static void net(void)
     HeapFree(GetProcessHeap(), 0, all);
     if ((icmp = IcmpCreateFile()) != INVALID_HANDLE_VALUE)
     {
-        DWORD n = IcmpSendEcho(icmp, htonl(INADDR_LOOPBACK), "raye", 4, NULL, reply, sizeof(reply), 1000);
+        DWORD n = IcmpSendEcho(icmp, htonl(INADDR_LOOPBACK), "slate", 4, NULL, reply, sizeof(reply), 1000);
         printf("ping 127.0.0.1: %s\n", n ? "reply" : "no reply");
         IcmpCloseHandle(icmp);
     }

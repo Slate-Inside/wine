@@ -62,9 +62,9 @@ class CycleTest(unittest.TestCase):
             root = pathlib.Path(temp)
             for name in (AUDIO / "series").read_text().splitlines():
                 if name.startswith(("0003-", "0009-")):
-                    subprocess.run(["git", "apply", "--include=dlls/rayeasio/*", str(AUDIO / name)],
+                    subprocess.run(["git", "apply", "--include=dlls/slateasio/*", str(AUDIO / name)],
                                    cwd=root, check=True)
-            src = root / "dlls/rayeasio"
+            src = root / "dlls/slateasio"
             header = (src / "unixlib.h").read_text()
             code = (src / "jack.c").read_text()
             flags = header[header.index("#define ASIO_CYCLE_STOP"):header.index("};", header.index("struct asio_cycle_params\n{")) + 2]

@@ -1,0 +1,14 @@
+opt/slate-wine/bin
+opt/slate-wine/lib/wine/x86_64-unix
+opt/slate-wine/lib/wine/x86_64-windows
+opt/slate-wine/share/applications
+opt/slate-wine/share/wine/fonts
+opt/slate-wine/share/wine/nls
+opt/slate-wine/share/wine/wine.inf
+opt/slate-wine/share/wine/winmd
+usr/bin
+usr/lib
+usr/share/applications
+usr/share/pipewire
+usr/share/slate
+var/lib/slate

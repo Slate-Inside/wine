@@ -48,7 +48,7 @@ static void on_state_changed( void *data, enum pw_stream_state old, enum pw_stre
 
     if (state == PW_STREAM_STATE_ERROR || state == PW_STREAM_STATE_UNCONNECTED)
     {
-        if (error) fprintf( stderr, "raye-capture: stream %u: %s\n", st->info.node_id, error );
+        if (error) fprintf( stderr, "slate-capture: stream %u: %s\n", st->info.node_id, error );
         rcap_session_set_state( st->session, RCAP_STATE_CLOSED );
     }
 }
@@ -254,7 +254,7 @@ int rcap_pipewire_start( struct rcap_session *s, int fd )
     int i, ret = 0;
 
     pw_init( NULL, NULL );
-    if (!(s->loop = pw_thread_loop_new( "raye-capture", NULL ))) { close( fd ); return -ENOMEM; }
+    if (!(s->loop = pw_thread_loop_new( "slate-capture", NULL ))) { close( fd ); return -ENOMEM; }
     pw_thread_loop_lock( s->loop );
     s->pw_context = pw_context_new( pw_thread_loop_get_loop( s->loop ), NULL, 0 );
     if (!s->pw_context)

@@ -3,22 +3,22 @@
 """Opens an app package from the Microsoft Store (.msix, .appx and their
 bundles), the files a double-click on one hands over.
 
-    raye-windows-package FILE            open it
-    raye-windows-package --inspect FILE  what it is, as JSON, nothing run
+    slate-windows-package FILE            open it
+    slate-windows-package --inspect FILE  what it is, as JSON, nothing run
 
 Two kinds of app come in these files:
 
 - a classic desktop program the publisher wrapped for the Store
   (EntryPoint Windows.FullTrustApplication, or a packaged classic app).
   Its files are plain Windows files: they are unpacked in
-  ~/.local/share/raye/windows/packages/<name>, the package's own DLLs
+  ~/.local/share/slate/windows/packages/<name>, the package's own DLLs
   next to the program as Windows would find them, a Start entry with the
-  package's icon is made, and raye-run-windows starts it in its own
+  package's icon is made, and slate-run-windows starts it in its own
   space like any .exe;
 - a Store app in the strict sense (UWP, or built on the Windows App
   SDK). Those need parts of Windows the layer does not have: they are
   not started, and the person is told so in plain words, with the Linux
-  or web version when Raye knows one.
+  or web version when Slate knows one.
 
 A package for ARM processors only is refused the same way.
 """
@@ -34,7 +34,7 @@ import xml.etree.ElementTree as ET
 import zipfile
 
 HOME = pathlib.Path(os.environ.get("XDG_DATA_HOME") or pathlib.Path.home() / ".local" / "share")
-PACKAGES = HOME / "raye" / "windows" / "packages"
+PACKAGES = HOME / "slate" / "windows" / "packages"
 APPS = HOME / "applications"
 
 # Files that describe the package rather than belong to the program.
@@ -51,7 +51,7 @@ SYSTEM_VFS = {"x64": ("SystemX64", "System"), "x86": ("SystemX86", "System"),
               "neutral": ("SystemX64", "SystemX86", "System")}
 
 # Store apps people bring most, by package name, and where to get them on
-# Raye instead. store is a Store id, web a page that does the same.
+# Slate instead. store is a Store id, web a page that does the same.
 ALTERNATIVES = {
     "SpotifyAB.SpotifyMusic": {"store": "com.spotify.Client"},
     "5319275A.WhatsAppDesktop": {"web": "https://web.whatsapp.com/"},
@@ -79,13 +79,13 @@ ALTERNATIVES = {
 TEXT = {
     "store_app": {
         "en": "{name} is an app from the Microsoft Store. Apps of this kind need parts of "
-              "Windows that Raye does not have, so it can't open here.",
+              "Windows that Slate does not have, so it can't open here.",
         "fr": "{name} est une appli du Microsoft Store. Ce genre d'appli a besoin de parties "
-              "de Windows que Raye n'a pas : elle ne peut pas s'ouvrir ici.",
-        "es": "{name} es una aplicación de Microsoft Store. Las aplicaciones de este tipo necesitan partes de Windows que Raye no tiene, así que no se puede abrir aquí.",
-        "de": "{name} ist eine App aus dem Microsoft Store. Apps dieser Art benötigen Teile von Windows, die Raye nicht hat, daher kann sie hier nicht geöffnet werden.",
-        "pt": "{name} é um aplicativo da Microsoft Store. Aplicativos desse tipo precisam de partes do Windows que o Raye não tem, então ele não pode abrir aqui.",
-        "it": "{name} è un'app di Microsoft Store. Le app di questo tipo richiedono parti di Windows che Raye non ha, quindi non può aprirsi qui.",
+              "de Windows que Slate n'a pas : elle ne peut pas s'ouvrir ici.",
+        "es": "{name} es una aplicación de Microsoft Store. Las aplicaciones de este tipo necesitan partes de Windows que Slate no tiene, así que no se puede abrir aquí.",
+        "de": "{name} ist eine App aus dem Microsoft Store. Apps dieser Art benötigen Teile von Windows, die Slate nicht hat, daher kann sie hier nicht geöffnet werden.",
+        "pt": "{name} é um aplicativo da Microsoft Store. Aplicativos desse tipo precisam de partes do Windows que o Slate não tem, então ele não pode abrir aqui.",
+        "it": "{name} è un'app di Microsoft Store. Le app di questo tipo richiedono parti di Windows che Slate non ha, quindi non può aprirsi qui.",
     },
     "arm": {
         "en": "{name} is made for ARM processors only, and this PC can't run it.",
@@ -96,12 +96,12 @@ TEXT = {
         "it": "{name} è fatta solo per processori ARM e questo PC non può eseguirla.",
     },
     "bad": {
-        "en": "This file isn't an app package that Raye can read.",
-        "fr": "Ce fichier n'est pas un paquet d'appli que Raye sait lire.",
-        "es": "Este archivo no es un paquete de aplicación que Raye pueda leer.",
-        "de": "Diese Datei ist kein App-Paket, das Raye lesen kann.",
-        "pt": "Este arquivo não é um pacote de aplicativo que o Raye consiga ler.",
-        "it": "Questo file non è un pacchetto di app che Raye sa leggere.",
+        "en": "This file isn't an app package that Slate can read.",
+        "fr": "Ce fichier n'est pas un paquet d'appli que Slate sait lire.",
+        "es": "Este archivo no es un paquete de aplicación que Slate pueda leer.",
+        "de": "Diese Datei ist kein App-Paket, das Slate lesen kann.",
+        "pt": "Este arquivo não é um pacote de aplicativo que o Slate consiga ler.",
+        "it": "Questo file non è un pacchetto di app che Slate sa leggere.",
     },
     "hint": {
         "en": "If the publisher offers a regular installer (.exe or .msi), that one can run.",
@@ -112,12 +112,12 @@ TEXT = {
         "it": "Se l'editore offre un normale programma di installazione (.exe o .msi), quello può funzionare.",
     },
     "has_store": {
-        "en": "An app for Raye does the same job. See it in the Store?",
-        "fr": "Une appli pour Raye fait la même chose. La voir dans le Store ?",
-        "es": "Una aplicación para Raye hace lo mismo. ¿Verla en la Store?",
-        "de": "Eine App für Raye erledigt dasselbe. Im Store ansehen?",
-        "pt": "Um aplicativo para o Raye faz a mesma coisa. Ver na Store?",
-        "it": "Un'app per Raye fa la stessa cosa. Vederla nello Store?",
+        "en": "An app for Slate does the same job. See it in the Store?",
+        "fr": "Une appli pour Slate fait la même chose. La voir dans le Store ?",
+        "es": "Una aplicación para Slate hace lo mismo. ¿Verla en la Store?",
+        "de": "Eine App für Slate erledigt dasselbe. Im Store ansehen?",
+        "pt": "Um aplicativo para o Slate faz a mesma coisa. Ver na Store?",
+        "it": "Un'app per Slate fa la stessa cosa. Vederla nello Store?",
     },
     "has_web": {
         "en": "{name} also works in your web browser. Open it there?",
@@ -315,14 +315,14 @@ def slug(name):
 def desktop_entry(display, exe, icon_path):
     q = lambda s: re.sub(r'([\\"`$])', r"\\\1", s)
     wm = pathlib.PureWindowsPath(exe.replace("/", "\\")).name.lower()
-    return ("[Desktop Entry]\nType=Application\nName=%s\nExec=raye-run-windows \"%s\"\n"
+    return ("[Desktop Entry]\nType=Application\nName=%s\nExec=slate-run-windows \"%s\"\n"
             "Icon=%s\nStartupWMClass=%s\nCategories=Utility;\n"
-            % (display.replace("\n", " "), q(exe), icon_path or "raye-eye", wm))
+            % (display.replace("\n", " "), q(exe), icon_path or "slate-eye", wm))
 
 
 def dialog(*args):
     try:
-        return subprocess.call(["kdialog", "--title", "Raye Linux", "--icon", "raye-eye", *args])
+        return subprocess.call(["kdialog", "--title", "SlateOS", "--icon", "slate-eye", *args])
     except OSError:
         print(args[-1], file=sys.stderr)
         return 1
@@ -335,7 +335,7 @@ def refuse(info):
     if alt.get("store"):
         if dialog("--yes-label", say("store"), "--no-label", say("close"),
                   "--yesno", text + "\n\n" + say("has_store", name=info["display"])) == 0:
-            os.execvp("raye-store", ["raye-store", alt["store"]])
+            os.execvp("slate-store", ["slate-store", alt["store"]])
     elif alt.get("web"):
         if dialog("--yes-label", say("browser"), "--no-label", say("close"),
                   "--yesno", text + "\n\n" + say("has_web", name=info["display"])) == 0:
@@ -359,9 +359,9 @@ def run(path):
     exe = dest / info["executable"]
     found = icon(dest, info)
     APPS.mkdir(parents=True, exist_ok=True)
-    entry = APPS / ("org.raye.windows.pkg_%s.desktop" % slug(info["name"]).replace("-", "_"))
+    entry = APPS / ("org.slate.windows.pkg_%s.desktop" % slug(info["name"]).replace("-", "_"))
     entry.write_text(desktop_entry(info["display"], str(exe), str(found) if found else ""))
-    os.execvp("raye-run-windows", ["raye-run-windows", str(exe)])
+    os.execvp("slate-run-windows", ["slate-run-windows", str(exe)])
 
 
 def main(argv):
@@ -369,7 +369,7 @@ def main(argv):
         print(json.dumps(inspect(argv[2]), indent=1))
         return 0
     if len(argv) != 2 or not os.path.isfile(argv[1]):
-        print("usage: raye-windows-package [--inspect] FILE", file=sys.stderr)
+        print("usage: slate-windows-package [--inspect] FILE", file=sys.stderr)
         return 2
     return run(argv[1])
 

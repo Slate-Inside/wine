@@ -14,8 +14,8 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WINDOWS = ROOT / "release" / "windows"
 PROFILES = WINDOWS / "profiles"
-BASE_PROFILES = ROOT.parent / "iso" / "packages" / "raye-base" / "release" / "windows"
-TITLES = WINDOWS / "titles" / "50-raye.titles"
+BASE_PROFILES = ROOT.parent / "iso" / "packages" / "slate-base" / "release" / "windows"
+TITLES = WINDOWS / "titles" / "50-slate.titles"
 PATCHES = ROOT / "patches" / "base"
 PATCH = "0020-hide-version-exports.patch"
 HIDDEN = ("wine_get_version", "wine_get_build_id", "wine_get_host_version")

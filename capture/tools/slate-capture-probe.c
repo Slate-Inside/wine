@@ -2,7 +2,7 @@
  * Opens a capture session the way a Windows program does, then reports
  * what arrives: streams, frame rate, and how old each image is.
  *
- *   raye-capture-probe [--pick] [--app KEY] [--seconds N] [--dump DIR]
+ *   slate-capture-probe [--pick] [--app KEY] [--seconds N] [--dump DIR]
  *
  * Copyright 2026 Raye Linux
  * SPDX-License-Identifier: LGPL-2.1-or-later
@@ -14,7 +14,7 @@
 #include <string.h>
 #include <time.h>
 
-#include "raye-capture.h"
+#include "slate-capture.h"
 
 static int64_t now_ns( void )
 {
@@ -56,7 +56,7 @@ static void dump( struct rcap_session *s, int index, const char *dir )
 int main( int argc, char **argv )
 {
     enum rcap_kind kind = RCAP_KIND_SCREENS;
-    const char *app = "raye-capture-probe", *dir = NULL;
+    const char *app = "slate-capture-probe", *dir = NULL;
     struct rcap_session *s;
     int seconds = 10, i, n;
     int64_t start;

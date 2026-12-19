@@ -12,7 +12,7 @@ index bc738fa..af1ad53 100644
  before the equals sign, nor can the variable name have embedded spaces.\n\
  \n\
 -Under Wine, the environment of the underlying operating system is included\n\
-+Under Raye, the environment of the underlying operating system is included\n\
++Under Slate, the environment of the underlying operating system is included\n\
  into the Win32 environment, there will generally therefore be many more\n\
  values than in a native Win32 implementation. Note that it is not possible\n\
  to affect the operating system environment from within cmd.\n"
@@ -21,7 +21,7 @@ index bc738fa..af1ad53 100644
  VERIFY\t\tDisplays ON or OFF as appropriate.\n\
  \n\
 -The verify flag has no function in Wine.\n"
-+The verify flag has no function in Raye.\n"
++The verify flag has no function in Slate.\n"
  
    WCMD_VER,
  "VER displays the version of cmd you are running.\n"

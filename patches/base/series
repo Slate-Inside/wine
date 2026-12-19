@@ -8,7 +8,7 @@
 0007-devices-and-codecs.patch
 0008-desktop-entries.patch
 0009-french-names.patch
-0010-raye-icons.patch
+0010-slate-icons.patch
 0011-last-name-leaks.patch
 0012-crypt32-sha256-thumbprint.patch
 0013-gdi32-process-scheduling-priority.patch
@@ -19,7 +19,7 @@
 0018-fonts-in-every-space.patch
 0019-large-address-aware.patch
 0020-hide-version-exports.patch
-0021-raye-file-dialog.patch
+0021-slate-file-dialog.patch
 0022-device-manager-names.patch
 0023-serial-ports.patch
 0024-camera-media-source.patch

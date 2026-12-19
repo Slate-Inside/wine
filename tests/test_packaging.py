@@ -104,20 +104,20 @@ class TheTreeHasWhatTheRulesNeed(unittest.TestCase):
         rules = (ROOT / "debian" / "rules").read_text(encoding="utf-8")
         absent = [path for path in ("release/windows/titles",
                                     "release/windows/profiles",
-                                    "release/windows/raye-windows-titles")
+                                    "release/windows/slate-windows-titles")
                   if path not in rules]
         self.assertEqual(absent, [], "debian/rules never installs %s, so the "
                                      "package would ship without it" % absent)
 
 
 class TheColliderIsNotInstalled(unittest.TestCase):
-    """A profile raye-base owns the name of must not be installed here.
+    """A profile slate-base owns the name of must not be installed here.
 
     dpkg refuses to unpack two packages over one path, so installing
     release/windows/profiles/obs.profile to
-    /usr/share/raye/windows-profiles/obs.profile -- which raye-windows-apps
-    owns -- would not be a cosmetic overlap. It would make raye-wine and
-    raye-windows-apps unable to be installed together, and the error would
+    /usr/share/slate/windows-profiles/obs.profile -- which slate-windows-apps
+    owns -- would not be a cosmetic overlap. It would make slate-wine and
+    slate-windows-apps unable to be installed together, and the error would
     arrive at apt time, to a user.
     """
 
@@ -145,15 +145,15 @@ class TheColliderIsNotInstalled(unittest.TestCase):
                          "%s is both declared a replacement and installed here: "
                          "that is the dpkg conflict" % sorted(replaced & ours))
 
-    def test_nothing_this_package_installs_is_owned_by_raye_base(self):
-        base = pathlib.Path("/srv/raye/iso/packages/raye-base/release/windows/profiles")
+    def test_nothing_this_package_installs_is_owned_by_slate_base(self):
+        base = pathlib.Path("/srv/slate/iso/packages/slate-base/release/windows/profiles")
         if not base.is_dir():
-            self.skipTest("raye-base is not beside this tree")
+            self.skipTest("slate-base is not beside this tree")
         theirs = {p.name for p in base.glob("*.profile")}
         ours = {pathlib.Path(p).name for p in self.make("OUR_PROFILES")}
         clash = sorted(ours & theirs)
         self.assertEqual(clash, [], "this package would install %s, which "
-                                    "raye-windows-apps already owns: the two "
+                                    "slate-windows-apps already owns: the two "
                                     "packages could not be installed together"
                                     % clash)
 

@@ -1,13 +1,13 @@
 #!/usr/bin/python3 -I
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""What Raye knows about a Windows game or program, before the download.
+"""What Slate knows about a Windows game or program, before the download.
 
-    raye-windows-titles                        every title, one per line
-    raye-windows-titles roblox                 one title
-    raye-windows-titles --file Setup.exe       which title a download is
-    raye-windows-titles --json roblox          the whole record
-    raye-windows-titles --state roblox         just the state word
-    raye-windows-titles --where               the files it read, in order
+    slate-windows-titles                        every title, one per line
+    slate-windows-titles roblox                 one title
+    slate-windows-titles --file Setup.exe       which title a download is
+    slate-windows-titles --json roblox          the whole record
+    slate-windows-titles --state roblox         just the state word
+    slate-windows-titles --where               the files it read, in order
 
 The Store calls this before offering a download, and the games space
 calls it before starting one. A title it does not know is `untested`,
@@ -17,17 +17,17 @@ one exits 0.
 
 Where the answers come from, and why in that order:
 
-    /usr/share/raye/windows-titles/*.titles    shipped
-    /var/lib/raye/windows-titles/*.titles      dropped in later
+    /usr/share/slate/windows-titles/*.titles    shipped
+    /var/lib/slate/windows-titles/*.titles      dropped in later
 
 read in that order, by file name inside each, and the last file that
 names a title wins. An anti-cheat changes side on a Tuesday; the answer
 has to change with it, and waiting for an image rebuild would mean
 telling people something false for a month. Dropping a file in
-/var/lib/raye/windows-titles is the whole update mechanism.
+/var/lib/slate/windows-titles is the whole update mechanism.
 
-RAYE_WINDOWS_TITLES_PATH overrides both, and
-RAYE_WINDOWS_PROFILES_PATH overrides where --file looks, for tests.
+SLATE_WINDOWS_TITLES_PATH overrides both, and
+SLATE_WINDOWS_PROFILES_PATH overrides where --file looks, for tests.
 """
 import argparse
 import configparser
@@ -36,9 +36,9 @@ import json
 import os
 import sys
 
-SHIPPED = "/usr/share/raye/windows-titles"
-LOCAL = "/var/lib/raye/windows-titles"
-PROFILES = "/usr/share/raye/windows-profiles"
+SHIPPED = "/usr/share/slate/windows-titles"
+LOCAL = "/var/lib/slate/windows-titles"
+PROFILES = "/usr/share/slate/windows-profiles"
 
 # Every state word, and whether it is a positive claim about this system.
 # A positive claim is one a user acts on, so it carries a machine and a
@@ -49,7 +49,7 @@ FIELDS = ("name", "state", "upstream", "anticheat", "size_mb", "profile",
 
 
 def directories():
-    override = os.environ.get("RAYE_WINDOWS_TITLES_PATH")
+    override = os.environ.get("SLATE_WINDOWS_TITLES_PATH")
     if override:
         return [d for d in override.split(":") if d]
     return [SHIPPED, LOCAL]
@@ -76,7 +76,7 @@ def load(paths=None):
             with open(path, encoding="utf-8") as f:
                 parser.read_file(f, path)
         except (OSError, configparser.Error) as e:
-            print("raye-windows-titles: %s: %s" % (path, e), file=sys.stderr)
+            print("slate-windows-titles: %s: %s" % (path, e), file=sys.stderr)
             continue
         for tid in parser.sections():
             record = {k: "" for k in FIELDS}
@@ -92,13 +92,13 @@ def unknown(tid):
     """A title nobody has written down. Said out loud, not guessed at."""
     return {"id": tid, "from": "", "name": tid, "state": "untested",
             "upstream": "unknown", "anticheat": "", "size_mb": "", "profile": "",
-            "why_en": "Raye does not know this one yet.",
-            "why_fr": "Raye ne connaît pas encore celui-ci.",
+            "why_en": "Slate does not know this one yet.",
+            "why_fr": "Slate ne connaît pas encore celui-ci.",
             "source": "", "tested_on": "", "tested_at": ""}
 
 
 def profiles_directory():
-    return os.environ.get("RAYE_WINDOWS_PROFILES_PATH") or PROFILES
+    return os.environ.get("SLATE_WINDOWS_PROFILES_PATH") or PROFILES
 
 
 def patterns(profiles_dir=None):
@@ -169,7 +169,7 @@ def main(argv=None):
             if a.json:
                 print(json.dumps({"file": a.file, "title": None}, ensure_ascii=False))
             else:
-                print("raye-windows-titles: no title owns %s" % a.file, file=sys.stderr)
+                print("slate-windows-titles: no title owns %s" % a.file, file=sys.stderr)
             return 3
         tid = found
 

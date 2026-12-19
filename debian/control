@@ -1,7 +1,7 @@
-Source: raye-wine
+Source: slate-wine
 Section: otherosfs
 Priority: optional
-Maintainer: techoraye <190692880+techoraye@users.noreply.github.com>
+Maintainer: SlateOS Team <bonjour@slateos.invalid>
 Build-Depends: debhelper-compat (= 13),
                gcc-mingw-w64-i686, gcc-mingw-w64-x86-64,
                g++-mingw-w64-i686, g++-mingw-w64-x86-64,
@@ -22,19 +22,19 @@ Build-Depends: debhelper-compat (= 13),
                linux-libc-dev (>= 6.14)
 Standards-Version: 4.7.0
 Rules-Requires-Root: no
-Vcs-Git: https://github.com/Raye-Linux/wine.git
+Vcs-Git: https://github.com/Slate-Inside/wine.git
 
-Package: raye-wine
+Package: slate-wine
 Architecture: amd64
 # The layer comes in parts so that no single package grows past what the
 # archive mirrors take (GitHub refuses files of 100 MB). They always move
 # together: each part is pinned to this exact version.
 Depends: ${shlibs:Depends}, ${misc:Depends},
-         raye-wine-i386 (= ${binary:Version}),
-         raye-wine-mono (= ${binary:Version}),
-         raye-wine-gecko (= ${binary:Version}),
-         raye-wine-gecko-i386 (= ${binary:Version}),
-         raye-wine-extras (= ${binary:Version}),
+         slate-wine-i386 (= ${binary:Version}),
+         slate-wine-mono (= ${binary:Version}),
+         slate-wine-gecko (= ${binary:Version}),
+         slate-wine-gecko-i386 (= ${binary:Version}),
+         slate-wine-extras (= ${binary:Version}),
          libcups2t64, libdbus-1-3, libegl1, libfontconfig1, libfreetype6,
          libgl1, libgnutls30t64, libv4l-0t64, libva2, libva-drm2, libvulkan1,
          libx11-6, libxcomposite1, libxcursor1, libxext6, libxfixes3, libxi6,
@@ -46,8 +46,8 @@ Depends: ${shlibs:Depends}, ${misc:Depends},
 Recommends: mesa-vulkan-drivers, pipewire-pulse, libsdl2-2.0-0, fonts-liberation,
             fonts-crosextra-carlito, fonts-crosextra-caladea, fonts-cascadia-code,
             fonts-noto-cjk, gstreamer1.0-plugins-bad
-Description: Raye's layer for Windows programs
- The layer that runs Windows programs on Raye, kept in /opt/raye-wine so
+Description: Slate's layer for Windows programs
+ The layer that runs Windows programs on Slate, kept in /opt/slate-wine so
  it never clashes with another one on the system. 64-bit and 32-bit
  programs run without any 32-bit system library.
  .
@@ -56,60 +56,60 @@ Description: Raye's layer for Windows programs
  .NET and web views built in, sound through PipeWire, and
  the kernel's ntsync. Nothing is downloaded when a program starts.
  Programs that read the screen (DXGI duplication, GDI) get the desktop
- through the Raye share picker and PipeWire.
+ through the Slate share picker and PipeWire.
 
-Package: raye-wine-i386
+Package: slate-wine-i386
 Architecture: amd64
 Depends: ${misc:Depends}
-Breaks: raye-wine (<< 11.21-1~raye4)
-Replaces: raye-wine (<< 11.21-1~raye4)
-Description: Raye's layer for Windows programs: 32-bit side
- The libraries 32-bit Windows programs run on. Part of raye-wine.
+Breaks: slate-wine (<< 11.21-1~slate4)
+Replaces: slate-wine (<< 11.21-1~slate4)
+Description: Slate's layer for Windows programs: 32-bit side
+ The libraries 32-bit Windows programs run on. Part of slate-wine.
 
-Package: raye-wine-mono
+Package: slate-wine-mono
 Architecture: amd64
 Depends: ${misc:Depends}
-Breaks: raye-wine (<< 11.21-1~raye4)
-Replaces: raye-wine (<< 11.21-1~raye4)
-Description: Raye's layer for Windows programs: .NET runtime
+Breaks: slate-wine (<< 11.21-1~slate4)
+Replaces: slate-wine (<< 11.21-1~slate4)
+Description: Slate's layer for Windows programs: .NET runtime
  The .NET Framework every new space gets, so programs written for .NET
- start without downloading anything. Part of raye-wine.
+ start without downloading anything. Part of slate-wine.
 
-Package: raye-wine-gecko
+Package: slate-wine-gecko
 Architecture: amd64
 Depends: ${misc:Depends}
-Breaks: raye-wine (<< 11.21-1~raye4)
-Replaces: raye-wine (<< 11.21-1~raye4)
-Description: Raye's layer for Windows programs: web views
+Breaks: slate-wine (<< 11.21-1~slate4)
+Replaces: slate-wine (<< 11.21-1~slate4)
+Description: Slate's layer for Windows programs: web views
  The engine behind the web views of 64-bit Windows programs (help pages,
- sign-in windows, built-in browsers). Part of raye-wine.
+ sign-in windows, built-in browsers). Part of slate-wine.
 
-Package: raye-wine-gecko-i386
+Package: slate-wine-gecko-i386
 Architecture: amd64
 Depends: ${misc:Depends}
-Breaks: raye-wine (<< 11.21-1~raye4)
-Replaces: raye-wine (<< 11.21-1~raye4)
-Description: Raye's layer for Windows programs: web views for 32-bit programs
+Breaks: slate-wine (<< 11.21-1~slate4)
+Replaces: slate-wine (<< 11.21-1~slate4)
+Description: Slate's layer for Windows programs: web views for 32-bit programs
  The engine behind the web views of 32-bit Windows programs. Part of
- raye-wine.
+ slate-wine.
 
-Package: raye-wine-extras
+Package: slate-wine-extras
 Architecture: amd64
 Depends: ${misc:Depends}
-Breaks: raye-wine (<< 11.21-1~raye4)
-Replaces: raye-wine (<< 11.21-1~raye4)
-Description: Raye's layer for Windows programs: Direct3D on Vulkan
+Breaks: slate-wine (<< 11.21-1~slate4)
+Replaces: slate-wine (<< 11.21-1~slate4)
+Description: Slate's layer for Windows programs: Direct3D on Vulkan
  DXVK, VKD3D-Proton and the NVIDIA API layer that every new space gets,
- for 64-bit and 32-bit programs. Part of raye-wine.
+ for 64-bit and 32-bit programs. Part of slate-wine.
 
-Package: raye-wine-compat
+Package: slate-wine-compat
 Architecture: all
 # winetricks depends on "wine". WineHQ's package conflicts with anything
-# else that provides it, so this lives apart: raye-windows-apps takes it
+# else that provides it, so this lives apart: slate-windows-apps takes it
 # only where no other Wine is installed, and an update never has to
 # remove one.
-Depends: raye-wine, ${misc:Depends}
+Depends: slate-wine, ${misc:Depends}
 Provides: wine
-Description: Raye's layer for Windows programs: the name other packages ask for
+Description: Slate's layer for Windows programs: the name other packages ask for
  Lets packages that need "wine", such as winetricks, install on top of
- raye-wine. It holds no files.
+ slate-wine. It holds no files.

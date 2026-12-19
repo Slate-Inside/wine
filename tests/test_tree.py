@@ -6,7 +6,7 @@
 -B is not optional: -I makes the interpreter ignore
 PYTHONDONTWRITEBYTECODE, and unittest compiles these very files before
 any of them can set sys.dont_write_bytecode, so without it the run
-leaves a __pycache__ under the repository. raye-tests already passes -B;
+leaves a __pycache__ under the repository. slate-tests already passes -B;
 this is the same command.
 
 - every series names patches that exist, and every patch is in a series;

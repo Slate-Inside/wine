@@ -213,10 +213,10 @@ index 512b6b0..2b4bd17 100644
  
 +/* ID2D1EffectContext1 and 2 add three methods after those of
 + * ID2D1EffectContext, which the headers do not describe yet. */
-+static const GUID IID_ID2D1EffectContext1_raye =
++static const GUID IID_ID2D1EffectContext1_slate =
 +        {0x84ab595a, 0xfc81, 0x4546, {0xba, 0xcd, 0xe8, 0xef, 0x4d, 0x8a, 0xbe, 0x7a}};
-+static const GUID IID_ID2D1EffectContext2_raye =
-+        {0x577ad2a0, 0x9fc7, 0x4dda, {0x8b, 0x18, 0xda, 0xb8, 0x10, 0x14, 0x00, 0x52}};
++static const GUID IID_ID2D1EffectContext2_slate =
++        {0x577ad2a0, 0x9fc7, 0x4dda, {0x5a, 0x5e, 0x68, 0xb8, 0x10, 0x14, 0x00, 0x52}};
 +
 +struct d2d_effect_context2_vtbl
 +{
@@ -234,8 +234,8 @@ index 512b6b0..2b4bd17 100644
      TRACE("iface %p, iid %s, out %p.\n", iface, debugstr_guid(iid), out);
  
      if (IsEqualGUID(iid, &IID_ID2D1EffectContext)
-+            || IsEqualGUID(iid, &IID_ID2D1EffectContext1_raye)
-+            || IsEqualGUID(iid, &IID_ID2D1EffectContext2_raye)
++            || IsEqualGUID(iid, &IID_ID2D1EffectContext1_slate)
++            || IsEqualGUID(iid, &IID_ID2D1EffectContext2_slate)
              || IsEqualGUID(iid, &IID_IUnknown))
      {
          ID2D1EffectContext_AddRef(iface);

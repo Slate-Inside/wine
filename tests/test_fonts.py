@@ -1,6 +1,6 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
 """Fonts in a new space: the font names Windows programs ask for mapped to
-fonts Raye ships, so text is the right kind and can be smoothed.
+fonts Slate ships, so text is the right kind and can be smoothed.
 
     python3 -I -B -m unittest discover -s tests
 
@@ -88,8 +88,8 @@ class FontsInEverySpace(unittest.TestCase):
 
     def test_the_sections_are_installed(self):
         added = "\n".join(added_lines())
-        self.assertIn("    RayeFonts,\\", added)
-        self.assertRegex(added, r"(?m)^\[RayeFonts\]$")
+        self.assertIn("    SlateFonts,\\", added)
+        self.assertRegex(added, r"(?m)^\[SlateFonts\]$")
 
     def test_smoothing_is_left_to_fontconfig(self):
         # the font code takes each face's smoothing from fontconfig, which
@@ -106,7 +106,7 @@ class FontsInEverySpace(unittest.TestCase):
             self.assertEqual(flags, MULTI_SZ_NOCLOBBER, name)
             self.assertTrue(targets, name)
             for t in targets:
-                self.assertIn(t, SHIPPED, "%s -> %s, a font Raye does not ship" % (name, t))
+                self.assertIn(t, SHIPPED, "%s -> %s, a font Slate does not ship" % (name, t))
 
     def test_the_names_programs_ask_for_most(self):
         r = replacements()
@@ -155,7 +155,7 @@ class FontsInEverySpace(unittest.TestCase):
 
     def test_the_package_brings_the_metric_twins(self):
         control = (ROOT / "debian" / "control").read_text()
-        block = control.split("Package: raye-wine\n", 1)[1].split("\n\n", 1)[0]
+        block = control.split("Package: slate-wine\n", 1)[1].split("\n\n", 1)[0]
         deps = block.split("Description:", 1)[0]
         for pkg in ("fonts-liberation", "fonts-crosextra-carlito", "fonts-crosextra-caladea"):
             self.assertIn(pkg, deps)

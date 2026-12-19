@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-"""release/windows/raye-file-dialog: the file dialog a Windows program gets
+"""release/windows/slate-file-dialog: the file dialog a Windows program gets
 when it asks for a file or a folder.
 
     python3 -I -B -m unittest discover -s tests
@@ -18,13 +18,13 @@ import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TOOL = ROOT / "release" / "windows" / "raye-file-dialog"
-PATCH = ROOT / "patches" / "base" / "0021-raye-file-dialog.patch"
+TOOL = ROOT / "release" / "windows" / "slate-file-dialog"
+PATCH = ROOT / "patches" / "base" / "0021-slate-file-dialog.patch"
 sys.dont_write_bytecode = True
 
 
 def load():
-    loader = importlib.machinery.SourceFileLoader("raye_file_dialog", str(TOOL))
+    loader = importlib.machinery.SourceFileLoader("slate_file_dialog", str(TOOL))
     spec = importlib.util.spec_from_loader(loader.name, loader)
     mod = importlib.util.module_from_spec(spec)
     loader.exec_module(mod)
@@ -72,7 +72,7 @@ class Places(unittest.TestCase):
         self.home = pathlib.Path(self.tmp.name) / "home"
         self.docs = self.home / "Documents"
         self.docs.mkdir(parents=True)
-        self.space = self.home / ".local/share/raye/windows/notepad-"
+        self.space = self.home / ".local/share/slate/windows/notepad-"
         users = self.space / "drive_c/users/me"
         users.mkdir(parents=True)
         (self.space / "drive_c/Program Files/App").mkdir(parents=True)
@@ -167,7 +167,7 @@ class Run(unittest.TestCase):
         self.run_tool("--mode", "folder", out="/x/a", env={"LANG": "fr_CA.UTF-8"})
         self.assertEqual(self.called()[:2], ["--title", "Sélectionner un dossier"])
 
-    def test_the_windows_title_in_the_other_languages_of_raye(self):
+    def test_the_windows_title_in_the_other_languages_of_slate(self):
         for lang, title in (("es_ES.UTF-8", "Guardar como"), ("de_DE.UTF-8", "Speichern unter"),
                             ("pt_BR.UTF-8", "Salvar como"), ("it_IT.UTF-8", "Salva con nome")):
             self.run_tool("--mode", "save", out="/x/a", env={"LANG": lang})
@@ -237,15 +237,15 @@ class Patch(unittest.TestCase):
             self.assertIn(where, self.text)
 
     def test_helper_path_and_switch(self):
-        self.assertIn("/opt/raye-wine/bin/raye-file-dialog", self.text)
-        self.assertIn("RAYE_FILE_DIALOG", self.text)
+        self.assertIn("/opt/slate-wine/bin/slate-file-dialog", self.text)
+        self.assertIn("SLATE_FILE_DIALOG", self.text)
 
     def test_own_templates_keep_the_old_dialog(self):
         self.assertIn("OFN_ENABLETEMPLATE", self.text)
 
     def test_helper_is_installed(self):
         rules = (ROOT / "debian" / "rules").read_text()
-        self.assertIn("release/windows/raye-file-dialog", rules)
+        self.assertIn("release/windows/slate-file-dialog", rules)
 
 
 if __name__ == "__main__":

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-"""release/windows/raye-windows-package: what a double-click on a Store
+"""release/windows/slate-windows-package: what a double-click on a Store
 package (.msix, .appx and their bundles) leads to.
 
     python3 -I -B -m unittest discover -s tests
@@ -7,7 +7,7 @@ package (.msix, .appx and their bundles) leads to.
 Built on small packages made here with zipfile, the way the Store makes
 them: a manifest, percent-encoded names, VFS folders, bundles of packages.
 Nothing runs a Windows program; the step that hands the program to
-raye-run-windows is checked by the command it would run.
+slate-run-windows is checked by the command it would run.
 """
 import importlib.machinery
 import importlib.util
@@ -22,12 +22,12 @@ from unittest import mock
 import zipfile
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TOOL = ROOT / "release" / "windows" / "raye-windows-package"
+TOOL = ROOT / "release" / "windows" / "slate-windows-package"
 sys.dont_write_bytecode = True
 
 
 def load():
-    loader = importlib.machinery.SourceFileLoader("raye_windows_package", str(TOOL))
+    loader = importlib.machinery.SourceFileLoader("slate_windows_package", str(TOOL))
     spec = importlib.util.spec_from_loader(loader.name, loader)
     mod = importlib.util.module_from_spec(spec)
     loader.exec_module(mod)
@@ -222,14 +222,14 @@ class Launch(unittest.TestCase):
     def test_the_start_entry_runs_the_program_and_shows_its_icon(self):
         text = pkg.desktop_entry("Acme Tool", "/home/a b/x/Tool/Tool.exe", "/home/a b/x/i.png")
         self.assertIn("Name=Acme Tool\n", text)
-        self.assertIn('Exec=raye-run-windows "/home/a b/x/Tool/Tool.exe"\n', text)
+        self.assertIn('Exec=slate-run-windows "/home/a b/x/Tool/Tool.exe"\n', text)
         self.assertIn("Icon=/home/a b/x/i.png\n", text)
         self.assertIn("StartupWMClass=tool.exe\n", text)
 
     def test_quotes_and_dollars_are_escaped(self):
         text = pkg.desktop_entry("X", '/h/a"$b/T.exe', "")
-        self.assertIn(r'Exec=raye-run-windows "/h/a\"\$b/T.exe"', text)
-        self.assertIn("Icon=raye-eye\n", text)
+        self.assertIn(r'Exec=slate-run-windows "/h/a\"\$b/T.exe"', text)
+        self.assertIn("Icon=slate-eye\n", text)
 
     def test_folder_name_is_safe(self):
         self.assertEqual(pkg.slug("Acme.Tool"), "acme-tool")
@@ -270,10 +270,10 @@ class Words(unittest.TestCase):
 class Packaging(unittest.TestCase):
     def test_the_package_ships_the_tool_and_its_file_types(self):
         rules = (ROOT / "debian" / "rules").read_text()
-        self.assertIn("usr/bin/raye-windows-package", rules)
-        self.assertIn("usr/share/applications/org.raye.windows.package.desktop", rules)
-        self.assertIn("usr/share/applications", (ROOT / "debian" / "raye-wine.install").read_text().split())
-        desktop = (ROOT / "release" / "windows" / "org.raye.windows.package.desktop").read_text()
+        self.assertIn("usr/bin/slate-windows-package", rules)
+        self.assertIn("usr/share/applications/org.slate.windows.package.desktop", rules)
+        self.assertIn("usr/share/applications", (ROOT / "debian" / "slate-wine.install").read_text().split())
+        desktop = (ROOT / "release" / "windows" / "org.slate.windows.package.desktop").read_text()
         types = set(re.search(r"(?m)^MimeType=(.*)$", desktop).group(1).strip(";").split(";"))
         self.assertEqual(types, {"application/msix", "application/appx",
                                  "application/msixbundle", "application/appxbundle"})

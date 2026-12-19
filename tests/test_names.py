@@ -23,7 +23,7 @@ check-names.sh keeps:
   was built from; that is its job.
 - README and *.md. Developer documentation.
 - Vcs-Git and other URLs. A repository address is not a sentence.
-- the lowercase token `raye-wine`: the package's own name and the folder
+- the lowercase token `slate-wine`: the package's own name and the folder
   it lives in. Changing those is not a string fix, and a user who reads
   a path that deep has already left the interface behind.
 - WINEPREFIX and friends: environment variables, never shown.
@@ -43,8 +43,8 @@ NAME = re.compile(r"\bWine\b")
 
 # Things that contain the letters but are not the name shown to a user.
 ALLOWED = (
-    re.compile(r"raye-wine"),            # the package, and /opt/raye-wine
-    re.compile(r"raye_wine"),            # the same, as a C or shell name
+    re.compile(r"slate-wine"),            # the package, and /opt/slate-wine
+    re.compile(r"slate_wine"),            # the same, as a C or shell name
     re.compile(r"\bWINE[A-Z_]*\b"),      # WINEPREFIX, WINEDLLOVERRIDES...
     re.compile(r"WINE_(TRACE|ERR|WARN|FIXME|DEFAULT)"),
     re.compile(r"Software.{1,4}Wine"),   # registry paths, not sentences
@@ -57,7 +57,7 @@ def leaks(text):
     """The name, as a word, in something a user reads. [] when clean.
 
     Only the words left after the allowed tokens are removed count, so
-    `/opt/raye-wine` is silent and `Wine Mono` is not.
+    `/opt/slate-wine` is silent and `Wine Mono` is not.
     """
     stripped = text
     for allowed in ALLOWED:
@@ -83,9 +83,9 @@ class TheDetector(unittest.TestCase):
         self.assertEqual(len(leaks("Wine Mono and Wine Gecko")), 2)
 
     def test_it_stays_quiet_for_the_package_and_its_folder(self):
-        self.assertEqual(leaks("kept in /opt/raye-wine so it never clashes"), [])
-        self.assertEqual(leaks("raye-wine (11.21-1~raye1) resolute"), [])
-        self.assertEqual(leaks('app.pApplicationName = "raye-wine-gpu";'), [])
+        self.assertEqual(leaks("kept in /opt/slate-wine so it never clashes"), [])
+        self.assertEqual(leaks("slate-wine (11.21-1~slate1) resolute"), [])
+        self.assertEqual(leaks('app.pApplicationName = "slate-wine-gpu";'), [])
 
     def test_it_stays_quiet_for_things_no_user_sees(self):
         self.assertEqual(leaks('WINEDLLOVERRIDES="winex11.drv=d"'), [])
@@ -182,12 +182,12 @@ class WhatTheStoreSays(unittest.TestCase):
                                      (path.name, n, line))
 
     def test_the_reader_shows_nothing_of_it(self):
-        reader = ROOT / "release" / "windows" / "raye-windows-titles"
+        reader = ROOT / "release" / "windows" / "slate-windows-titles"
         for n, line in enumerate(reader.read_text(encoding="utf-8").splitlines(), 1):
             if is_comment(line):
                 continue
             for text in quoted(line):
-                self.assertEqual(leaks(text), [], "raye-windows-titles:%d %r" %
+                self.assertEqual(leaks(text), [], "slate-windows-titles:%d %r" %
                                  (n, text))
 
 

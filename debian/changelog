@@ -1,6 +1,6 @@
-raye-wine (11.22-1~raye6) resolute; urgency=medium
+slate-wine (11.22-1~slate6) resolute; urgency=medium
 
-  * Raye 2.5: Raye ASIO really reports 44,100 Hz to FL Studio once the
+  * Slate 2.5: Slate ASIO really reports 44,100 Hz to FL Studio once the
     graph runs at it. It read the rate after letting go of the graph and
     got PipeWire's default 48,000, so FL showed "Open at 48000Hz" in red
     while its project ran at 44.1 kHz.
@@ -13,20 +13,20 @@ raye-wine (11.22-1~raye6) resolute; urgency=medium
 
  -- techoraye <techoraye@users.noreply.github.com>  Thu, 17 Dec 2026 06:17:15 +0000
 
-raye-wine (11.22-1~raye5) resolute; urgency=medium
+slate-wine (11.22-1~slate5) resolute; urgency=medium
 
-  * Raye 2.5: FL Studio runs at 44.1 kHz with Raye ASIO. The driver
+  * Slate 2.5: FL Studio runs at 44.1 kHz with Slate ASIO. The driver
     reports the current sample rate when it changes between audio
     buffers, even before the first buffer arrives, so FL no longer says
     the driver cannot use 44,100 Hz.
-  * Switching FL Studio from Raye ASIO to another audio driver, or closing
+  * Switching FL Studio from Slate ASIO to another audio driver, or closing
     it while sound plays, no longer frees the driver under its own sound
     thread.
-  * Windows programs' file dialogs open Raye's own file chooser.
+  * Windows programs' file dialogs open Slate's own file chooser.
 
  -- techoraye <techoraye@users.noreply.github.com>  Wed, 16 Dec 2026 13:00:00 +0000
 
-raye-wine (11.22-1~raye4) resolute; urgency=medium
+slate-wine (11.22-1~slate4) resolute; urgency=medium
 
   * Windows games start on graphics cards that cannot run DXVK (Intel HD
     Graphics 5500 and other older GPUs): every feature and extension DXVK
@@ -34,14 +34,14 @@ raye-wine (11.22-1~raye4) resolute; urgency=medium
     draws with OpenGL otherwise. Direct3D 12 is checked on its own.
   * The answer is kept until the GPU, its driver or the kernel changes,
     and the choice is written once to the journal in plain words
-    (journalctl -t raye-winlayer).
+    (journalctl -t slate-winlayer).
   * direct3d=vulkan, opengl or auto in windows.conf, in a program's
-    .raye-windows.conf or in RAYE_WINDOWS_DIRECT3D forces the choice.
-  * raye-wine-gpu --proton tells Raye Proton when to use OpenGL.
+    .slate-windows.conf or in SLATE_WINDOWS_DIRECT3D forces the choice.
+  * slate-wine-gpu --proton tells Slate Proton when to use OpenGL.
 
  -- techoraye <techoraye@users.noreply.github.com>  Thu, 11 Dec 2026 01:00:00 +0000
 
-raye-wine (11.22-1~raye3) resolute; urgency=medium
+slate-wine (11.22-1~slate3) resolute; urgency=medium
 
   * Direct3D games start on GPUs that DXVK cannot use (older Intel HD):
     the features DXVK 3.1 needs are checked, and the builtin path is used
@@ -49,7 +49,7 @@ raye-wine (11.22-1~raye3) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Wed, 02 Dec 2026 10:12:37 +0000
 
-raye-wine (11.22-1~raye2) resolute; urgency=medium
+slate-wine (11.22-1~slate2) resolute; urgency=medium
 
   * Windows programs run on Wine 11.22: newer locale data, address space
     randomization, better Tahoma, and 34 fixes from the release.
@@ -57,7 +57,7 @@ raye-wine (11.22-1~raye2) resolute; urgency=medium
     install again instead of quitting at once.
   * When a Windows program crashes, the message now links to a page that
     says what you can try, in English and French.
-  * New raye-windows-inspect command: says whether a .exe or .msi is a
+  * New slate-windows-inspect command: says whether a .exe or .msi is a
     32-bit, 64-bit or ARM program, or which installer it is and how it
     installs without questions, without running it.
   * The crash dialog, setup prompts, package messages and file dialog titles
@@ -66,13 +66,13 @@ raye-wine (11.22-1~raye2) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 26 Nov 2026 02:00:00 +0000
 
-raye-wine (11.21-1~raye7) resolute; urgency=medium
+slate-wine (11.21-1~slate7) resolute; urgency=medium
 
   * rekordbox gets its own settings, and programs that refuse to start
     when they see the layer's version can be told not to see it.
   * Checked settings for 14 more Windows programs; FL Studio and Affinity
     marked as partly working.
-  * Windows programs open and save files with Raye's own dialog, starting
+  * Windows programs open and save files with Slate's own dialog, starting
     in Documents, and folders like Documents keep their usual names in the
     program.
   * System information tools show Windows device names, and a USB serial
@@ -80,19 +80,19 @@ raye-wine (11.21-1~raye7) resolute; urgency=medium
   * Windows programs that use Media Foundation see the camera, in the
     sizes and formats it really gives, and 32-bit camera programs no
     longer crash on the format list.
-  * Raye Synth is the first MIDI output, like the synth Windows ships, so
+  * Slate Synth is the first MIDI output, like the synth Windows ships, so
     MIDI Mapper no longer picks a silent port. Documents printed to PDF no
     longer name the layer as their creator.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 17:00:00 +0000
 
-raye-wine (11.21-1~raye6) resolute; urgency=medium
+slate-wine (11.21-1~slate6) resolute; urgency=medium
 
   * Affinity and TikTok LIVE Studio get their own settings.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 10:00:00 +0000
 
-raye-wine (11.21-1~raye5) resolute; urgency=medium
+slate-wine (11.21-1~slate5) resolute; urgency=medium
 
   * Windows programs get the fonts they ask for (Arial, Calibri, Courier
     New, Segoe UI...), MS Sans Serif text is smooth, 32-bit games can use
@@ -101,14 +101,14 @@ raye-wine (11.21-1~raye5) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 19 Nov 2026 05:00:00 +0000
 
-raye-wine (11.21-1~raye4) resolute; urgency=medium
+slate-wine (11.21-1~slate4) resolute; urgency=medium
 
   * Ship the layer in six parts (32-bit side, .NET, web views for 64-bit
     and 32-bit programs, Direct3D on Vulkan) so no package is over 90 MB.
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Fri, 13 Nov 2026 12:38:42 +0000
 
-raye-wine (11.21-1~raye3) resolute; urgency=medium
+slate-wine (11.21-1~slate3) resolute; urgency=medium
 
   * Windows programs no longer bring up the screen share picker on their
     own. It comes after a click or a key in the program, within 5 seconds,
@@ -125,11 +125,11 @@ raye-wine (11.21-1~raye3) resolute; urgency=medium
   * The mouse, keyboard, ACM codecs, DirectDraw devices, MCI players, the
     C++ runtime error box and WMI devices no longer show the old project
     name.
-  * Ships raye-windows-titles, the per-title answers and the Roblox
+  * Ships slate-windows-titles, the per-title answers and the Roblox
     profiles; it says before anything runs that the Windows Minecraft
     launcher and Bedrock can't work, and points to Java in the Store.
-  * New raye-wine-compat, which gives winetricks the wine it asks for.
-  * Raye ASIO switches the sound to 44.1 kHz when a program asks for it,
+  * New slate-wine-compat, which gives winetricks the wine it asks for.
+  * Slate ASIO switches the sound to 44.1 kHz when a program asks for it,
     FL Studio's default, and PipeWire may run at 44.1 or 48 kHz.
   * Depends on PipeWire's JACK library and the GStreamer plugins Windows
     programs play media through.
@@ -140,9 +140,9 @@ raye-wine (11.21-1~raye3) resolute; urgency=medium
 
  -- techoraye <190692880+techoraye@users.noreply.github.com>  Thu, 12 Nov 2026 20:38:14 +0000
 
-raye-wine (11.21-1~raye1) resolute; urgency=medium
+slate-wine (11.21-1~slate1) resolute; urgency=medium
 
-  * First build: Wine 11.21 with the Raye patches, in /opt/raye-wine.
+  * First build: Wine 11.21 with the Slate patches, in /opt/slate-wine.
     WoW64 runs 32-bit programs without any 32-bit system library. DXVK
     3.1.1, VKD3D-Proton 3.1 and DXVK-NVAPI 0.9.3 in every prefix, Wine
     Mono 11.3.0 and Wine Gecko 2.47.4 shipped. Users see "Windows

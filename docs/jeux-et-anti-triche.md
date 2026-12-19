@@ -1,46 +1,46 @@
-# Jeux, programmes Windows et anti-triche sur Raye
+# Jeux, programmes Windows et anti-triche sur Slate
 
-Ce que Raye peut promettre aujourd'hui pour un jeu ou un programme Windows,
+Ce que Slate peut promettre aujourd'hui pour un jeu ou un programme Windows,
 et ce qu'il ne promet pas. Chaque ligne a sa source ; rien n'est déduit d'un
 lanceur qui s'est simplement ouvert. Les mêmes réponses sont lues par
-`raye-windows-titles` (`release/windows/titles/`), et c'est ce fichier-là qui
+`slate-windows-titles` (`release/windows/titles/`), et c'est ce fichier-là qui
 fait foi : si les deux divergent, il a raison et celui-ci est à refaire
 (`tools/titles-doc.py games.json` régénère les tableaux).
 
 Données : liste AreWeAntiCheatYet (`games.json`, commit `6c26305`, relue le
-2026-11-06), plus ce que Raye a vérifié lui-même (`50-raye.titles`).
+2026-11-06), plus ce que Slate a vérifié lui-même (`50-slate.titles`).
 
 ## Les trois chemins
 
 1. **Un programme Windows sans anti-triche** : double-clic sur le `.exe` ou le
    `.msi`, il s'installe dans son propre espace et prend une entrée dans
-   Démarrer. C'est la couche Windows de Raye.
-2. **Un jeu vendu sur Steam** : Steam pour Raye (dans le Store), puis Proton.
+   Démarrer. C'est la couche Windows de Slate.
+2. **Un jeu vendu sur Steam** : Steam pour Slate (dans le Store), puis Proton.
    C'est Steam qui télécharge Proton et, quand le jeu en a besoin, le module
-   Linux d'Easy Anti-Cheat ou de BattlEye. Raye ne livre aucun de ces modules
+   Linux d'Easy Anti-Cheat ou de BattlEye. Slate ne livre aucun de ces modules
    et n'en a pas besoin sur ce chemin.
-3. **Un jeu dont l'anti-triche refuse ce système** : non. Raye le dit avant
+3. **Un jeu dont l'anti-triche refuse ce système** : non. Slate le dit avant
    le téléchargement, avec la raison. Aucun contournement, ni dans les données
    ni dans le code : contourner un anti-triche fait bannir le compte du joueur,
    et c'est l'argument des éditeurs pour rester loin de Linux.
 
-Où l'utilisateur le voit aujourd'hui : Steam pour Raye est dans le Store
+Où l'utilisateur le voit aujourd'hui : Steam pour Slate est dans le Store
 (« Essentiels » et « Jouer ensemble »), Heroic aussi. Le Store n'a **pas
 encore de fiche pour un jeu Windows** : la réponse d'un titre n'apparaît
-qu'au double-clic sur son installeur, quand Raye le reconnaît (Roblox,
+qu'au double-clic sur son installeur, quand Slate le reconnaît (Roblox,
 le lanceur Windows de Minecraft). Une fiche de jeu qui dirait « passe par
 Steam + Proton » reste à faire.
 
-## Ce qui a été essayé sur Raye
+## Ce qui a été essayé sur Slate
 
-Essais du 2026-11-11 et du 2026-11-12 avec raye-wine 11.21, **sans carte graphique** : Direct3D
+Essais du 2026-11-11 et du 2026-11-12 avec slate-wine 11.21, **sans carte graphique** : Direct3D
 passe par le rendu logiciel (llvmpipe), donc un programme qui s'affiche ici ne
 dit rien de sa vitesse sur un vrai PC, et un jeu qui ne s'affiche pas ici peut
 très bien tourner avec un GPU. Deux endroits :
 
-- **chroot** : raye-wine seul, sans bureau, sans son, sans Vulkan. Dit si le
-  programme démarre sur la couche, pas s'il s'intègre à Raye.
-- **la VM de test** : Raye 0.3, plus raye-wine 11.21 et les raye-base de travail
+- **chroot** : slate-wine seul, sans bureau, sans son, sans Vulkan. Dit si le
+  programme démarre sur la couche, pas s'il s'intègre à Slate.
+- **la VM de test** : Slate 0.3, plus slate-wine 11.21 et les slate-base de travail
   (rien de cela n'est encore publié : la 0.3 publiée installe winehq-stable),
   session Plasma, double-clic depuis Fichiers. Dit ce que voit l'utilisateur.
 
@@ -50,27 +50,27 @@ que ce contrôle a confirmé.
 | Programme | Où | Résultat |
 |---|---|---|
 | Minecraft : Java Edition | la VM de test | Le Store installe « Minecraft Launcher » (Flathub `com.mojang.Minecraft`), le lanceur s'ouvre jusqu'à « Sign in with Microsoft ». Pas plus loin sans compte : aucune partie jouée. |
-| Minecraft : `.deb` de minecraft.net | chroot | Refusé par apt (`libgdk-pixbuf2.0-0`, ancien nom) ; Raye fournit ce nom depuis le 2026-11-11 et apt l'accepte alors. Au double-clic, Fichiers ouvre le `.deb` comme une archive : le chemin normal reste le Store. |
-| Minecraft : lanceur Windows (`MinecraftInstaller.exe`) | chroot, la VM de test | Quitte aussitôt sans fenêtre (`Windows.Foundation.UniversalApiContract` introuvable : c'est une appli Windows Runtime). Au double-clic, Raye le dit maintenant (« Minecraft ne peut pas fonctionner sur Raye… »), puis propose le Store, qui ouvre la fiche Minecraft Launcher. Si l'on choisit quand même « Windows » : rien à l'écran, et un espace de 450 Mo reste derrière (défaut ouvert). |
+| Minecraft : `.deb` de minecraft.net | chroot | Refusé par apt (`libgdk-pixbuf2.0-0`, ancien nom) ; Slate fournit ce nom depuis le 2026-11-11 et apt l'accepte alors. Au double-clic, Fichiers ouvre le `.deb` comme une archive : le chemin normal reste le Store. |
+| Minecraft : lanceur Windows (`MinecraftInstaller.exe`) | chroot, la VM de test | Quitte aussitôt sans fenêtre (`Windows.Foundation.UniversalApiContract` introuvable : c'est une appli Windows Runtime). Au double-clic, Slate le dit maintenant (« Minecraft ne peut pas fonctionner sur Slate… »), puis propose le Store, qui ouvre la fiche Minecraft Launcher. Si l'on choisit quand même « Windows » : rien à l'écran, et un espace de 450 Mo reste derrière (défaut ouvert). |
 | Minecraft : Bedrock pour Windows | - | Ne s'installe que par le Microsoft Store : impossible ici. Même message que ci-dessus. |
-| VLC 3.0.24 (Windows) | la VM de test | **En partie** : au double-clic Raye propose VLC pour Raye ; avec « Windows », l'installeur va au bout, trois entrées dans Démarrer et une icône sur le bureau, un son joué (flux PipeWire « VLC media player »), désinstallé par `raye-windows uninstall` (espace, entrées et icône retirés). **Aucune vidéo essayée** : pas marqué « works ». |
-| WinRAR 7.23 | la VM de test | **Marche** (avec le correctif non publié) : double-clic, installation, entrée Démarrer, ouverture depuis Démarrer, un zip de 61,7 Mo extrait à l'identique (empreintes comparées). La désinstallation échouait (« failed to open C:\\Program ») : corrigé dans raye-base (iso c575148). Contrôlé le 2026-11-12 : avec le lanceur de la 0.3 publiée, le bouton Désinstaller de Paramètres dit « Couldn't uninstall » ; avec le lanceur corrigé, la commande que Paramètres exécute désinstalle (rc 0, espace retiré). Le bouton lui-même reste à refaire une fois raye-base reconstruit. |
+| VLC 3.0.24 (Windows) | la VM de test | **En partie** : au double-clic Slate propose VLC pour Slate ; avec « Windows », l'installeur va au bout, trois entrées dans Démarrer et une icône sur le bureau, un son joué (flux PipeWire « VLC media player »), désinstallé par `slate-windows uninstall` (espace, entrées et icône retirés). **Aucune vidéo essayée** : pas marqué « works ». |
+| WinRAR 7.23 | la VM de test | **Marche** (avec le correctif non publié) : double-clic, installation, entrée Démarrer, ouverture depuis Démarrer, un zip de 61,7 Mo extrait à l'identique (empreintes comparées). La désinstallation échouait (« failed to open C:\\Program ») : corrigé dans slate-base (iso c575148). Contrôlé le 2026-11-12 : avec le lanceur de la 0.3 publiée, le bouton Désinstaller de Paramètres dit « Couldn't uninstall » ; avec le lanceur corrigé, la commande que Paramètres exécute désinstalle (rc 0, espace retiré). Le bouton lui-même reste à refaire une fois slate-base reconstruit. |
 | Chocolate Doom 3.1.1 + Freedoom (SDL2, Direct3D 9) | la VM de test | Double-clic sur le `.exe` : plein écran, démo, nouvelle partie, déplacement et tir au clavier, flux son « Chocolate Doom ». Quelques secondes de jeu seulement. |
-| Paint.NET 5.2 | chroot, la VM de test | **Refusé par son installeur** : « Setup cannot continue because its files have been modified or are damaged » (après environ une minute sans rien à l'écran, le temps que Raye installe les composants .NET). Le fichier est intact. Cause trouvée : l'installeur demande l'empreinte SHA-256 du certificat de signature, que la couche ne savait pas donner. Corrigée dans raye-wine (pas encore dans un paquet) ; avec ce correctif l'installeur dépasse ce contrôle puis plante (0xC0000005) en interrogeant la carte graphique (`DxgiAdapterExtensions.IsAdvancedEnough`), ici sans GPU : à refaire sur un vrai PC. |
-| Spotify (installeur Windows) | chroot | S'installe (22 s), aucune fenêtre en 60 s. Au double-clic, Raye propose Spotify pour Raye. |
-| Epic Games Launcher 20.3.3 | chroot | S'installe (77 s), se met à jour puis plante en boucle. Au double-clic, Raye propose Heroic (Store). |
-| Steam (client Windows) | chroot | S'installe, télécharge sa mise à jour (2,3 Go), puis ouvre sa fenêtre de connexion, mais sans aucun texte (libellés absents). Au double-clic, Raye propose Steam pour Raye : c'est le bon chemin, Proton compris. |
-| Steam pour Raye (Store, Flathub) | la VM de test | Installé depuis le Store (1,4 Go), se met à jour (483 Mo) et va jusqu'à « Sign in with account name » / QR. Pas plus loin sans compte : aucun jeu, ni Proton, essayé. |
+| Paint.NET 5.2 | chroot, la VM de test | **Refusé par son installeur** : « Setup cannot continue because its files have been modified or are damaged » (après environ une minute sans rien à l'écran, le temps que Slate installe les composants .NET). Le fichier est intact. Cause trouvée : l'installeur demande l'empreinte SHA-256 du certificat de signature, que la couche ne savait pas donner. Corrigée dans slate-wine (pas encore dans un paquet) ; avec ce correctif l'installeur dépasse ce contrôle puis plante (0xC0000005) en interrogeant la carte graphique (`DxgiAdapterExtensions.IsAdvancedEnough`), ici sans GPU : à refaire sur un vrai PC. |
+| Spotify (installeur Windows) | chroot | S'installe (22 s), aucune fenêtre en 60 s. Au double-clic, Slate propose Spotify pour Slate. |
+| Epic Games Launcher 20.3.3 | chroot | S'installe (77 s), se met à jour puis plante en boucle. Au double-clic, Slate propose Heroic (Store). |
+| Steam (client Windows) | chroot | S'installe, télécharge sa mise à jour (2,3 Go), puis ouvre sa fenêtre de connexion, mais sans aucun texte (libellés absents). Au double-clic, Slate propose Steam pour Slate : c'est le bon chemin, Proton compris. |
+| Steam pour Slate (Store, Flathub) | la VM de test | Installé depuis le Store (1,4 Go), se met à jour (483 Mo) et va jusqu'à « Sign in with account name » / QR. Pas plus loin sans compte : aucun jeu, ni Proton, essayé. |
 | Notepad++ 8.9.9 | la VM de test | Son profil n'était pas reconnu quand l'installeur était lancé depuis Téléchargements (motif développé contre le dossier) : corrigé, l'espace s'appelle bien `notepad-plus-plus`. |
 | 7-Zip 26.06 | la VM de test | **Marche** : installé par double-clic, entrée « 7-Zip File Manager », ouverture depuis Démarrer, désinstallé depuis Paramètres sans erreur (contrôle du 2026-11-12). |
-| Notepad++ 8.9.9 (installation et désinstallation) | la VM de test | S'installe par double-clic, entrée Démarrer, désinstallé par `raye-windows uninstall` (rapport de la couche Windows du 2026-11-11). Sa barre de menus s'affiche à la verticale. |
-| FL Studio 2026 (26.1.7) | la VM de test | **En partie.** Installation par double-clic (avec Edge WebView2) ; version d'essai sans compte. Le pilote Raye ASIO s'ouvre (48 kHz, tampon 256, choisi depuis le panneau ASIO de FL). Un installeur de VST (Surge XT) s'installe dans l'espace de FL et FL le trouve et le charge ; Sytrus joue sans coupure. Défauts : l'entrée Démarrer de FL n'ouvre rien tant que raye-store n'est pas reconstruit (arguments faits d'un seul NUL) ; « Wine midi mapper » visible dans ses réglages MIDI (corrigé dans le code, pas encore dans un paquet) ; entrées MIDI PipeWire en échec ; **dans le paquet essayé, Raye ASIO refusait 44,1 kHz**. Le patch actuel offre 44,1 et 48 kHz, demande le changement avec `PIPEWIRE_RATE` et ne renvoie le succès que si le graphe suit ; le profil FL règle `PIPEWIRE_LATENCY=256/48000`, qui fixe une latence demandée, pas à lui seul l'horloge du graphe. Pendant une lecture sur le laptop, `pw-top` a montré FL64 à 44,1 kHz alors que l'horloge PipeWire et la sortie AirPods restaient à 48 kHz ; l'utilisateur constate que FL affiche 48 kHz. Cela établit les deux taux client/graphe dans cette condition, mais pas encore les essais complets avec les deux pilotes, lecture arrêtée et active. Le paquet observé est raye-wine 11.22-1~raye4, alors que le changelog de cette source s'arrête à raye3. Une erreur FL Studio ASIO (« Couldn't initialize rendering in shared mode », code -2004287473) a aussi été rapportée en changeant de pilote. Le nouveau correctif de cycle de vie retient le pilote jusqu'à la fin du thread callback et évite de le relancer avant son arrêt ; il reste à compiler et à tester en basculant réellement entre pilotes, sans remplacer le pilote installé. La lecture d'un projet de ~40 pistes était **hachée** (1 850 trous en 5 min à 256, 71 en 92 s à 512) avec le rendu logiciel de cette VM, ce qui ne dit rien d'un vrai PC. |
-| FL Studio 2026 (laptop, projet vide) | le laptop | Le 2026-12-14, l'alerte au démarrage indique que le pilote Raye ASIO installé ne peut pas régler/supporter 44 100 Hz ; le correctif source n'est pas installé. Deux glisser-déposer X11 synthétiques de `3x Osc` vers le Channel Rack ont créé deux instances sans plantage, et la barre des tâches est restée visible sous la fenêtre maximisée. Aucun audio n'a été lu et aucun pilote/taux n'a été changé. Ce test confirme l'instanciation, pas la sensation d'un glisser manuel à la souris. |
-| Roblox Studio 0.747 | la VM de test | **En partie.** Installation par double-clic (espace de 3,1 Go), démarre et ouvre sa page de connexion. Pas de mode hors ligne : il faut un compte. La page de connexion ne prend aucune frappe au clavier et sa vue web s'arrête au bout d'environ 65 s. L'entrée Démarrer n'ouvre rien tant que raye-store n'est pas reconstruit. Une fenêtre « Partager l'écran » s'ouvre toute seule au démarrage (défaut de la capture, voir plus bas). |
-| Roblox (le jeu) | la VM de test | **Refusé, exprès** : au double-clic sur l'installeur, Raye dit « Roblox ne peut pas fonctionner sur Raye. Roblox bloque ce système exprès ; c'est à son éditeur de l'autoriser. » Fermer n'installe rien. Aucun contournement. |
-| OBS Studio 33 (Windows) | la VM de test | **Pas prêt.** Avec le raye-wine publié, s'arrête au démarrage (fonction GDI32 manquante, corrigée dans le code, pas encore dans un paquet). Avec le correctif : enregistre 60 s avec l'écran, le son du PC et le micro, mais l'image arrive 40 à 150 ms après le son selon la charge, et OBS affiche à chaque démarrage sa propre fenêtre d'avertissement qui nomme la couche. |
-| OBS Studio (Raye) | la VM de test | **Marche** : image et son en phase, pas de trou. C'est celle qu'il faut prendre. |
-| Discord (Windows) | la VM de test | S'installe, arrive à l'écran de connexion. Une fenêtre « Partager l'écran » s'ouvre toute seule au démarrage (défaut ouvert). Partage d'écran non essayé : il faut un compte. Au double-clic, Raye propose d'abord Discord pour Raye. |
+| Notepad++ 8.9.9 (installation et désinstallation) | la VM de test | S'installe par double-clic, entrée Démarrer, désinstallé par `slate-windows uninstall` (rapport de la couche Windows du 2026-11-11). Sa barre de menus s'affiche à la verticale. |
+| FL Studio 2026 (26.1.7) | la VM de test | **En partie.** Installation par double-clic (avec Edge WebView2) ; version d'essai sans compte. Le pilote Slate ASIO s'ouvre (48 kHz, tampon 256, choisi depuis le panneau ASIO de FL). Un installeur de VST (Surge XT) s'installe dans l'espace de FL et FL le trouve et le charge ; Sytrus joue sans coupure. Défauts : l'entrée Démarrer de FL n'ouvre rien tant que slate-store n'est pas reconstruit (arguments faits d'un seul NUL) ; « Wine midi mapper » visible dans ses réglages MIDI (corrigé dans le code, pas encore dans un paquet) ; entrées MIDI PipeWire en échec ; **dans le paquet essayé, Slate ASIO refusait 44,1 kHz**. Le patch actuel offre 44,1 et 48 kHz, demande le changement avec `PIPEWIRE_RATE` et ne renvoie le succès que si le graphe suit ; le profil FL règle `PIPEWIRE_LATENCY=256/48000`, qui fixe une latence demandée, pas à lui seul l'horloge du graphe. Pendant une lecture sur le laptop, `pw-top` a montré FL64 à 44,1 kHz alors que l'horloge PipeWire et la sortie AirPods restaient à 48 kHz ; l'utilisateur constate que FL affiche 48 kHz. Cela établit les deux taux client/graphe dans cette condition, mais pas encore les essais complets avec les deux pilotes, lecture arrêtée et active. Le paquet observé est slate-wine 11.22-1~slate4, alors que le changelog de cette source s'arrête à slate3. Une erreur FL Studio ASIO (« Couldn't initialize rendering in shared mode », code -2004287473) a aussi été rapportée en changeant de pilote. Le nouveau correctif de cycle de vie retient le pilote jusqu'à la fin du thread callback et évite de le relancer avant son arrêt ; il reste à compiler et à tester en basculant réellement entre pilotes, sans remplacer le pilote installé. La lecture d'un projet de ~40 pistes était **hachée** (1 850 trous en 5 min à 256, 71 en 92 s à 512) avec le rendu logiciel de cette VM, ce qui ne dit rien d'un vrai PC. |
+| FL Studio 2026 (laptop, projet vide) | le laptop | Le 2026-12-14, l'alerte au démarrage indique que le pilote Slate ASIO installé ne peut pas régler/supporter 44 100 Hz ; le correctif source n'est pas installé. Deux glisser-déposer X11 synthétiques de `3x Osc` vers le Channel Rack ont créé deux instances sans plantage, et la barre des tâches est restée visible sous la fenêtre maximisée. Aucun audio n'a été lu et aucun pilote/taux n'a été changé. Ce test confirme l'instanciation, pas la sensation d'un glisser manuel à la souris. |
+| Roblox Studio 0.747 | la VM de test | **En partie.** Installation par double-clic (espace de 3,1 Go), démarre et ouvre sa page de connexion. Pas de mode hors ligne : il faut un compte. La page de connexion ne prend aucune frappe au clavier et sa vue web s'arrête au bout d'environ 65 s. L'entrée Démarrer n'ouvre rien tant que slate-store n'est pas reconstruit. Une fenêtre « Partager l'écran » s'ouvre toute seule au démarrage (défaut de la capture, voir plus bas). |
+| Roblox (le jeu) | la VM de test | **Refusé, exprès** : au double-clic sur l'installeur, Slate dit « Roblox ne peut pas fonctionner sur Slate. Roblox bloque ce système exprès ; c'est à son éditeur de l'autoriser. » Fermer n'installe rien. Aucun contournement. |
+| OBS Studio 33 (Windows) | la VM de test | **Pas prêt.** Avec le slate-wine publié, s'arrête au démarrage (fonction GDI32 manquante, corrigée dans le code, pas encore dans un paquet). Avec le correctif : enregistre 60 s avec l'écran, le son du PC et le micro, mais l'image arrive 40 à 150 ms après le son selon la charge, et OBS affiche à chaque démarrage sa propre fenêtre d'avertissement qui nomme la couche. |
+| OBS Studio (Slate) | la VM de test | **Marche** : image et son en phase, pas de trou. C'est celle qu'il faut prendre. |
+| Discord (Windows) | la VM de test | S'installe, arrive à l'écran de connexion. Une fenêtre « Partager l'écran » s'ouvre toute seule au démarrage (défaut ouvert). Partage d'écran non essayé : il faut un compte. Au double-clic, Slate propose d'abord Discord pour Slate. |
 | TikTok LIVE Studio 1.39.6 | chroot | S'installe ; au lancement, sans carte graphique, son processus graphique plante en boucle. À refaire sur un vrai PC (et il faut un compte pour passer en direct). |
 
 Défauts trouvés et corrigés dans le code le 2026-11-11 (pas encore dans un paquet publié) : « Désinstaller » dans Démarrer
@@ -90,7 +90,7 @@ Rien de ce qui suit n'a été vu sur un vrai GPU. The test VM n'en a pas, et le 
 propriétaire est le seul endroit prévu pour ça.
 
 - **Tout jeu en Direct3D 11 ou 12** (DXVK, VKD3D-Proton) : ici, sans Vulkan,
-  Raye retombe sur le Direct3D en OpenGL, qui n'est pas celui d'un vrai PC.
+  Slate retombe sur le Direct3D en OpenGL, qui n'est pas celui d'un vrai PC.
 - **Les jeux par Steam + Proton**, dont un des titres à Easy Anti-Cheat ou
   BattlEye activés par l'éditeur (liste plus bas) : en jeu, en ligne.
 - **Rocket League hors ligne** (Steam, Proton) : sa fiche dit les deux choses.
@@ -101,11 +101,11 @@ propriétaire est le seul endroit prévu pour ça.
   processeur, le rendu en WAV/MP3.
 - **Le client Windows de Steam et d'Epic** au-delà de leur mise à jour : à
   essayer sur un vrai PC avant de dire qu'ils ne marchent pas ; on propose de
-  toute façon Steam pour Raye et Heroic.
+  toute façon Steam pour Slate et Heroic.
 - **Paint.NET** avec le correctif crypt32 : son installeur plante sur la question
   de la carte graphique sans GPU.
 - **La capture d'écran des programmes Windows** (OBS, Discord, TikTok LIVE
-  Studio pour Windows) : noire dans le paquet raye-wine publié ; corrigée dans
+  Studio pour Windows) : noire dans le paquet slate-wine publié ; corrigée dans
   le code (une seule source demandée au portail, chaque écran découpé dans un
   partage du bureau entier) et prouvée dans la VM de test avec la bibliothèque
   reconstruite, pas encore dans un paquet. Restent à mesurer sur un vrai PC :
@@ -175,11 +175,11 @@ propriétaire est le seul endroit prévu pour ça.
 
 | Titre | Pourquoi (affiché avant le téléchargement) | Source |
 |---|---|---|
-| Minecraft for Windows (launcher and Bedrock Edition) | Son lanceur Windows et l'édition Bedrock exigent le Microsoft Store et le Windows Runtime, absents de ce système. L'édition Java a un lanceur Linux : il est dans le Store. | measured 2026-11-11, raye-wine 11.21: MinecraftInstaller.exe from minecraft.net quits with "Could not load file or assembly 'Windows.Foundation.UniversalApiContract'" and no window; minecraft.net/download (read 2026-11-11) offers Linux only the Java launcher (Debian, Arch, other distributions) and installs the Windows one through the Microsoft Store |
+| Minecraft for Windows (launcher and Bedrock Edition) | Son lanceur Windows et l'édition Bedrock exigent le Microsoft Store et le Windows Runtime, absents de ce système. L'édition Java a un lanceur Linux : il est dans le Store. | measured 2026-11-11, slate-wine 11.21: MinecraftInstaller.exe from minecraft.net quits with "Could not load file or assembly 'Windows.Foundation.UniversalApiContract'" and no window; minecraft.net/download (read 2026-11-11) offers Linux only the Java launcher (Debian, Arch, other distributions) and installs the Windows one through the Microsoft Store |
 
 ### Anti-triche activé pour Linux par l'éditeur, vendus sur Steam (153)
 
-Chemin : Steam pour Raye (Store) puis Proton. Aucun n'a encore été joué sur Raye.
+Chemin : Steam pour Slate (Store) puis Proton. Aucun n'a encore été joué sur Slate.
 
 | Titre | Anti-triche | Steam |
 |---|---|---|

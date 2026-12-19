@@ -31,7 +31,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 WINDOWS = ROOT / "release" / "windows"
 TITLES = WINDOWS / "titles"
 PROFILES = WINDOWS / "profiles"
-READER = WINDOWS / "raye-windows-titles"
+READER = WINDOWS / "slate-windows-titles"
 sys.dont_write_bytecode = True
 
 # The five words, and whether each is a positive claim about this system.
@@ -41,7 +41,7 @@ POSITIVE = {"works": True, "offline-only": True, "partial": True, "blocked": Fal
 
 
 def reader():
-    loader = importlib.machinery.SourceFileLoader("raye_windows_titles", str(READER))
+    loader = importlib.machinery.SourceFileLoader("slate_windows_titles", str(READER))
     spec = importlib.util.spec_from_loader(loader.name, loader)
     mod = importlib.util.module_from_spec(spec)
     loader.exec_module(mod)
@@ -144,21 +144,21 @@ class Links(unittest.TestCase):
 
     def test_a_generated_list_cannot_bury_a_verified_answer(self):
         # The order is the mechanism: files are read by name and the last
-        # one wins, so anything generated has to sort before 50-raye.
+        # one wins, so anything generated has to sort before 50-slate.
         names = [p.name for p in files()]
-        self.assertIn("50-raye.titles", names)
+        self.assertIn("50-slate.titles", names)
         for name in names:
-            if name == "50-raye.titles":
+            if name == "50-slate.titles":
                 continue
             text = (TITLES / name).read_text(encoding="utf-8")
             if "do not edit by hand" in text:
-                self.assertLess(name, "50-raye.titles",
+                self.assertLess(name, "50-slate.titles",
                                 "%s is generated but sorts after the verified "
                                 "file, so it would override it" % name)
 
     def test_the_hand_file_wins_where_both_name_a_title(self):
-        both = set(parse(TITLES / "50-raye.titles").sections())
-        others = [p for p in files() if p.name != "50-raye.titles"]
+        both = set(parse(TITLES / "50-slate.titles").sections())
+        others = [p for p in files() if p.name != "50-slate.titles"]
         overlap = set()
         for path in others:
             overlap |= both & set(parse(path).sections())
@@ -166,19 +166,19 @@ class Links(unittest.TestCase):
                                  "the generated list no longer names roblox?")
         mod = reader()
         env = str(TITLES)
-        os.environ["RAYE_WINDOWS_TITLES_PATH"] = env
+        os.environ["SLATE_WINDOWS_TITLES_PATH"] = env
         try:
             loaded = mod.load()
         finally:
-            del os.environ["RAYE_WINDOWS_TITLES_PATH"]
+            del os.environ["SLATE_WINDOWS_TITLES_PATH"]
         for tid in overlap:
-            self.assertEqual(loaded[tid]["from"], str(TITLES / "50-raye.titles"), tid)
+            self.assertEqual(loaded[tid]["from"], str(TITLES / "50-slate.titles"), tid)
 
 
 class Reader(unittest.TestCase):
     def run_reader(self, *args):
-        env = dict(os.environ, RAYE_WINDOWS_TITLES_PATH=str(TITLES),
-                   RAYE_WINDOWS_PROFILES_PATH=str(PROFILES))
+        env = dict(os.environ, SLATE_WINDOWS_TITLES_PATH=str(TITLES),
+                   SLATE_WINDOWS_PROFILES_PATH=str(PROFILES))
         env.pop("LANG", None)
         return subprocess.run([sys.executable, "-I", "-B", str(READER)] + list(args),
                               capture_output=True, text=True, env=env)
@@ -218,12 +218,12 @@ class Reader(unittest.TestCase):
         r = subprocess.run([sys.executable, "-I", "-B", str(READER), "--where"],
                            capture_output=True, text=True,
                            env={k: v for k, v in os.environ.items()
-                                if k != "RAYE_WINDOWS_TITLES_PATH"})
+                                if k != "SLATE_WINDOWS_TITLES_PATH"})
         self.assertEqual(r.returncode, 0, r.stderr)
         mod = reader()
         self.assertEqual(mod.directories(),
-                         ["/usr/share/raye/windows-titles",
-                          "/var/lib/raye/windows-titles"],
+                         ["/usr/share/slate/windows-titles",
+                          "/var/lib/slate/windows-titles"],
                          "the drop-in folder is how a title changes without an "
                          "image rebuild; losing it loses the mechanism")
 

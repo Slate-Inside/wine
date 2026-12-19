@@ -1,4 +1,4 @@
-Subject: wineps: name Raye as the creator of what it prints
+Subject: wineps: name Slate as the creator of what it prints
 
 The creator line of the PostScript ends up as the "Creator" of every PDF
 made by the Print to PDF printer, where any PDF viewer shows it.
@@ -12,7 +12,7 @@ index 7a8feea..cfad0d5 100644
  
  static const char psheader[] = /* title */
 -"%%%%Creator: Wine PostScript Driver\n"
-+"%%%%Creator: Raye\n"
++"%%%%Creator: Slate\n"
  "%%%%Title: %s\n"
  "%%%%BoundingBox: (atend)\n"
  "%%%%Pages: (atend)\n"

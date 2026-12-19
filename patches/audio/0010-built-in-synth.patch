@@ -1,7 +1,7 @@
 Subject: winealsa: a General MIDI synth that is always there
 
 Windows always lists its own synth as the first MIDI output, so MIDI music
-plays with nothing plugged in. Raye's synth (/usr/libexec/raye-synth) only
+plays with nothing plugged in. Slate's synth (/usr/libexec/slate-synth) only
 runs while something plays: it is listed first whenever it is installed,
 and started when a program opens it. Before this MIDI Mapper took the
 first device, which is "Midi Through" on most systems, and played nothing.
@@ -36,10 +36,10 @@ index def6c83..64160b9 100644
  
 +extern char **environ;
 +
-+/* Raye's own synthesizer only runs while something plays. It is always the
++/* Slate's own synthesizer only runs while something plays. It is always the
 + * first output, like the synth Windows ships, and starts when it is opened. */
-+static const char synth_name[] = "Raye Synth";
-+static const char synth_starter[] = "/usr/libexec/raye-synth";
++static const char synth_name[] = "Slate Synth";
++static const char synth_starter[] = "/usr/libexec/slate-synth";
 +
  static pthread_mutex_t seq_mutex = PTHREAD_MUTEX_INITIALIZER;
  static pthread_mutex_t in_buffer_mutex = PTHREAD_MUTEX_INITIALIZER;

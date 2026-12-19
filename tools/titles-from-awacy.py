@@ -1,12 +1,12 @@
 #!/usr/bin/python3 -I
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""Turns the community anti-cheat list into a Raye titles overlay.
+"""Turns the community anti-cheat list into a Slate titles overlay.
 
     tools/titles-from-awacy.py games.json > release/windows/titles/00-upstream.titles
 
 The 00- in the name is not decoration: titles files are read in name
 order and the last answer wins, so this generated list sits BELOW
-50-raye.titles and can never bury a verdict somebody measured.
+50-slate.titles and can never bury a verdict somebody measured.
 
 games.json comes from the Are We Anti-Cheat Yet? project
 (github.com/AreWeAntiCheatYet/AreWeAntiCheatYet). It is the only list
@@ -17,7 +17,7 @@ its facts are from and how old they are.
 
 What this does NOT do, on purpose:
 
-- it never writes state = works. That column is Raye's own verdict and
+- it never writes state = works. That column is Slate's own verdict and
   needs a machine and a date; a community list cannot supply either.
   Every title here comes out `untested` unless its anti-cheat is one
   that cannot work outside Windows at all, which is `blocked`.
@@ -88,9 +88,9 @@ def render(seen, commit, when):
            "#",
            "# Every line below is the PUBLISHER's half of the bargain, not ours:",
            "# `upstream` says what the publisher did, `state` stays `untested`",
-           "# until somebody plays the title on a real Raye machine and writes",
-           "# the machine and the date in 50-raye.titles. A title named here and",
-           "# in 50-raye.titles takes the 50- answer: files are read in name",
+           "# until somebody plays the title on a real Slate machine and writes",
+           "# the machine and the date in 50-slate.titles. A title named here and",
+           "# in 50-slate.titles takes the 50- answer: files are read in name",
            "# order and the last one that names a title wins, so this file is",
            "# the lowest answer there is and a verified one always beats it.",
            "#",

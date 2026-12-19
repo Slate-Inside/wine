@@ -2,9 +2,9 @@
 #
 # Every line below is the PUBLISHER's half of the bargain, not ours:
 # `upstream` says what the publisher did, `state` stays `untested`
-# until somebody plays the title on a real Raye machine and writes
-# the machine and the date in 50-raye.titles. A title named here and
-# in 50-raye.titles takes the 50- answer: files are read in name
+# until somebody plays the title on a real Slate machine and writes
+# the machine and the date in 50-slate.titles. A title named here and
+# in 50-slate.titles takes the 50- answer: files are read in name
 # order and the last one that names a title wins, so this file is
 # the lowest answer there is and a verified one always beats it.
 #

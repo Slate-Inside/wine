@@ -1,7 +1,7 @@
-Subject: dxgi: Duplicate outputs through rayecap
+Subject: dxgi: Duplicate outputs through slatecap
 
 IDXGIOutput1::DuplicateOutput and IDXGIOutput5::DuplicateOutput1 were
-stubs. rayecap is delay-loaded, so dxgi still loads without it.
+stubs. slatecap is delay-loaded, so dxgi still loads without it.
 ---
 diff --git a/dlls/dxgi/Makefile.in b/dlls/dxgi/Makefile.in
 index 6e66cfc..18f6a09 100644
@@ -11,7 +11,7 @@ index 6e66cfc..18f6a09 100644
  MODULE    = dxgi.dll
  IMPORTLIB = dxgi
  IMPORTS   = gdi32 dxguid uuid wined3d user32 win32u
-+DELAYIMPORTS = rayecap
++DELAYIMPORTS = slatecap
  EXTRAINCL = $(VKD3D_PE_CFLAGS)
  
  VER_PRODUCTVERSION = 6,0,6000,16386
@@ -23,7 +23,7 @@ index e828ed0..e32a157 100644
   */
  
  #include "dxgi_private.h"
-+#include "rayecap.h"
++#include "slatecap.h"
  
  WINE_DEFAULT_DEBUG_CHANNEL(dxgi);
  
@@ -35,7 +35,7 @@ index e828ed0..e32a157 100644
 +    TRACE("iface %p, device %p, output_duplication %p.\n", iface, device, output_duplication);
  
 -    return E_NOTIMPL;
-+    return RayeCaptureDuplicateOutput((IDXGIOutput *)iface, device, 0, NULL, output_duplication);
++    return SlateCaptureDuplicateOutput((IDXGIOutput *)iface, device, 0, NULL, output_duplication);
  }
  
  /* IDXGIOutput2 methods */
@@ -52,7 +52,7 @@ index e828ed0..e32a157 100644
 -    return E_NOTIMPL;
 +    if (!format_count || !formats)
 +        return E_INVALIDARG;
-+    return RayeCaptureDuplicateOutput((IDXGIOutput *)iface, device, format_count, (const int *)formats,
++    return SlateCaptureDuplicateOutput((IDXGIOutput *)iface, device, format_count, (const int *)formats,
 +            output_duplication);
  }
  

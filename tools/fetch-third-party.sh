@@ -1,10 +1,10 @@
 #!/bin/sh
-# Gets the files raye-wine ships next to Wine and puts them where it looks
+# Gets the files slate-wine ships next to Wine and puts them where it looks
 # for them, so nothing is downloaded when a program starts:
 #
 #   DXVK          Direct3D 8 to 11 on Vulkan    built from source by debian/rules
-#   VKD3D-Proton  Direct3D 12 on Vulkan         share/wine/raye/<arch>-windows
-#   DXVK-NVAPI    NVAPI for NVIDIA cards        share/wine/raye/<arch>-windows
+#   VKD3D-Proton  Direct3D 12 on Vulkan         share/wine/slate/<arch>-windows
+#   DXVK-NVAPI    NVAPI for NVIDIA cards        share/wine/slate/<arch>-windows
 #   Wine Mono     .NET programs                 share/wine/mono
 #   Wine Gecko    web pages inside programs     share/wine/gecko
 #
@@ -90,12 +90,12 @@ unpack() {
     tmp=$(mktemp -d)
     trap 'rm -rf "$tmp"' EXIT
     data=$prefix/share/wine
-    mkdir -p "$data/mono" "$data/gecko" "$data/raye/x86_64-windows" \
-             "$data/raye/i386-windows" "$data/raye/licenses"
-    : > "$data/raye/versions"
+    mkdir -p "$data/mono" "$data/gecko" "$data/slate/x86_64-windows" \
+             "$data/slate/i386-windows" "$data/slate/licenses"
+    : > "$data/slate/versions"
     entries | while read -r kind version sum url; do
         file=$cache/${url##*/}
-        echo "$kind $version" >> "$data/raye/versions"
+        echo "$kind $version" >> "$data/slate/versions"
         case $kind in
             mono)
                 tar -C "$data/mono" -xJf "$file" ;;
@@ -105,26 +105,26 @@ unpack() {
                 ;;  # built and installed by debian/rules
             vkd3d)
                 tar -C "$tmp" --zstd -xf "$file"
-                cp "$tmp/vkd3d-proton-$version"/x64/*.dll "$data/raye/x86_64-windows/"
-                cp "$tmp/vkd3d-proton-$version"/x86/*.dll "$data/raye/i386-windows/"
-                cp "$tmp/vkd3d-proton-$version/LICENSE" "$data/raye/licenses/vkd3d-proton" 2>/dev/null || true ;;
+                cp "$tmp/vkd3d-proton-$version"/x64/*.dll "$data/slate/x86_64-windows/"
+                cp "$tmp/vkd3d-proton-$version"/x86/*.dll "$data/slate/i386-windows/"
+                cp "$tmp/vkd3d-proton-$version/LICENSE" "$data/slate/licenses/vkd3d-proton" 2>/dev/null || true ;;
             nvapi)
                 mkdir "$tmp/nvapi"
                 tar -C "$tmp/nvapi" -xzf "$file"
-                cp "$tmp/nvapi/x64/nvapi64.dll" "$tmp/nvapi/x64/nvofapi64.dll" "$data/raye/x86_64-windows/"
-                cp "$tmp/nvapi/x32/nvapi.dll" "$data/raye/i386-windows/"
-                cp "$tmp/nvapi/LICENSE" "$data/raye/licenses/dxvk-nvapi" ;;
+                cp "$tmp/nvapi/x64/nvapi64.dll" "$tmp/nvapi/x64/nvofapi64.dll" "$data/slate/x86_64-windows/"
+                cp "$tmp/nvapi/x32/nvapi.dll" "$data/slate/i386-windows/"
+                cp "$tmp/nvapi/LICENSE" "$data/slate/licenses/dxvk-nvapi" ;;
             *) die "sources.txt: unknown kind $kind" ;;
         esac
     done
     # wine.inf copies exactly these: a missing one would stop the copy.
     # DXVK's must be installed before this runs.
     for f in d3d8 d3d9 d3d10core d3d11 dxgi d3d12 d3d12core; do
-        [ -f "$data/raye/x86_64-windows/$f.dll" ] && [ -f "$data/raye/i386-windows/$f.dll" ] ||
+        [ -f "$data/slate/x86_64-windows/$f.dll" ] && [ -f "$data/slate/i386-windows/$f.dll" ] ||
             die "$f.dll is missing after unpacking"
     done
-    [ -f "$data/raye/x86_64-windows/nvapi64.dll" ] &&
-        [ -f "$data/raye/x86_64-windows/nvofapi64.dll" ] && [ -f "$data/raye/i386-windows/nvapi.dll" ] ||
+    [ -f "$data/slate/x86_64-windows/nvapi64.dll" ] &&
+        [ -f "$data/slate/x86_64-windows/nvofapi64.dll" ] && [ -f "$data/slate/i386-windows/nvapi.dll" ] ||
         die "nvapi is missing after unpacking"
 }
 

@@ -1,7 +1,7 @@
-Subject: rayeasio: an ASIO driver on PipeWire, registered in every prefix
+Subject: slateasio: an ASIO driver on PipeWire, registered in every prefix
 
 Music programs (FL Studio, Ableton Live, Reaper) want ASIO for small
-buffers. Add "Raye ASIO": a PE driver with a unix side that is a client
+buffers. Add "Slate ASIO": a PE driver with a unix side that is a client
 of PipeWire's JACK library, loaded by path so a JACK library that needs
 its own server is never picked up first.
 
@@ -21,7 +21,7 @@ its own server is never picked up first.
   restart its audio.
 
 wine.inf registers it in every new or updated prefix, under
-HKLM\Software\ASIO\Raye ASIO. The configure hunk is the one autoconf
+HKLM\Software\ASIO\Slate ASIO. The configure hunk is the one autoconf
 writes for a new dll, so the build does not need autoreconf.
 
 The ASIO plumbing (thiscall layout, selectors, buffer switch with time
@@ -36,7 +36,7 @@ index 20985fb..2c2d59f 100755
  enable_rasapi16
  enable_rasapi32
  enable_rasdlg
-+enable_rayeasio
++enable_slateasio
  enable_regapi
  enable_resampledmo
  enable_resutils
@@ -44,7 +44,7 @@ index 20985fb..2c2d59f 100755
  wine_fn_config_makefile dlls/rasapi32 enable_rasapi32
  wine_fn_config_makefile dlls/rasapi32/tests enable_tests
  wine_fn_config_makefile dlls/rasdlg enable_rasdlg
-+wine_fn_config_makefile dlls/rayeasio enable_rayeasio
++wine_fn_config_makefile dlls/slateasio enable_slateasio
  wine_fn_config_makefile dlls/regapi enable_regapi
  wine_fn_config_makefile dlls/resampledmo enable_resampledmo
  wine_fn_config_makefile dlls/resutils enable_resutils
@@ -56,33 +56,33 @@ index 91225fd..2f8f8e8 100644
  WINE_CONFIG_MAKEFILE(dlls/rasapi32)
  WINE_CONFIG_MAKEFILE(dlls/rasapi32/tests)
  WINE_CONFIG_MAKEFILE(dlls/rasdlg)
-+WINE_CONFIG_MAKEFILE(dlls/rayeasio)
++WINE_CONFIG_MAKEFILE(dlls/slateasio)
  WINE_CONFIG_MAKEFILE(dlls/regapi)
  WINE_CONFIG_MAKEFILE(dlls/resampledmo)
  WINE_CONFIG_MAKEFILE(dlls/resutils)
-diff --git a/dlls/rayeasio/Makefile.in b/dlls/rayeasio/Makefile.in
+diff --git a/dlls/slateasio/Makefile.in b/dlls/slateasio/Makefile.in
 new file mode 100644
 index 0000000..caf1e72
 --- /dev/null
-+++ b/dlls/rayeasio/Makefile.in
++++ b/dlls/slateasio/Makefile.in
 @@ -0,0 +1,9 @@
-+MODULE    = rayeasio.dll
-+UNIXLIB   = rayeasio.so
++MODULE    = slateasio.dll
++UNIXLIB   = slateasio.so
 +IMPORTS   = uuid advapi32 user32 winmm
 +UNIX_LIBS = $(PTHREAD_LIBS)
 +
 +SOURCES = \
 +	asio.c \
 +	jack.c \
-+	rayeasio.rc
-diff --git a/dlls/rayeasio/asio.c b/dlls/rayeasio/asio.c
++	slateasio.rc
+diff --git a/dlls/slateasio/asio.c b/dlls/slateasio/asio.c
 new file mode 100644
 index 0000000..17b9d58
 --- /dev/null
-+++ b/dlls/rayeasio/asio.c
++++ b/dlls/slateasio/asio.c
 @@ -0,0 +1,898 @@
 +/*
-+ * Raye ASIO driver
++ * Slate ASIO driver
 + *
 + * Copyright 2006 Robert Reif
 + * Portions copyright 2007 Ralf Beck
@@ -93,7 +93,7 @@ index 0000000..17b9d58
 + * Portions copyright 2010 Torben Hohn
 + * Portions copyright 2010 Nedko Arnaudov
 + * Portions copyright 2013 Joakim Hernberg
-+ * Copyright 2026 Raye Linux
++ * Copyright 2026 SlateOS
 + *
 + * This library is free software; you can redistribute it and/or
 + * modify it under the terms of the GNU Lesser General Public
@@ -135,10 +135,10 @@ index 0000000..17b9d58
 +
 +#define UNIX_CALL(func, params) WINE_UNIX_CALL(unix_ ## func, params)
 +
-+static const CLSID CLSID_RayeASIO = {0xe4491bcf, 0x5a31, 0x4977, {0x92, 0xba, 0xeb, 0x3c, 0xad, 0x66, 0xe8, 0x3d}};
++static const CLSID CLSID_SlateASIO = {0xe4491bcf, 0x5a31, 0x4977, {0x92, 0xba, 0xeb, 0x3c, 0xad, 0x66, 0xe8, 0x3d}};
 +static const WCHAR clsid_string[] = L"{E4491BCF-5A31-4977-92BA-EB3CAD66E83D}";
-+static const WCHAR driver_name[] = L"Raye ASIO";
-+static const WCHAR settings_key[] = L"Software\\Raye\\ASIO";
++static const WCHAR driver_name[] = L"Slate ASIO";
++static const WCHAR settings_key[] = L"Software\\Slate\\ASIO";
 +
 +#define MIN_BUFFER_SIZE       32
 +#define MAX_BUFFER_SIZE       2048
@@ -320,7 +320,7 @@ index 0000000..17b9d58
 +    TRACE("%p, %s, %p\n", driver, debugstr_guid(riid), obj);
 +
 +    if (!obj) return E_POINTER;
-+    if (IsEqualIID(riid, &IID_IUnknown) || IsEqualIID(riid, &CLSID_RayeASIO))
++    if (IsEqualIID(riid, &IID_IUnknown) || IsEqualIID(riid, &CLSID_SlateASIO))
 +    {
 +        InterlockedIncrement(&driver->ref);
 +        *obj = driver;
@@ -897,7 +897,7 @@ index 0000000..17b9d58
 +    *obj = NULL;
 +    if (outer) return CLASS_E_NOAGGREGATION;
 +    /* hosts ask for the driver's class id as the interface */
-+    if (!IsEqualIID(riid, &IID_IUnknown) && !IsEqualIID(riid, &CLSID_RayeASIO)) return E_NOINTERFACE;
++    if (!IsEqualIID(riid, &IID_IUnknown) && !IsEqualIID(riid, &CLSID_SlateASIO)) return E_NOINTERFACE;
 +    if (!(driver = calloc(1, sizeof(*driver)))) return E_OUTOFMEMORY;
 +    driver->vtbl = driver_vtbl;
 +    driver->ref = 1;
@@ -925,7 +925,7 @@ index 0000000..17b9d58
 +{
 +    TRACE("%s, %s, %p\n", debugstr_guid(clsid), debugstr_guid(riid), obj);
 +
-+    if (!IsEqualGUID(clsid, &CLSID_RayeASIO)) return CLASS_E_CLASSNOTAVAILABLE;
++    if (!IsEqualGUID(clsid, &CLSID_SlateASIO)) return CLASS_E_CLASSNOTAVAILABLE;
 +    return IClassFactory_QueryInterface(&factory, riid, obj);
 +}
 +
@@ -979,21 +979,21 @@ index 0000000..17b9d58
 +    }
 +    return TRUE;
 +}
-diff --git a/dlls/rayeasio/jack.c b/dlls/rayeasio/jack.c
+diff --git a/dlls/slateasio/jack.c b/dlls/slateasio/jack.c
 new file mode 100644
 index 0000000..c89b5b0
 --- /dev/null
-+++ b/dlls/rayeasio/jack.c
++++ b/dlls/slateasio/jack.c
 @@ -0,0 +1,765 @@
 +/*
-+ * Raye ASIO driver, sound server side
++ * Slate ASIO driver, sound server side
 + *
 + * The driver talks to PipeWire through its JACK library, which runs the
 + * whole duplex cycle in one callback at the graph's quantum. The host's
 + * buffer switch is PE code and cannot run on that thread, so the JACK
 + * thread hands each cycle to the host thread and waits for it.
 + *
-+ * Copyright 2026 Raye Linux
++ * Copyright 2026 SlateOS
 + *
 + * This library is free software; you can redistribute it and/or
 + * modify it under the terms of the GNU Lesser General Public
@@ -1750,16 +1750,16 @@ index 0000000..c89b5b0
 +C_ASSERT(ARRAYSIZE(__wine_unix_call_wow64_funcs) == unix_asio_funcs_count);
 +
 +#endif
-diff --git a/dlls/rayeasio/rayeasio.rc b/dlls/rayeasio/rayeasio.rc
+diff --git a/dlls/slateasio/slateasio.rc b/dlls/slateasio/slateasio.rc
 new file mode 100644
 index 0000000..0ee4e4f
 --- /dev/null
-+++ b/dlls/rayeasio/rayeasio.rc
++++ b/dlls/slateasio/slateasio.rc
 @@ -0,0 +1,75 @@
 +/*
-+ * Raye ASIO driver resources
++ * Slate ASIO driver resources
 + *
-+ * Copyright 2026 Raye Linux
++ * Copyright 2026 SlateOS
 + *
 + * This library is free software; you can redistribute it and/or
 + * modify it under the terms of the GNU Lesser General Public
@@ -1786,7 +1786,7 @@ index 0000000..0ee4e4f
 +
 +IDD_PANEL DIALOGEX 0, 0, 220, 94
 +STYLE DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
-+CAPTION "Raye ASIO"
++CAPTION "Slate ASIO"
 +FONT 9, "MS Shell Dlg"
 +{
 +    LTEXT "Buffer size", -1, 10, 10, 200, 10
@@ -1811,7 +1811,7 @@ index 0000000..0ee4e4f
 +
 +IDD_PANEL DIALOGEX 0, 0, 220, 94
 +STYLE DS_MODALFRAME | DS_CENTER | WS_POPUP | WS_CAPTION | WS_SYSMENU
-+CAPTION "Raye ASIO"
++CAPTION "Slate ASIO"
 +FONT 9, "MS Shell Dlg"
 +{
 +    LTEXT "Taille du tampon", -1, 10, 10, 200, 10
@@ -1831,26 +1831,26 @@ index 0000000..0ee4e4f
 +    IDS_INTERNAL  "Interne"
 +    IDS_NO_SERVER "Le système audio n’est pas lancé."
 +}
-diff --git a/dlls/rayeasio/rayeasio.spec b/dlls/rayeasio/rayeasio.spec
+diff --git a/dlls/slateasio/slateasio.spec b/dlls/slateasio/slateasio.spec
 new file mode 100644
 index 0000000..b16365d
 --- /dev/null
-+++ b/dlls/rayeasio/rayeasio.spec
++++ b/dlls/slateasio/slateasio.spec
 @@ -0,0 +1,4 @@
 +@ stdcall -private DllCanUnloadNow()
 +@ stdcall -private DllGetClassObject(ptr ptr ptr)
 +@ stdcall -private DllRegisterServer()
 +@ stdcall -private DllUnregisterServer()
-diff --git a/dlls/rayeasio/resource.h b/dlls/rayeasio/resource.h
+diff --git a/dlls/slateasio/resource.h b/dlls/slateasio/resource.h
 new file mode 100644
 index 0000000..3285a4e
 --- /dev/null
-+++ b/dlls/rayeasio/resource.h
++++ b/dlls/slateasio/resource.h
 @@ -0,0 +1,31 @@
 +/*
-+ * Raye ASIO driver resources
++ * Slate ASIO driver resources
 + *
-+ * Copyright 2026 Raye Linux
++ * Copyright 2026 SlateOS
 + *
 + * This library is free software; you can redistribute it and/or
 + * modify it under the terms of the GNU Lesser General Public
@@ -1878,16 +1878,16 @@ index 0000000..3285a4e
 +#define IDS_OUTPUT          203
 +#define IDS_INTERNAL        204
 +#define IDS_NO_SERVER       205
-diff --git a/dlls/rayeasio/unixlib.h b/dlls/rayeasio/unixlib.h
+diff --git a/dlls/slateasio/unixlib.h b/dlls/slateasio/unixlib.h
 new file mode 100644
 index 0000000..1a8f2cf
 --- /dev/null
-+++ b/dlls/rayeasio/unixlib.h
++++ b/dlls/slateasio/unixlib.h
 @@ -0,0 +1,102 @@
 +/*
-+ * Raye ASIO driver, interface between the PE and unix sides
++ * Slate ASIO driver, interface between the PE and unix sides
 + *
-+ * Copyright 2026 Raye Linux
++ * Copyright 2026 SlateOS
 + *
 + * This library is free software; you can redistribute it and/or
 + * modify it under the terms of the GNU Lesser General Public
@@ -1994,7 +1994,7 @@ index d6fa053..f28b459 100644
  11,,msvproc.dll,1
  11,,qcap.dll,1
  11,,qedit.dll,1
-+11,,rayeasio.dll,1
++11,,slateasio.dll,1
  11,,resampledmo.dll,1
  11,,urlmon.dll,1
  11,,vidreszr.dll,1

@@ -100,11 +100,11 @@ diff --git a/po/fr.po b/po/fr.po
  #: dlls/cryptui/cryptui.rc:316
  msgid ""
 -"Wine can automatically select the certificate store, or you can specify a "
-+"Raye can automatically select the certificate store, or you can specify a "
++"Slate can automatically select the certificate store, or you can specify a "
  "location for the certificates."
  msgstr ""
 -"Wine peut sélectionner automatiquement un magasin de certificats, ou vous "
-+"Raye peut sélectionner automatiquement un magasin de certificats, ou vous "
++"Slate peut sélectionner automatiquement un magasin de certificats, ou vous "
  "pouvez spécifier l'emplacement des certificats."
  
  #: dlls/cryptui/cryptui.rc:318
@@ -178,8 +178,8 @@ diff --git a/po/fr.po b/po/fr.po
  #: dlls/shell32/shell32.rc:331
 -msgid "Wine was brought to you by:"
 -msgstr "Wine est une réalisation de :"
-+msgid "Windows programs in Raye exist thanks to:"
-+msgstr "Les programmes Windows de Raye existent grâce à :"
++msgid "Windows programs in Slate exist thanks to:"
++msgstr "Les programmes Windows de Slate existent grâce à :"
  
  #: dlls/shell32/shell32.rc:336
  msgid "Run"
@@ -188,12 +188,12 @@ diff --git a/po/fr.po b/po/fr.po
  #: dlls/shell32/shell32.rc:340
  msgid ""
 -"Type the name of a program, folder, document, or Internet resource, and Wine "
-+"Type the name of a program, folder, document, or Internet resource, and Raye "
++"Type the name of a program, folder, document, or Internet resource, and Slate "
  "will open it for you."
  msgstr ""
  "Entrez le nom d'un programme, d'un dossier, d'un document ou d'une ressource "
 -"Internet, et Wine l'ouvrira pour vous."
-+"Internet, et Raye l'ouvrira pour vous."
++"Internet, et Slate l'ouvrira pour vous."
  
  #: dlls/shell32/shell32.rc:341
  msgid "&Open:"
@@ -327,7 +327,7 @@ diff --git a/po/fr.po b/po/fr.po
  "before the equals sign, nor can the variable name have embedded spaces.\n"
  "\n"
 -"Under Wine, the environment of the underlying operating system is included\n"
-+"Under Raye, the environment of the underlying operating system is included\n"
++"Under Slate, the environment of the underlying operating system is included\n"
  "into the Win32 environment, there will generally therefore be many more\n"
  "values than in a native Win32 implementation. Note that it is not possible\n"
  "to affect the operating system environment from within cmd.\n"
@@ -336,7 +336,7 @@ diff --git a/po/fr.po b/po/fr.po
  "avoir aucun espace avant le signe « = », ni dans <variable>.\n"
  "\n"
 -"Sous Wine, l'environnement du système hôte est inclus dans l'environnement\n"
-+"Sous Raye, l'environnement du système hôte est inclus dans l'environnement\n"
++"Sous Slate, l'environnement du système hôte est inclus dans l'environnement\n"
  "Win32, il y aura par conséquent généralement bien plus de valeurs que dans\n"
  "un système Win32 natif. Notez qu'il n'est pas possible de modifier\n"
  "l'environnement du système d'exploitation dans cmd.\n"
@@ -345,7 +345,7 @@ diff --git a/po/fr.po b/po/fr.po
  "VERIFY\t\tDisplays ON or OFF as appropriate.\n"
  "\n"
 -"The verify flag has no function in Wine.\n"
-+"The verify flag has no function in Raye.\n"
++"The verify flag has no function in Slate.\n"
  msgstr ""
  "VERIFY est utilisé pour positionner, effacer ou tester l'indicateur de\n"
  "vérification. Les formes suivantes sont correctes :\n"
@@ -354,7 +354,7 @@ diff --git a/po/fr.po b/po/fr.po
  "VERIFY\t\tAffiche l'état ON ou OFF de l'indicateur.\n"
  "\n"
 -"L'indicateur de vérification n'a pas de fonction dans Wine.\n"
-+"L'indicateur de vérification n'a pas de fonction dans Raye.\n"
++"L'indicateur de vérification n'a pas de fonction dans Slate.\n"
  
  #: programs/cmd/cmd.rc:253
  msgid "VER displays the version of cmd you are running.\n"
@@ -556,14 +556,14 @@ diff --git a/po/fr.po b/po/fr.po
  msgid ""
  "Dynamic Link Libraries can be specified individually to be either builtin "
 -"(provided by Wine) or native (taken from Windows or provided by the "
-+"(provided by Raye) or native (taken from Windows or provided by the "
++"(provided by Slate) or native (taken from Windows or provided by the "
  "application)."
  msgstr ""
 -"Il est possible de spécifier si Wine doit utiliser une version native "
-+"Il est possible de spécifier si Raye doit utiliser une version native "
++"Il est possible de spécifier si Slate doit utiliser une version native "
  "(importée depuis Windows ou installée par l'application) ou bien une version "
 -"intégrée (distribuée avec Wine) de chaque bibliothèque partagée (DLL) "
-+"intégrée (distribuée avec Raye) de chaque bibliothèque partagée (DLL) "
++"intégrée (distribuée avec Slate) de chaque bibliothèque partagée (DLL) "
  "utilisée par un programme."
  
  #: programs/winecfg/winecfg.rc:200
@@ -573,8 +573,8 @@ diff --git a/po/fr.po b/po/fr.po
  #: programs/winecfg/winecfg.rc:215
 -msgid "&Builtin (Wine)"
 -msgstr "&intégrée (Wine)"
-+msgid "&Builtin (Raye)"
-+msgstr "&intégrée (Raye)"
++msgid "&Builtin (Slate)"
++msgstr "&intégrée (Slate)"
  
  #: programs/winecfg/winecfg.rc:216
  msgid "&Native (Windows)"
@@ -632,7 +632,7 @@ diff --git a/po/fr.po b/po/fr.po
 -"may want to check the <a href=\"https://appdb.winehq.org\">Application "
 -"Database</a> for tips about running this application."
 +"This can be caused by a problem in the program, or by a part of Windows that "
-+"Raye does not provide yet. <a href=\"https://rayelinux.com/en/windows-"
++"Slate does not provide yet. <a href=\"https://slateos.invalid/en/windows-"
 +"programs/#missing\">See what you can try</a>."
  msgstr ""
 -"Cela peut être causé par une erreur dans le programme ou un défaut dans "
@@ -640,7 +640,7 @@ diff --git a/po/fr.po b/po/fr.po
 -"données d'applications</a> pour obtenir des conseils sur la façon d'exécuter "
 -"cette application."
 +"Cela peut venir d'un problème dans le programme, ou d'une partie de Windows "
-+"que Raye ne fournit pas encore. <a href=\"https://rayelinux.com/programmes-"
++"que Slate ne fournit pas encore. <a href=\"https://slateos.invalid/programmes-"
 +"windows/#missing\">Voir ce que vous pouvez essayer</a>."
  
  #: programs/winedbg/winedbg.rc:63
@@ -668,11 +668,11 @@ diff --git a/po/fr.po b/po/fr.po
  msgid ""
 -"A program on your system has crashed, but WineDbg was unable to attach to "
 -"the process to obtain a backtrace."
-+"A program on your system has crashed, but Raye could not collect the details."
++"A program on your system has crashed, but Slate could not collect the details."
  msgstr ""
 -"Un programme sur votre système a planté, mais WineDbg n'a pas pu s'y "
 -"attacher afin d'obtenir les informations sur le plantage."
-+"Un programme de votre système a planté, mais Raye n'a pas pu recueillir les "
++"Un programme de votre système a planté, mais Slate n'a pas pu recueillir les "
 +"détails."
  
  #: programs/winedbg/winedbg.rc:41

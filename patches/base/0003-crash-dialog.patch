@@ -1,6 +1,6 @@
 Subject: winedbg: plain words in the crash dialog
 
-The crash dialog says what happened in the words Raye uses, without
+The crash dialog says what happened in the words Slate uses, without
 links to the upstream bug tracker and application database. The details
 start with "Build:".
 ---
@@ -40,7 +40,7 @@ index 6f2f7d1..b9dc9d0 100644
      IDS_AUTO_CAPTION     "Program Error"
 -    IDS_INVALID_PARAMS   "A program on your system has crashed, but WineDbg was \
 -                         unable to attach to the process to obtain a backtrace."
-+    IDS_INVALID_PARAMS   "A program on your system has crashed, but Raye could not \
++    IDS_INVALID_PARAMS   "A program on your system has crashed, but Slate could not \
 +                         collect the details."
      IDS_UNIDENTIFIED     "(unidentified)"
      IDS_TEXT_FILES,      "Text files (*.txt)"
@@ -52,7 +52,7 @@ index 6f2f7d1..b9dc9d0 100644
 -    CONTROL         "This can be caused by a problem in the program or a deficiency in Wine. \
 -                    You may want to check the <a href=\"https://appdb.winehq.org\">Application Database</a> \
 -                    for tips about running this application.",
-+    CONTROL         "This can be caused by a problem in the program, or by a part of Windows that Raye does not provide yet. <a href=\"https://rayelinux.com/en/windows-programs/#missing\">See what you can try</a>.",
++    CONTROL         "This can be caused by a problem in the program, or by a part of Windows that Slate does not provide yet. <a href=\"https://slateos.invalid/en/windows-programs/#missing\">See what you can try</a>.",
                      IDC_STATIC_TXT2,"SysLink",0,27,60,224,100
      DEFPUSHBUTTON   "Close", IDOK, 205, 151, 60, 16, WS_TABSTOP
      PUSHBUTTON      "Show &Details", ID_DETAILS, 140, 151, 60, 16, WS_TABSTOP

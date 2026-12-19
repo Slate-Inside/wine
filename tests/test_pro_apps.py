@@ -14,7 +14,7 @@ import unittest
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 WINDOWS = ROOT / "release" / "windows"
 PROFILES = WINDOWS / "profiles"
-TITLES = WINDOWS / "titles" / "50-raye.titles"
+TITLES = WINDOWS / "titles" / "50-slate.titles"
 sys.dont_write_bytecode = True
 
 

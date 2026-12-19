@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-"""Raye ASIO and the PipeWire setting it relies on.
+"""Slate ASIO and the PipeWire setting it relies on.
 
 A host such as FL Studio opens its project at 44.1 kHz. The driver can
 only move PipeWire's graph to a rate the graph allows, so the rates the
@@ -13,7 +13,7 @@ import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 sys.dont_write_bytecode = True
-CONF = ROOT / "release" / "pipewire" / "50-raye-rates.conf"
+CONF = ROOT / "release" / "pipewire" / "50-slate-rates.conf"
 PATCH = ROOT / "patches" / "audio" / "0009-asio-sample-rate.patch"
 LIFECYCLE_PATCH = ROOT / "patches" / "audio" / "0011-asio-lifecycle.patch"
 
@@ -52,20 +52,20 @@ class AsioRates(unittest.TestCase):
 
     def test_setting_is_installed(self):
         rules = (ROOT / "debian" / "rules").read_text()
-        self.assertIn("release/pipewire/50-raye-rates.conf", rules)
+        self.assertIn("release/pipewire/50-slate-rates.conf", rules)
         self.assertIn("/usr/share/pipewire/pipewire.conf.d/", rules)
 
     def test_jack_library_is_a_dependency(self):
         # the driver dlopens PipeWire's libjack; the image skips Recommends
         control = (ROOT / "debian" / "control").read_text()
-        depends = re.search(r"^Package: raye-wine\n.*?^Depends:(.*?)^\S", control, re.M | re.S).group(1)
+        depends = re.search(r"^Package: slate-wine\n.*?^Depends:(.*?)^\S", control, re.M | re.S).group(1)
         self.assertIn("pipewire-jack", depends)
 
 
 class MediaCodecs(unittest.TestCase):
     def test_gstreamer_plugins_are_dependencies(self):
         control = (ROOT / "debian" / "control").read_text()
-        depends = re.search(r"^Package: raye-wine\n.*?^Depends:(.*?)^\S", control, re.M | re.S).group(1)
+        depends = re.search(r"^Package: slate-wine\n.*?^Depends:(.*?)^\S", control, re.M | re.S).group(1)
         for name in ("gstreamer1.0-plugins-base", "gstreamer1.0-plugins-good",
                      "gstreamer1.0-plugins-ugly", "gstreamer1.0-libav"):
             self.assertIn(name, depends)

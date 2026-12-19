@@ -2,9 +2,9 @@
  * Tells the Windows program launcher how to set up Direct3D on this
  * computer.
  *
- *   raye-wine-gpu                    each Vulkan device, then the choice
- *   raye-wine-gpu --env [--space D]  shell assignments for the launcher
- *   raye-wine-gpu --proton           PROTON_USE_WINED3D=1, or nothing
+ *   slate-wine-gpu                    each Vulkan device, then the choice
+ *   slate-wine-gpu --env [--space D]  shell assignments for the launcher
+ *   slate-wine-gpu --proton           PROTON_USE_WINED3D=1, or nothing
  *
  * DXVK 3.1 and VKD3D-Proton 3.1 need Vulkan 1.3 and a list of features
  * and extensions; a device that lacks one is skipped, and with no device
@@ -19,15 +19,15 @@
  * VKD3D-Proton): Direct3D 8 to 11 stay on Vulkan and the log says so.
  * On NVIDIA's own driver, NVAPI is turned on so DLSS and Reflex work.
  *
- * The choice can be forced, first match wins: RAYE_WINDOWS_DIRECT3D, then
- * direct3d= in the space's .raye-windows.conf (--space), in
- * ~/.config/raye/windows.conf, in /etc/raye/windows.conf. Values: auto,
+ * The choice can be forced, first match wins: SLATE_WINDOWS_DIRECT3D, then
+ * direct3d= in the space's .slate-windows.conf (--space), in
+ * ~/.config/slate/windows.conf, in /etc/slate/windows.conf. Values: auto,
  * vulkan, opengl.
  *
- * The answer is kept in ~/.cache/raye/winlayer-gpu with a fingerprint of
+ * The answer is kept in ~/.cache/slate/winlayer-gpu with a fingerprint of
  * the GPUs, their kernel drivers, the Vulkan drivers' files and the
  * kernel; it is asked again when one of them changes. Each new choice is
- * written once to the journal (journalctl -t raye-winlayer).
+ * written once to the journal (journalctl -t slate-winlayer).
  *
  * Exit status: 0 when Direct3D uses Vulkan, 1 when it does not.
  *
@@ -49,7 +49,7 @@
 #include <syslog.h>
 #include <unistd.h>
 
-#define CACHE_VERSION "raye-winlayer-gpu 3"
+#define CACHE_VERSION "slate-winlayer-gpu 3"
 #define VENDOR_NVIDIA 0x10de
 #define MAX_DEVICES 16
 #define MAX_EXTENSIONS 1024
@@ -75,7 +75,7 @@ struct verdict
 
 static void sys_path(char *buf, size_t size, const char *path)
 {
-    const char *root = getenv("RAYE_WINE_GPU_ROOT");
+    const char *root = getenv("SLATE_WINE_GPU_ROOT");
     snprintf(buf, size, "%s%s", root ? root : "", path);
 }
 
@@ -388,7 +388,7 @@ static struct verdict probe(FILE *report)
     }
     get_proc = (PFN_vkGetInstanceProcAddr)dlsym(lib, "vkGetInstanceProcAddr");
     create_instance = get_proc ? (PFN_vkCreateInstance)get_proc(NULL, "vkCreateInstance") : NULL;
-    app.pApplicationName = "raye-wine-gpu";
+    app.pApplicationName = "slate-wine-gpu";
     app.apiVersion = VK_API_VERSION_1_3;
     info.pApplicationInfo = &app;
     if (!create_instance || create_instance(&info, NULL, &instance) != VK_SUCCESS)
@@ -572,8 +572,8 @@ static int cache_file(char *buf, size_t size, const char *name, int make)
     const char *xdg = getenv("XDG_CACHE_HOME"), *home = getenv("HOME");
     int n;
 
-    if (xdg && xdg[0] == '/') n = snprintf(buf, size, "%s/raye", xdg);
-    else if (home && home[0] == '/') n = snprintf(buf, size, "%s/.cache/raye", home);
+    if (xdg && xdg[0] == '/') n = snprintf(buf, size, "%s/slate", xdg);
+    else if (home && home[0] == '/') n = snprintf(buf, size, "%s/.cache/slate", home);
     else return 0;
     if (n < 0 || (size_t)n + strlen(name) + 2 > size) return 0;
     if (make)
@@ -674,22 +674,22 @@ static enum choice conf_choice(const char *path)
 static enum choice person_choice(const char *space, const char **where)
 {
     const char *cfg = getenv("XDG_CONFIG_HOME"), *home = getenv("HOME");
-    const char *sys = getenv("RAYE_WINDOWS_CONF");
+    const char *sys = getenv("SLATE_WINDOWS_CONF");
     char path[4096];
     enum choice c;
 
-    *where = "RAYE_WINDOWS_DIRECT3D";
-    if ((c = word_choice(getenv("RAYE_WINDOWS_DIRECT3D"))) != CHOICE_AUTO) return c;
+    *where = "SLATE_WINDOWS_DIRECT3D";
+    if ((c = word_choice(getenv("SLATE_WINDOWS_DIRECT3D"))) != CHOICE_AUTO) return c;
     *where = "the program's settings";
-    snprintf(path, sizeof(path), "%s/.raye-windows.conf", space ? space : "");
+    snprintf(path, sizeof(path), "%s/.slate-windows.conf", space ? space : "");
     if (space && (c = conf_choice(path)) != CHOICE_AUTO) return c;
-    *where = "~/.config/raye/windows.conf";
-    if (cfg && cfg[0] == '/') snprintf(path, sizeof(path), "%s/raye/windows.conf", cfg);
-    else snprintf(path, sizeof(path), "%s/.config/raye/windows.conf", home ? home : "");
+    *where = "~/.config/slate/windows.conf";
+    if (cfg && cfg[0] == '/') snprintf(path, sizeof(path), "%s/slate/windows.conf", cfg);
+    else snprintf(path, sizeof(path), "%s/.config/slate/windows.conf", home ? home : "");
     if ((c = conf_choice(path)) != CHOICE_AUTO) return c;
-    *where = "/etc/raye/windows.conf";
+    *where = "/etc/slate/windows.conf";
     if (sys && *sys) copy(path, sizeof(path), sys);
-    else sys_path(path, sizeof(path), "/etc/raye/windows.conf");
+    else sys_path(path, sizeof(path), "/etc/slate/windows.conf");
     return conf_choice(path);
 }
 
@@ -722,7 +722,7 @@ static int said_before(const char *msg)
 
 static void say_once(const char *fmt, ...)
 {
-    const char *sink = getenv("RAYE_WINE_GPU_LOG");
+    const char *sink = getenv("SLATE_WINE_GPU_LOG");
     char msg[512];
     va_list ap;
     FILE *f;
@@ -740,7 +740,7 @@ static void say_once(const char *fmt, ...)
         }
         return;
     }
-    openlog("raye-winlayer", 0, LOG_USER);
+    openlog("slate-winlayer", 0, LOG_USER);
     syslog(LOG_INFO, "%s", msg);
     closelog();
 }
@@ -750,20 +750,20 @@ static void explain(const struct verdict *v, enum choice c, const char *where)
     const char *gpu = v->gpu[0] ? v->gpu : "this computer";
 
     if (c == CHOICE_OPENGL)
-        say_once("Raye WinLayer: Direct3D draws with OpenGL, as set in %s.", where);
+        say_once("Slate WinLayer: Direct3D draws with OpenGL, as set in %s.", where);
     else if (c == CHOICE_VULKAN)
-        say_once("Raye WinLayer: Direct3D runs on Vulkan, as set in %s.%s", where,
+        say_once("Slate WinLayer: Direct3D runs on Vulkan, as set in %s.%s", where,
                  v->dxvk ? "" : " This graphics card may not run it, so games may not start.");
     else if (!v->dxvk && (!strcmp(v->no_dxvk, "Vulkan") || !strncmp(v->no_dxvk, "a GPU", 5)))
-        say_once("Raye WinLayer: no graphics card with Vulkan was found, so Windows games draw with OpenGL.");
+        say_once("Slate WinLayer: no graphics card with Vulkan was found, so Windows games draw with OpenGL.");
     else if (!v->dxvk)
-        say_once("Raye WinLayer: %s cannot run Direct3D on Vulkan (it lacks %s), so Windows games "
+        say_once("Slate WinLayer: %s cannot run Direct3D on Vulkan (it lacks %s), so Windows games "
                  "draw with OpenGL instead. Nothing needs fixing.", gpu, v->no_dxvk);
     else if (!v->vkd3d)
-        say_once("Raye WinLayer: %s runs Direct3D 8 to 11 on Vulkan. DirectX 12 games cannot run on it "
+        say_once("Slate WinLayer: %s runs Direct3D 8 to 11 on Vulkan. DirectX 12 games cannot run on it "
                  "(it lacks %s).", gpu, v->no_vkd3d);
     else
-        say_once("Raye WinLayer: Direct3D runs on Vulkan on %s.", gpu);
+        say_once("Slate WinLayer: Direct3D runs on Vulkan on %s.", gpu);
 }
 
 /* ---- main --------------------------------------------------------- */
@@ -794,11 +794,11 @@ static int print_env(const char *space)
 
     explain(&v, c, where);
     if (!use_vulkan(&v, c))
-        printf("RAYE_WINE_OVERRIDES='%s'\n", builtin_d3d);
+        printf("SLATE_WINE_OVERRIDES='%s'\n", builtin_d3d);
     else if (v.nvidia)
-        printf("RAYE_WINE_OVERRIDES='%s'\nDXVK_ENABLE_NVAPI=1\n", nvapi_on);
+        printf("SLATE_WINE_OVERRIDES='%s'\nDXVK_ENABLE_NVAPI=1\n", nvapi_on);
     else
-        printf("RAYE_WINE_OVERRIDES=''\n");
+        printf("SLATE_WINE_OVERRIDES=''\n");
     return use_vulkan(&v, c) ? 0 : 1;
 }
 
@@ -837,7 +837,7 @@ int main(int argc, char **argv)
     if (argc == 2 && !strcmp(argv[1], "--proton")) return print_proton();
     if (argc != 1)
     {
-        fprintf(stderr, "usage: raye-wine-gpu [--env [--space DIR] | --proton]\n");
+        fprintf(stderr, "usage: slate-wine-gpu [--env [--space DIR] | --proton]\n");
         return 2;
     }
     return print_report();

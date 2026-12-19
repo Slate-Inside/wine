@@ -14,9 +14,9 @@
 #include <stdio.h>
 
 DEFINE_GUID(CLSID_check_effect, 0x1d2a5e10, 0x7b31, 0x4c4e, 0x9a, 0x51, 0x52, 0x61, 0x79, 0x65, 0x00, 0x01);
-DEFINE_GUID(IID_effect_context2, 0x577ad2a0, 0x9fc7, 0x4dda, 0x8b, 0x18, 0xda, 0xb8, 0x10, 0x14, 0x00, 0x52);
+DEFINE_GUID(IID_effect_context2, 0x577ad2a0, 0x9fc7, 0x4dda, 0x5a, 0x5e, 0x68, 0xb8, 0x10, 0x14, 0x00, 0x52);
 
-DEFINE_GUID(IID_effect_impl, 0xa248fd3f, 0x3e6c, 0x4e63, 0x9f, 0x03, 0x7f, 0x68, 0xec, 0xc9, 0x1d, 0xb9);
+DEFINE_GUID(IID_effect_impl, 0xa248fd3f, 0x3e6c, 0x4e63, 0x51, 0x55, 0x5e, 0x68, 0xec, 0xc9, 0x1d, 0xb9);
 
 /* The effect authoring interfaces only come as C++ in these headers: the
  * calls below go through the vtable slots. ID2D1EffectContext has 24
@@ -121,7 +121,7 @@ static HRESULT CALLBACK effect_factory(IUnknown **out)
 static const WCHAR effect_xml[] =
     L"<?xml version='1.0'?><Effect>"
     L"<Property name='DisplayName' type='string' value='Check'/>"
-    L"<Property name='Author' type='string' value='Raye'/>"
+    L"<Property name='Author' type='string' value='Slate'/>"
     L"<Property name='Category' type='string' value='Test'/>"
     L"<Property name='Description' type='string' value='Check'/>"
     L"<Inputs><Input name='Source'/></Inputs></Effect>";

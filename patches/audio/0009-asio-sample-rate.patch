@@ -1,4 +1,4 @@
-Subject: rayeasio: switch PipeWire to the rate the host asks for
+Subject: slateasio: switch PipeWire to the rate the host asks for
 
 A host that opens its project at 44.1 kHz, FL Studio's default, was
 refused with ASE_NoClock whenever the graph ran at 48 kHz. PipeWire's
@@ -8,18 +8,18 @@ else plays at another rate. SetSampleRate reconnects with the rate,
 activates for a moment to see the graph follow, and gives up (with the
 old connection back) when it does not. With buffers made, the graph side
 is released and prepared again on the same buffers. Only the rates the
-PipeWire setting of raye-wine allows are offered.
+PipeWire setting of slate-wine allows are offered.
 ---
-diff --git a/dlls/rayeasio/asio.c b/dlls/rayeasio/asio.c
+diff --git a/dlls/slateasio/asio.c b/dlls/slateasio/asio.c
 index 17b9d58..dcb4b8f 100644
---- a/dlls/rayeasio/asio.c
-+++ b/dlls/rayeasio/asio.c
+--- a/dlls/slateasio/asio.c
++++ b/dlls/slateasio/asio.c
 @@ -483,13 +483,27 @@ static LONG __thiscall asio_get_buffer_size(struct asio_driver *driver, LONG *mi
      return ASE_OK;
  }
  
-+/* The rates raye-wine's PipeWire setting lets a program pick
-+ * (pipewire.conf.d/50-raye-rates.conf). */
++/* The rates slate-wine's PipeWire setting lets a program pick
++ * (pipewire.conf.d/50-slate-rates.conf). */
 +static const UINT32 graph_rates[] = { 44100, 48000 };
 +
 +static BOOL graph_rate(double rate)
@@ -142,10 +142,10 @@ index 17b9d58..dcb4b8f 100644
      {
          VirtualFree(driver->buffers, 0, MEM_RELEASE);
          driver->buffers = NULL;
-diff --git a/dlls/rayeasio/jack.c b/dlls/rayeasio/jack.c
+diff --git a/dlls/slateasio/jack.c b/dlls/slateasio/jack.c
 index b82e206..deb0521 100644
---- a/dlls/rayeasio/jack.c
-+++ b/dlls/rayeasio/jack.c
+--- a/dlls/slateasio/jack.c
++++ b/dlls/slateasio/jack.c
 @@ -122,6 +122,8 @@ DBUS_FUNCS
  struct asio_client
  {
@@ -321,10 +321,10 @@ index b82e206..deb0521 100644
  };
  
  C_ASSERT(ARRAYSIZE(__wine_unix_call_wow64_funcs) == unix_asio_funcs_count);
-diff --git a/dlls/rayeasio/unixlib.h b/dlls/rayeasio/unixlib.h
+diff --git a/dlls/slateasio/unixlib.h b/dlls/slateasio/unixlib.h
 index 1a8f2cf..136e8bd 100644
---- a/dlls/rayeasio/unixlib.h
-+++ b/dlls/rayeasio/unixlib.h
+--- a/dlls/slateasio/unixlib.h
++++ b/dlls/slateasio/unixlib.h
 @@ -88,6 +88,14 @@ struct asio_cycle_params
      UINT32 xruns;           /* out: cycles missed since start */
  };

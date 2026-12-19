@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
-"""raye-windows-inspect reads a Windows file without running it:
+"""slate-windows-inspect reads a Windows file without running it:
 
     python3 -I -B -m unittest discover -s tests
 
@@ -17,10 +17,10 @@ import tempfile
 import unittest
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
-TOOL = ROOT / "release" / "windows" / "raye-windows-inspect"
+TOOL = ROOT / "release" / "windows" / "slate-windows-inspect"
 sys.dont_write_bytecode = True
-loader = importlib.machinery.SourceFileLoader("raye_windows_inspect", str(TOOL))
-spec = importlib.util.spec_from_loader("raye_windows_inspect", loader)
+loader = importlib.machinery.SourceFileLoader("slate_windows_inspect", str(TOOL))
+spec = importlib.util.spec_from_loader("slate_windows_inspect", loader)
 ins = importlib.util.module_from_spec(spec)
 loader.exec_module(ins)
 
@@ -72,7 +72,7 @@ class Inspect(unittest.TestCase):
         a = self.run_on(make_pe(machine=0xAA64))
         self.assertFalse(a["runs"])
         self.assertIn("ARM64", a["why"])
-        self.assertIn("can't run on Raye", ins.sentence(a))
+        self.assertIn("can't run on Slate", ins.sentence(a))
 
     def test_dotnet_and_dll(self):
         self.assertTrue(self.run_on(make_pe(clr=True))["dotnet"])
@@ -123,7 +123,7 @@ class Inspect(unittest.TestCase):
 
     def test_it_is_installed(self):
         rules = (ROOT / "debian" / "rules").read_text()
-        self.assertIn("release/windows/raye-windows-inspect", rules)
+        self.assertIn("release/windows/slate-windows-inspect", rules)
 
 
 if __name__ == "__main__":

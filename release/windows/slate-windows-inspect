@@ -2,8 +2,8 @@
 # SPDX-License-Identifier: GPL-3.0-or-later
 """Says what a Windows program file is before anything runs it.
 
-    raye-windows-inspect FILE        JSON on standard output
-    raye-windows-inspect --text FILE one plain sentence
+    slate-windows-inspect FILE        JSON on standard output
+    slate-windows-inspect --text FILE one plain sentence
 
 Nothing in the file is executed: the headers are read as bytes. What it
 reports, for a .exe:
@@ -13,7 +13,7 @@ reports, for a .exe:
   refused before the download finishes rather than after;
 - whether it is a window program or a console one, and whether it is a
   .NET program;
-- the installer it was made with, when it is one Raye knows (NSIS, Inno
+- the installer it was made with, when it is one Slate knows (NSIS, Inno
   Setup, WiX bundle, InstallShield, 7-Zip archive), and the switches
   that install it without questions. An installer's own processor is not
   that of the program it installs (32-bit NSIS and Inno stubs install
@@ -150,7 +150,7 @@ def sentence(info):
     if info["type"] == "dll":
         return "This is a library (DLL), not a program: it can't be opened on its own."
     if not info["runs"]:
-        return "This program can't run on Raye: %s." % info["why"]
+        return "This program can't run on Slate: %s." % info["why"]
     what = LABELS.get(info["installer"])
     if what:
         # an installer's own processor says little about what it puts on
@@ -174,7 +174,7 @@ def main(argv):
               else "This is not a Windows program (%s)." % e)
         return 1
     except OSError as e:
-        print("raye-windows-inspect: %s" % e, file=sys.stderr)
+        print("slate-windows-inspect: %s" % e, file=sys.stderr)
         return 2
     print(sentence(info) if text else json.dumps(info))
     return 0

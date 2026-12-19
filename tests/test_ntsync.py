@@ -40,13 +40,13 @@ class NtsyncBuild(unittest.TestCase):
         self.assertIn("HAVE_LINUX_NTSYNC_H", before_ifeq)
 
     def test_a_built_package_opens_the_device(self):
-        debs = sorted((ROOT / "out").glob("raye-wine_*_amd64.deb"))
+        debs = sorted((ROOT / "out").glob("slate-wine_*_amd64.deb"))
         if not debs:
-            self.skipTest("no built raye-wine in out/")
+            self.skipTest("no built slate-wine in out/")
         with tempfile.TemporaryDirectory() as tmp:
             subprocess.run(["dpkg-deb", "-x", str(debs[-1]), tmp], check=True)
-            server = pathlib.Path(tmp, "opt/raye-wine/bin/wineserver").read_bytes()
-            ntdll = pathlib.Path(tmp, "opt/raye-wine/lib/wine/x86_64-unix/ntdll.so").read_bytes()
+            server = pathlib.Path(tmp, "opt/slate-wine/bin/wineserver").read_bytes()
+            ntdll = pathlib.Path(tmp, "opt/slate-wine/lib/wine/x86_64-unix/ntdll.so").read_bytes()
         self.assertIn(b"/dev/ntsync", server)
         self.assertIn(b"inproc_wait", ntdll)
 

@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: LGPL-2.1-or-later
-"""Wine's powershell.exe is a stub; Raye's answers the questions it
+"""Wine's powershell.exe is a stub; Slate's answers the questions it
 cannot evaluate with their else branch:
 
     python3 -I -B -m unittest discover -s tests
@@ -51,7 +51,7 @@ int main(int argc, char **argv)
         size_t i, n = strcspn(line, "\n");
         for (i = 0; i < n; i++) w[i] = (unsigned char)line[i];
         w[n] = 0;
-        printf("%%d\n", raye_else_exit_code(w));
+        printf("%%d\n", slate_else_exit_code(w));
     }
     return 0;
 }
@@ -61,7 +61,7 @@ int main(int argc, char **argv)
 def added_function():
     text = PATCH.read_text(encoding="utf-8")
     added = "\n".join(l[1:] for l in text.splitlines() if l.startswith("+") and not l.startswith("+++"))
-    m = re.search(r"/\* raye: begin else-branch \*/(.*)/\* raye: end else-branch \*/", added, re.S)
+    m = re.search(r"/\* slate: begin else-branch \*/(.*)/\* slate: end else-branch \*/", added, re.S)
     return m.group(1) if m else None
 
 

@@ -1,4 +1,4 @@
-Subject: rayeasio: keep the callback thread alive through driver shutdown
+Subject: slateasio: keep the callback thread alive through driver shutdown
 
 The host can stop or release an ASIO driver from its buffer callback. Do not
 join that thread from itself or free the driver while the callback is still
@@ -6,9 +6,9 @@ unwinding. Hold a driver reference for the callback thread, reap completed
 threads before restarting, and make final release stop and wait for a running
 callback.
 ---
-diff --git a/dlls/rayeasio/asio.c b/dlls/rayeasio/asio.c
---- a/dlls/rayeasio/asio.c
-+++ b/dlls/rayeasio/asio.c
+diff --git a/dlls/slateasio/asio.c b/dlls/slateasio/asio.c
+--- a/dlls/slateasio/asio.c
++++ b/dlls/slateasio/asio.c
 @@ -197,6 +197,7 @@
  
      HANDLE thread, thread_ready, thread_go;

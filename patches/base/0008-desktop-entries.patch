@@ -1,7 +1,7 @@
 Subject: winemenubuilder, wine.desktop: menu folder and loader names
 
 The start menu folder made for installed programs is "Windows
-programs" ("Programmes Windows" in French) with the Raye eye, and the
+programs" ("Programmes Windows" in French) with the SlateOS logo, and the
 loader's desktop entry is "Windows program".
 ---
 diff --git a/loader/wine.desktop b/loader/wine.desktop
@@ -42,7 +42,7 @@ index f5a0f53..52e92fc 100644
  Exec=wine start /unix %f
  MimeType=application/x-ms-dos-executable;application/x-msi;application/x-ms-shortcut;application/x-bat;application/x-mswinurl
 -Icon=wine
-+Icon=raye-eye
++Icon=slate-eye
  NoDisplay=true
  StartupNotify=true
 diff --git a/programs/winemenubuilder/winemenubuilder.c b/programs/winemenubuilder/winemenubuilder.c
@@ -57,7 +57,7 @@ index bed26d5..6814a97 100644
 -        fprintf(file, "Icon=wine\n");
 +        fprintf(file, "Name=Windows programs\n");
 +        fprintf(file, "Name[fr]=Programmes Windows\n");
-+        fprintf(file, "Icon=raye-eye\n");
++        fprintf(file, "Icon=slate-eye\n");
      }
      else
      {

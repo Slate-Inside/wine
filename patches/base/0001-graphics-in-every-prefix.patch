@@ -2,7 +2,7 @@ Subject: wine.inf: Direct3D on Vulkan in every prefix
 
 Every new or updated prefix gets DXVK (Direct3D 8 to 11), VKD3D-Proton
 (Direct3D 12), NVAPI and its optical flow part (DLSS frame generation)
-from share/wine/raye, and DLL overrides that use them first. Values a
+from share/wine/slate, and DLL overrides that use them first. Values a
 person changed are kept. NVAPI starts disabled; the launcher turns it on
 for NVIDIA cards.
 ---
@@ -14,9 +14,9 @@ index 9288b58..4632004 100644
  [DefaultInstall.ntamd64]
  Needs=BaseInstall
  WineFakeDlls=FakeDllsWin64
-+CopyFiles=RayeGraphics64
++CopyFiles=SlateGraphics64
  AddReg=\
-+    RayeGraphics,\
++    SlateGraphics,\
      CurrentVersionWow64.ntamd64,\
      VCRuntime.ntamd64,\
      VersionInfo
@@ -24,7 +24,7 @@ index 9288b58..4632004 100644
  
  [Wow64Install.ntx86]
  Needs=BaseWow64Install
-+CopyFiles=RayeGraphics32
++CopyFiles=SlateGraphics32
  AddReg=\
      CurrentVersionWow64.ntx86,\
      VCRuntime.ntamd64,\
@@ -33,10 +33,10 @@ index 9288b58..4632004 100644
  windows.ui.xaml.winmd
  
 +; Direct3D 8 to 11 (DXVK) and 12 (VKD3D-Proton) on Vulkan, and NVAPI, in
-+; every prefix. The Raye launcher switches Direct3D back to the builtin
++; every prefix. The Slate launcher switches Direct3D back to the builtin
 +; DLLs when the computer has no usable Vulkan, and turns NVAPI on for
 +; NVIDIA cards. NOCLOBBER keeps what a person set by hand.
-+[RayeGraphics64]
++[SlateGraphics64]
 +d3d8.dll
 +d3d9.dll
 +d3d10core.dll
@@ -47,7 +47,7 @@ index 9288b58..4632004 100644
 +nvapi64.dll
 +nvofapi64.dll
 +
-+[RayeGraphics32]
++[SlateGraphics32]
 +d3d8.dll
 +d3d9.dll
 +d3d10core.dll
@@ -57,7 +57,7 @@ index 9288b58..4632004 100644
 +d3d12core.dll
 +nvapi.dll
 +
-+[RayeGraphics]
++[SlateGraphics]
 +HKCU,Software\Wine\DllOverrides,"d3d8",2,"native,builtin"
 +HKCU,Software\Wine\DllOverrides,"d3d9",2,"native,builtin"
 +HKCU,Software\Wine\DllOverrides,"d3d10core",2,"native,builtin"
@@ -71,15 +71,15 @@ index 9288b58..4632004 100644
 +
  [WineSourceDirs]
  NlsFiles  = nls
-+RayeGraphics64 = raye\x86_64-windows
-+RayeGraphics32 = raye\i386-windows
++SlateGraphics64 = slate\x86_64-windows
++SlateGraphics32 = slate\i386-windows
  SortFiles = nls
  WinmdFiles = winmd,include
  
  [DestinationDirs]
  ColorFiles = 23
-+RayeGraphics64 = 11
-+RayeGraphics32 = 11
++SlateGraphics64 = 11
++SlateGraphics32 = 11
  EtcFiles  = 12,etc
  InfFiles  = 17
  NlsFiles  = 11

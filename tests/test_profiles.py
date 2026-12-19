@@ -3,7 +3,7 @@
 
     python3 -I -B -m unittest discover -s tests
 
-raye-run-windows reads a profile with sed, one line at a time:
+slate-run-windows reads a profile with sed, one line at a time:
 
     sed -n 's/^match="\\(.*\\)"$/\\1/p'
 
@@ -21,7 +21,7 @@ Two silent-failure shapes get their own test:
   order, so two profiles that can match one name are a coin toss decided
   by glob order -- and glob order depends on the locale's collation.
 
-And one packaging shape: a profile of the same name in raye-base is not a
+And one packaging shape: a profile of the same name in slate-base is not a
 second profile, it is the same one, and which copy wins depends on which
 package was unpacked last.
 """
@@ -38,10 +38,10 @@ PROFILES = WINDOWS / "profiles"
 TITLES = WINDOWS / "titles"
 REPLACES = WINDOWS / "REPLACES"
 # Where the rest of the layer keeps its own profiles. Read, never written.
-RAYE_BASE = pathlib.Path("/srv/raye/iso/packages/raye-base/release/windows/profiles")
+SLATE_BASE = pathlib.Path("/srv/slate/iso/packages/slate-base/release/windows/profiles")
 sys.dont_write_bytecode = True
 
-# The keys raye-run-windows looks for. Anything else in a profile is
+# The keys slate-run-windows looks for. Anything else in a profile is
 # ignored by today's runner -- which is fine for title=, deliberately,
 # but a typo in one of these is invisible.
 KEYS = ("name", "match", "verbs", "env", "native", "title", "opens", "files", "game", "launcher")
@@ -101,7 +101,7 @@ class Matching(unittest.TestCase):
         return out
 
     def test_no_pattern_has_a_capital_in_it(self):
-        # raye-run-windows does `tr 'A-Z' 'a-z'` on the file name first, so
+        # slate-run-windows does `tr 'A-Z' 'a-z'` on the file name first, so
         # a capital here is a pattern that can never match anything.
         for name, pattern in self.all_patterns():
             self.assertEqual(pattern, pattern.lower(),
@@ -130,7 +130,7 @@ class Matching(unittest.TestCase):
         # the other, and getting it backwards either refuses a program that
         # works or offers one that cannot.
         import importlib.machinery, importlib.util
-        reader = WINDOWS / "raye-windows-titles"
+        reader = WINDOWS / "slate-windows-titles"
         loader = importlib.machinery.SourceFileLoader("rwt", str(reader))
         spec = importlib.util.spec_from_loader(loader.name, loader)
         mod = importlib.util.module_from_spec(spec)
@@ -157,7 +157,7 @@ class LinkedToAnAnswer(unittest.TestCase):
                           (path.name, tid))
 
 
-class SharedWithRayeBase(unittest.TestCase):
+class SharedWithSlateBase(unittest.TestCase):
     """A file name that exists in both trees is one profile, not two."""
 
     def declared(self):
@@ -172,22 +172,22 @@ class SharedWithRayeBase(unittest.TestCase):
         return out
 
     def test_an_overlap_is_declared_in_replaces_with_a_reason(self):
-        if not RAYE_BASE.is_dir():
-            self.skipTest("raye-base is not beside this tree: %s" % RAYE_BASE)
-        theirs = {p.name for p in RAYE_BASE.glob("*.profile")}
+        if not SLATE_BASE.is_dir():
+            self.skipTest("slate-base is not beside this tree: %s" % SLATE_BASE)
+        theirs = {p.name for p in SLATE_BASE.glob("*.profile")}
         declared = self.declared()
         for path in profiles():
             key = "profiles/" + path.name
             if path.name in theirs:
                 self.assertIn(key, declared,
-                              "%s also exists in raye-base and is not in "
+                              "%s also exists in slate-base and is not in "
                               "REPLACES: both go to the same folder, and which "
                               "one wins depends on unpack order" % path.name)
                 self.assertGreater(len(declared[key]), 20,
                                    "%s: REPLACES says nothing useful" % key)
             else:
                 self.assertNotIn(key, declared,
-                                 "%s is in REPLACES but raye-base has no such "
+                                 "%s is in REPLACES but slate-base has no such "
                                  "file: the note is stale" % key)
 
     def test_no_declaration_points_at_a_file_we_do_not_ship(self):
@@ -202,11 +202,11 @@ if __name__ == "__main__":
 
 class Opens(unittest.TestCase):
     """opens= and files= hand files and links to a program: every file type
-    it names has to exist (raye-base's raye-windows.xml), and every
+    it names has to exist (slate-base's slate-windows.xml), and every
     extension in files= has to be one of those types, or Files never
     offers it."""
 
-    MIME = RAYE_BASE.parent / "raye-windows.xml"
+    MIME = SLATE_BASE.parent / "slate-windows.xml"
 
     def globs(self):
         import xml.etree.ElementTree as ET
@@ -218,14 +218,14 @@ class Opens(unittest.TestCase):
 
     def test_types_and_extensions_agree(self):
         if not self.MIME.is_file():
-            self.skipTest("raye-base is not checked out next to this tree")
+            self.skipTest("slate-base is not checked out next to this tree")
         globs = self.globs()
         for path in profiles():
             opens = [t for t in value(path, "opens").split(";") if t]
             files = value(path, "files").split()
             types = [t for t in opens if not t.startswith("x-scheme-handler/")]
             for t in types:
-                self.assertIn(t, globs, "%s: %s is not in raye-windows.xml" % (path.name, t))
+                self.assertIn(t, globs, "%s: %s is not in slate-windows.xml" % (path.name, t))
             known = set().union(*(globs[t] for t in types)) if types else set()
             for ext in files:
                 self.assertIn("*." + ext, known, "%s: .%s is in no type of opens=" % (path.name, ext))

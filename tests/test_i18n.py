@@ -89,7 +89,7 @@ for the wrong thing gets switched off:
     translation of itself is circular.
   * .c and .h additions. The release keeps its user text in resources,
     and the C strings these patches add are registry keys
-    (L"Buffer size" in dlls/rayeasio/asio.c), PulseAudio property names,
+    (L"Buffer size" in dlls/slateasio/asio.c), PulseAudio property names,
     GUIDs and trace lines. The two that ARE user text already carry both
     languages in the C itself: dlls/winepulse.drv/pulse.c asks
     locale_is_french() and returns "Sortie par défaut" or "Default
@@ -220,7 +220,7 @@ NOT_TEXT = [
     re.compile(r"^\s*$"),
     re.compile(r"^[^A-Za-z]*$"),            # digits, punctuation, %u, %s
     re.compile(r"^MS Shell Dlg"),           # the dialog font of every .rc
-    re.compile(r"^[A-Za-z_][\w.]*\\\\"),    # Software\\Raye\\ASIO
+    re.compile(r"^[A-Za-z_][\w.]*\\\\"),    # Software\\Slate\\ASIO
     re.compile(r"^[a-z][a-z0-9.]*\.[a-z][a-z0-9.]*$"),   # stream.capture.sink
 ]
 
@@ -364,7 +364,7 @@ class Guards(unittest.TestCase):
             f"file was emptied or renamed, and the French check would pass on "
             f"an empty list")
         # A floor on the TOTAL hides a file going empty: 00-upstream has
-        # 249 of the 255, so emptying 50-raye -- the six titles a person
+        # 249 of the 255, so emptying 50-slate -- the six titles a person
         # verified by hand, the ones that override the generated answer
         # -- left the total at 249 and this guard green. Measured while
         # proving it could go red, 2026-11-06. So every file is counted

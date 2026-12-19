@@ -1,7 +1,7 @@
 Subject: shell32, user32, explorer: Windows programs in About boxes and the shell
 
 The About box, the Run dialog, the shutdown question, the virtual
-desktop title and the system menu name Windows programs or Raye. The
+desktop title and the system menu name Windows programs or Slate. The
 license text is the standard LGPL notice for a library.
 ---
 diff --git a/dlls/shell32/shell32.rc b/dlls/shell32/shell32.rc
@@ -61,7 +61,7 @@ index 6738ba8..3265942 100644
   LTEXT "", IDC_ABOUT_STATIC_TEXT2, 42, 22, 180, 10
   LTEXT "Running on %s", IDC_ABOUT_STATIC_TEXT3, 42, 34, 180, 10
 - LTEXT "Wine was brought to you by:", IDC_ABOUT_WINE_TEXT, 8, 54, 214, 10
-+ LTEXT "Windows programs in Raye exist thanks to:", IDC_ABOUT_WINE_TEXT, 8, 54, 214, 10
++ LTEXT "Windows programs in Slate exist thanks to:", IDC_ABOUT_WINE_TEXT, 8, 54, 214, 10
  }
  
  SHELL_RUN_DLG DIALOG 0, 0, 235, 83
@@ -70,7 +70,7 @@ index 6738ba8..3265942 100644
  {
   ICON "", IDC_RUNDLG_ICON, 7, 11, 18, 20, WS_VISIBLE
 - LTEXT "Type the name of a program, folder, document, or Internet resource, and Wine will open it for you.", IDC_RUNDLG_DESCRIPTION, 45, 8, 194, 28
-+ LTEXT "Type the name of a program, folder, document, or Internet resource, and Raye will open it for you.", IDC_RUNDLG_DESCRIPTION, 45, 8, 194, 28
++ LTEXT "Type the name of a program, folder, document, or Internet resource, and Slate will open it for you.", IDC_RUNDLG_DESCRIPTION, 45, 8, 194, 28
   LTEXT "&Open:", IDC_RUNDLG_LABEL, 7, 39, 35, 10
   CONTROL "", IDC_RUNDLG_EDITPATH, "COMBOBOX", WS_TABSTOP | WS_GROUP | WS_VSCROLL | WS_VISIBLE | CBS_DISABLENOSCROLL | CBS_AUTOHSCROLL | CBS_DROPDOWN, 45, 37, 185, 100
   DEFPUSHBUTTON "OK", IDOK, 72, 63, 50, 14, WS_TABSTOP
@@ -142,7 +142,7 @@ index 33a0d0c..65359b7 100644
  
      LoadStringW(NULL, IDS_EXIT_PROMPT, prompt, ARRAY_SIZE(prompt));
 -    ret = MessageBoxW(hwnd, prompt, L"Wine", MB_YESNO|MB_ICONQUESTION|MB_SYSTEMMODAL);
-+    ret = MessageBoxW(hwnd, prompt, L"Raye", MB_YESNO|MB_ICONQUESTION|MB_SYSTEMMODAL);
++    ret = MessageBoxW(hwnd, prompt, L"Slate", MB_YESNO|MB_ICONQUESTION|MB_SYSTEMMODAL);
      if (ret == IDYES)
          ExitWindows(0, 0);
  }

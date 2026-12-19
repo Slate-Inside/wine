@@ -26,7 +26,7 @@ index a7a310c..645aed5 100644
  FONT 8, "MS Shell Dlg"
  BEGIN
 -  LTEXT "Wine can automatically select the certificate store, or you can specify a location for the certificates.",
-+  LTEXT "Raye can automatically select the certificate store, or you can specify a location for the certificates.",
++  LTEXT "Slate can automatically select the certificate store, or you can specify a location for the certificates.",
      -1, 21,1,220,25
    AUTORADIOBUTTON "&Automatically select certificate store",
      IDC_IMPORT_AUTO_STORE, 31,28,220,12, BS_AUTORADIOBUTTON|WS_TABSTOP

@@ -1,5 +1,5 @@
 /*
- * Direct3D 11 test: a coloured triangle on Raye violet, redrawn every
+ * Direct3D 11 test: a coloured triangle on Slate grey, redrawn every
  * frame. The title says which adapter draws it, so a screenshot shows
  * whether Direct3D went through Vulkan (the GPU's name) or not.
  * Closes by itself after a few seconds when started with a number of

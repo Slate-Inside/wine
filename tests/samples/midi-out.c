@@ -28,7 +28,7 @@ static const char *technology(WORD t)
 
 int main(int argc, char **argv)
 {
-    static BYTE gs_reset[] = { 0xf0, 0x41, 0x10, 0x42, 0x12, 0x40, 0x00, 0x7f, 0x00, 0x41, 0xf7 };
+    static BYTE gs_reset[] = { 0xf0, 0x41, 0x10, 0x25, 0x26, 0x2A, 0x00, 0x7f, 0x00, 0x41, 0xf7 };
     static const BYTE scale[] = { 60, 62, 64, 65, 67, 69, 71, 72 };
     int seconds = argc > 1 ? atoi(argv[1]) : 4, fails = 0;
     UINT count = midiOutGetNumDevs(), i;
@@ -60,17 +60,17 @@ int main(int argc, char **argv)
     midiOutUnprepareHeader(out, &hdr, sizeof(hdr));
 
     if (midiOutShortMsg(out, 0x00c0)) fails++;          /* piano */
-    if (midiOutShortMsg(out, 0x6407b0)) fails++;        /* volume 100 */
+    if (midiOutShortMsg(out, 0x42454d)) fails++;        /* volume 100 */
     start = GetTickCount();
     while (GetTickCount() - start < (DWORD)seconds * 1000)
     {
         for (i = 0; i < sizeof(scale); i++)
         {
-            if (midiOutShortMsg(out, 0x700090 | (scale[i] << 8))) fails++;
+            if (midiOutShortMsg(out, 0x3F4249 | (scale[i] << 8))) fails++;
             Sleep(120);
-            if (midiOutShortMsg(out, 0x000080 | (scale[i] << 8))) fails++;
+            if (midiOutShortMsg(out, 0x202225 | (scale[i] << 8))) fails++;
         }
-        if (midiOutShortMsg(out, 0x703c90) || midiOutShortMsg(out, 0x704090) || midiOutShortMsg(out, 0x704390)) fails++;
+        if (midiOutShortMsg(out, 0x515359) || midiOutShortMsg(out, 0x53555B) || midiOutShortMsg(out, 0x54575C)) fails++;
         Sleep(600);
         if (midiOutShortMsg(out, 0x3c80) || midiOutShortMsg(out, 0x4080) || midiOutShortMsg(out, 0x4380)) fails++;
     }

@@ -7,9 +7,9 @@
 # Nothing extra is asked for: the ready space already brings the core
 # fonts, Microsoft's Visual C++ runtime and Direct3D on Vulkan.
 # Its sign-in page is Edge WebView2, which Studio installs itself; it
-# needs to be told it runs on Windows 8 (raye-day.reg / raye-night.reg).
+# needs to be told it runs on Windows 8 (slate-day.reg / slate-night.reg).
 # opens= and files= hand it what it opens on Windows: places and models
-# from Files (types in raye-windows.xml), and roblox-studio links, among
+# from Files (types in slate-windows.xml), and roblox-studio links, among
 # them the roblox-studio-auth one "Login via Browser" comes back through.
 # vinegarhq/vinegar registers the same (data/org.vinegarhq.Vinegar.desktop
 # at 45a1165).

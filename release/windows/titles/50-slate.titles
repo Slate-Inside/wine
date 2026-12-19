@@ -1,28 +1,28 @@
-# What Raye knows about each Windows game and program, read before a
+# What Slate knows about each Windows game and program, read before a
 # download starts so nobody waits forty gigabytes to be told no.
 #
 # Dropped in, never baked in: the Store and the games space read every
 # *.titles file of
 #
-#   /usr/share/raye/windows-titles      shipped with the package
-#   /var/lib/raye/windows-titles        dropped in later, no image rebuild
+#   /usr/share/slate/windows-titles      shipped with the package
+#   /var/lib/slate/windows-titles        dropped in later, no image rebuild
 #
 # in that order, file name order inside each, and the LAST file that
 # names a title wins. So, lowest answer first:
 #
 #   00-upstream.titles   generated from a community list, 249 titles,
 #                        nothing but what publishers did
-#   50-raye.titles       this file: what Raye verified itself, and it
+#   50-slate.titles       this file: what Slate verified itself, and it
 #                        overrides the generated answer
 #   /var/lib/.../*       anything dropped in later overrides both, which
 #                        is how a title changes without an image rebuild
 #
 # The numbers are the whole mechanism: a hand-verified answer must never
-# be buried by a regenerated list. raye-windows-titles is the reader.
+# be buried by a regenerated list. slate-windows-titles is the reader.
 #
 # Two columns that must never be confused:
 #
-#   state      what RAYE has verified, on a real machine, with a date.
+#   state      what SLATE has verified, on a real machine, with a date.
 #              works         played here, start to finish
 #              offline-only  the solo or training side plays here, the
 #                            online side does not
@@ -62,7 +62,7 @@ size_mb   = 3100
 profile   = roblox-studio
 why_en    = Installs and opens its sign-in page; it needs a Roblox account, with no offline mode. Signing in has not worked here yet.
 why_fr    = S'installe et ouvre sa page de connexion ; il faut un compte Roblox, sans mode hors ligne. La connexion n'a pas encore marché ici.
-source    = vinegarhq/vinegar runs RobloxStudioBeta.exe through this layer (cmd/vinegar/bootstrapper_run.go, master, read 2026-11-06); measured 2026-11-12 in the test VM (raye-wine 11.21, no graphics card): Studio 0.747.0.7471481 fills a 3.1 GB space, its sign-in page draws but takes no typing and its web view stops after about 65 s
+source    = vinegarhq/vinegar runs RobloxStudioBeta.exe through this layer (cmd/vinegar/bootstrapper_run.go, master, read 2026-11-06); measured 2026-11-12 in the test VM (slate-wine 11.21, no graphics card): Studio 0.747.0.7471481 fills a 3.1 GB space, its sign-in page draws but takes no typing and its web view stops after about 65 s
 
 [roblox]
 name      = Roblox
@@ -82,8 +82,8 @@ upstream  = unknown
 anticheat = easy-anti-cheat
 size_mb   = 23000
 profile   =
-why_en    = Its own store page says online play was switched off here in 2020 and only offline modes remain; a later note says that changed. Nobody has checked on Raye.
-why_fr    = Sa page de vente dit que le jeu en ligne a été coupé ici en 2020 et qu'il ne reste que le hors ligne ; une note plus récente dit le contraire. Personne ne l'a vérifié sur Raye.
+why_en    = Its own store page says online play was switched off here in 2020 and only offline modes remain; a later note says that changed. Nobody has checked on Slate.
+why_fr    = Sa page de vente dit que le jeu en ligne a été coupé ici en 2020 et qu'il ne reste que le hors ligne ; une note plus récente dit le contraire. Personne ne l'a vérifié sur Slate.
 source    = CONFLICT: store.steampowered.com/app/252950 (read 2026-11-06) "This update disabled online functionality ... but offline features including Local Matches, and splitscreen play are still accessible" (2020-03-10) vs areweanticheatyet games.json @ 6c26305 "Supported / EAC added. Steam Deck and Linux are supported" sourced only to an x.com post nobody here could read
 
 [fortnite]
@@ -115,9 +115,9 @@ upstream  = none
 anticheat = none
 size_mb   = 150
 profile   = obs
-why_en    = OBS Studio is made for Raye too, and that is the one to use here; the Windows build is not ready yet.
-why_fr    = OBS Studio existe aussi pour Raye, et c'est celle-là qu'il faut prendre ici ; la version Windows n'est pas encore prête.
-source    = github.com/obsproject/obs-studio release 33.0.1 (2026-10-29) ships OBS-Studio-33.0.1-Windows-x64-Installer.exe; Raye offers the Linux build as com.obsproject.Studio; measured 2026-11-12 in the test VM: the Windows 33.0.1 stops at start on the shipped raye-wine 11.21 (GDI32 D3DKMTSetProcessSchedulingPriorityClass, fixed by patches/base/0013, not packaged), and once past that it opens its own warning window about the layer at every start; the Linux build recorded picture and sound in step
+why_en    = OBS Studio is made for Slate too, and that is the one to use here; the Windows build is not ready yet.
+why_fr    = OBS Studio existe aussi pour Slate, et c'est celle-là qu'il faut prendre ici ; la version Windows n'est pas encore prête.
+source    = github.com/obsproject/obs-studio release 33.0.1 (2026-10-29) ships OBS-Studio-33.0.1-Windows-x64-Installer.exe; Slate offers the Linux build as com.obsproject.Studio; measured 2026-11-12 in the test VM: the Windows 33.0.1 stops at start on the shipped slate-wine 11.21 (GDI32 D3DKMTSetProcessSchedulingPriorityClass, fixed by patches/base/0013, not packaged), and once past that it opens its own warning window about the layer at every start; the Linux build recorded picture and sound in step
 
 [minecraft]
 name      = Minecraft for Windows (launcher and Bedrock Edition)
@@ -128,7 +128,7 @@ size_mb   = 1500
 profile   = minecraft
 why_en    = Its Windows launcher and Bedrock Edition need the Microsoft Store and the Windows Runtime, which this system does not have. Java Edition has a Linux launcher: it is in the Store.
 why_fr    = Son lanceur Windows et l'édition Bedrock exigent le Microsoft Store et le Windows Runtime, absents de ce système. L'édition Java a un lanceur Linux : il est dans le Store.
-source    = measured 2026-11-11, raye-wine 11.21: MinecraftInstaller.exe from minecraft.net quits with "Could not load file or assembly 'Windows.Foundation.UniversalApiContract'" and no window; minecraft.net/download (read 2026-11-11) offers Linux only the Java launcher (Debian, Arch, other distributions) and installs the Windows one through the Microsoft Store
+source    = measured 2026-11-11, slate-wine 11.21: MinecraftInstaller.exe from minecraft.net quits with "Could not load file or assembly 'Windows.Foundation.UniversalApiContract'" and no window; minecraft.net/download (read 2026-11-11) offers Linux only the Java launcher (Debian, Arch, other distributions) and installs the Windows one through the Microsoft Store
 
 [winrar]
 name      = WinRAR
@@ -137,7 +137,7 @@ upstream  = none
 anticheat = none
 size_mb   = 10
 profile   =
-tested_on = the test VM, Raye 0.3 with raye-wine 11.21 and raye-base built from iso main (c575148, not published yet), no graphics card (software rendering)
+tested_on = the test VM, Slate 0.3 with slate-wine 11.21 and slate-base built from iso main (c575148, not published yet), no graphics card (software rendering)
 tested_at = 2026-11-12
 why_en    = Installs, extracts archives and uninstalls here.
 why_fr    = S'installe, extrait les archives et se désinstalle ici.
@@ -150,9 +150,9 @@ upstream  = none
 anticheat = none
 size_mb   = 190
 profile   =
-why_en    = Installs, plays sound and uninstalls here, but no video has been tried yet; VLC for Raye, in the Store, is the one to use.
-why_fr    = S'installe, joue le son et se désinstalle ici, mais aucune vidéo n'a encore été essayée ; VLC pour Raye, dans le Store, est celle à prendre.
-source    = measured 2026-11-11 in the test VM (raye-wine 11.21, no graphics card): vlc-3.0.24-win64.exe by double-click ("Windows" chosen), Start entries, an .oga played as a PipeWire stream, uninstalled by raye-windows uninstall (rc 0); a video player that has played no video is not marked works
+why_en    = Installs, plays sound and uninstalls here, but no video has been tried yet; VLC for Slate, in the Store, is the one to use.
+why_fr    = S'installe, joue le son et se désinstalle ici, mais aucune vidéo n'a encore été essayée ; VLC pour Slate, dans le Store, est celle à prendre.
+source    = measured 2026-11-11 in the test VM (slate-wine 11.21, no graphics card): vlc-3.0.24-win64.exe by double-click ("Windows" chosen), Start entries, an .oga played as a PipeWire stream, uninstalled by slate-windows uninstall (rc 0); a video player that has played no video is not marked works
 
 [fl-studio]
 name      = FL Studio
@@ -161,11 +161,11 @@ upstream  = none
 anticheat = none
 size_mb   = 3100
 profile   =
-tested_on = a Raye 2.5 Dev virtual machine (raye-base 1.0.35, raye-theme 1.0.22, raye-wine 11.22-1~raye6), two screens, no graphics card, PipeWire on an emulated sound card
+tested_on = a Slate 2.5 Dev virtual machine (slate-base 1.0.35, slate-theme 1.0.22, slate-wine 11.22-1~slate6), two screens, no graphics card, PipeWire on an emulated sound card
 tested_at = 2026-12-17
-why_en    = Installs from the Store; its windows, VST2/VST3/CLAP plugins, FL Studio ASIO and Raye ASIO work. Not yet confirmed on a real PC with a graphics card.
-why_fr    = S'installe depuis le Store ; fenêtres, extensions VST2/VST3/CLAP, FL Studio ASIO et Raye ASIO marchent. Pas encore confirmé sur un vrai PC avec carte graphique.
-source    = measured 2026-12-17 on VM 173 (report flstudio-tiktok-25): FL Studio 26.2.2 from the Store; maximize/restore/drag/snap/minimize/two screens pass; plugins installed into its space by the profile (OB-Xd, Dexed, Odin2, Surge XT installers, TAL MSI, bare .dll/.vst3/.clap, a .reg) all verified by its plugin scan; TAL-NoiseMaker (VST2) and Dexed (VST3) draw and play; the OB-Xd editor froze FL on this GPU-less VM; Raye ASIO at 44.1 and 48 kHz with raye6; earlier: measured 2026-11-19 in the agents' chroot: flstudio_win64_26.1.7.5654.exe (sha256 as pinned) /S in 242 s (exit 199, 3 GB in place), FL64 opens; with PipeWire + WirePlumber running, Options > Audio shows "FL Studio ASIO: Open at 44100Hz", no error box (the "GetDefaultAudioEndpoint failed" box only comes with no sound server at all); the "What's new" demo says "1 plugin(s) could not be opened" and its list draws no name; Raye ASIO on a graph allowing only 48 kHz refused 44.1 kHz, with Raye's 50-raye-rates.conf the choice could not be repeated (no window manager to reach the settings again); earlier: Sytrus plays, Surge XT loads (2026-11-12)
+why_en    = Installs from the Store; its windows, VST2/VST3/CLAP plugins, FL Studio ASIO and Slate ASIO work. Not yet confirmed on a real PC with a graphics card.
+why_fr    = S'installe depuis le Store ; fenêtres, extensions VST2/VST3/CLAP, FL Studio ASIO et Slate ASIO marchent. Pas encore confirmé sur un vrai PC avec carte graphique.
+source    = measured 2026-12-17 on VM 173 (report flstudio-tiktok-25): FL Studio 26.2.2 from the Store; maximize/restore/drag/snap/minimize/two screens pass; plugins installed into its space by the profile (OB-Xd, Dexed, Odin2, Surge XT installers, TAL MSI, bare .dll/.vst3/.clap, a .reg) all verified by its plugin scan; TAL-NoiseMaker (VST2) and Dexed (VST3) draw and play; the OB-Xd editor froze FL on this GPU-less VM; Slate ASIO at 44.1 and 48 kHz with slate6; earlier: measured 2026-11-19 in the agents' chroot: flstudio_win64_26.1.7.5654.exe (sha256 as pinned) /S in 242 s (exit 199, 3 GB in place), FL64 opens; with PipeWire + WirePlumber running, Options > Audio shows "FL Studio ASIO: Open at 44100Hz", no error box (the "GetDefaultAudioEndpoint failed" box only comes with no sound server at all); the "What's new" demo says "1 plugin(s) could not be opened" and its list draws no name; Slate ASIO on a graph allowing only 48 kHz refused 44.1 kHz, with Slate's 50-slate-rates.conf the choice could not be repeated (no window manager to reach the settings again); earlier: Sytrus plays, Surge XT loads (2026-11-12)
 
 [affinity]
 name      = Affinity
@@ -174,7 +174,7 @@ upstream  = none
 anticheat = none
 size_mb   = 2700
 profile   = affinity
-tested_on = the agents' build machine: raye-wine 11.21-1~raye5, its standard space with the affinity profile (.NET 4.8, Windows 11), on a virtual screen with no graphics card
+tested_on = the agents' build machine: slate-wine 11.21-1~slate5, its standard space with the affinity profile (.NET 4.8, Windows 11), on a virtual screen with no graphics card
 tested_at = 2026-11-19
 why_en    = Installs through its own window, opens and draws documents here; signing in to Canva does not work yet, so its Canva features are missing.
 why_fr    = S'installe par sa propre fenêtre, s'ouvre et dessine des documents ici ; la connexion à Canva ne marche pas encore, donc ses fonctions Canva manquent.
@@ -200,7 +200,7 @@ size_mb   = 1900
 profile   = rekordbox
 why_en    = Installs and opens to its sign-in here; your library, track analysis and sound have not been checked yet.
 why_fr    = S'installe et s'ouvre sur sa connexion ici ; la bibliothèque, l'analyse des morceaux et le son n'ont pas encore été vérifiés.
-source    = measured 2026-11-19 in the agents' chroot (raye-wine 11.21-1~raye5, Xvfb, no GPU, no sound server): cdn.rekordbox.com Install_rekordbox_x64_7_2_20.zip (sha256 as winget AlphaTheta.rekordbox 7.2.20.0354), its setup with /S /Lang=ENGLISH installs in 94 s (1.3 GB), rekordbox.exe opens its AlphaTheta sign-in in 4 s, a wrong password gets "incorrect" back from AlphaTheta with and without base/0020 (ntdll rebuilt from the raye5 tree); no account here, so nothing past sign-in was tried; erhan.es says it stalls at registration unless the version exports are hidden
+source    = measured 2026-11-19 in the agents' chroot (slate-wine 11.21-1~slate5, Xvfb, no GPU, no sound server): cdn.rekordbox.com Install_rekordbox_x64_7_2_20.zip (sha256 as winget AlphaTheta.rekordbox 7.2.20.0354), its setup with /S /Lang=ENGLISH installs in 94 s (1.3 GB), rekordbox.exe opens its AlphaTheta sign-in in 4 s, a wrong password gets "incorrect" back from AlphaTheta with and without base/0020 (ntdll rebuilt from the slate5 tree); no account here, so nothing past sign-in was tried; erhan.es says it stalls at registration unless the version exports are hidden
 
 [faststone]
 name      = FastStone Image Viewer
@@ -209,7 +209,7 @@ upstream  = none
 anticheat = none
 size_mb   = 35
 profile   = faststone
-tested_on = the agents' build machine: raye-wine 11.21-1~raye5 and its standard space, on a virtual screen with no graphics card, sound to a null device
+tested_on = the agents' build machine: slate-wine 11.21-1~slate5 and its standard space, on a virtual screen with no graphics card, sound to a null device
 tested_at = 2026-11-19
 why_en    = Installs quietly, opens and shows your pictures here.
 why_fr    = S'installe sans fenêtre, s'ouvre et affiche vos images ici.
@@ -222,7 +222,7 @@ upstream  = none
 anticheat = none
 size_mb   = 30
 profile   = mp3tag
-tested_on = the agents' build machine: raye-wine 11.21-1~raye5 and its standard space, on a virtual screen with no graphics card, sound to a null device
+tested_on = the agents' build machine: slate-wine 11.21-1~slate5 and its standard space, on a virtual screen with no graphics card, sound to a null device
 tested_at = 2026-11-19
 why_en    = Installs quietly, opens a music folder and reads its tags here.
 why_fr    = S'installe sans fenêtre, ouvre un dossier de musique et lit ses étiquettes ici.
@@ -235,7 +235,7 @@ upstream  = none
 anticheat = none
 size_mb   = 75
 profile   = winmerge
-tested_on = the agents' build machine: raye-wine 11.21-1~raye5 and its standard space, on a virtual screen with no graphics card, sound to a null device
+tested_on = the agents' build machine: slate-wine 11.21-1~slate5 and its standard space, on a virtual screen with no graphics card, sound to a null device
 tested_at = 2026-11-19
 why_en    = Installs quietly and compares two files side by side here.
 why_fr    = S'installe sans fenêtre et compare deux fichiers côte à côte ici.
@@ -248,7 +248,7 @@ upstream  = none
 anticheat = none
 size_mb   = 30
 profile   = sumatrapdf
-tested_on = the agents' build machine: raye-wine 11.21-1~raye5 and its standard space, on a virtual screen with no graphics card, sound to a null device
+tested_on = the agents' build machine: slate-wine 11.21-1~slate5 and its standard space, on a virtual screen with no graphics card, sound to a null device
 tested_at = 2026-11-19
 why_en    = Installs quietly for you and opens PDF files here.
 why_fr    = S'installe sans fenêtre pour vous et ouvre les PDF ici.
@@ -261,7 +261,7 @@ upstream  = none
 anticheat = none
 size_mb   = 25
 profile   = digital-editions
-tested_on = the agents' build machine: raye-wine 11.21-1~raye5 and its standard space, on a virtual screen with no graphics card, sound to a null device
+tested_on = the agents' build machine: slate-wine 11.21-1~slate5 and its standard space, on a virtual screen with no graphics card, sound to a null device
 tested_at = 2026-11-19
 why_en    = Installs quietly and opens EPUB books here; authorizing it with an Adobe ID has not been tried.
 why_fr    = S'installe sans fenêtre et ouvre les livres EPUB ici ; l'autorisation avec un identifiant Adobe n'a pas été essayée.
@@ -274,7 +274,7 @@ upstream  = none
 anticheat = none
 size_mb   = 80
 profile   = aimp
-tested_on = the agents' build machine: raye-wine 11.21-1~raye5 and its standard space, on a virtual screen with no graphics card, sound to a null device
+tested_on = the agents' build machine: slate-wine 11.21-1~slate5 and its standard space, on a virtual screen with no graphics card, sound to a null device
 tested_at = 2026-11-19
 why_en    = Installs quietly, opens and plays music here.
 why_fr    = S'installe sans fenêtre, s'ouvre et lit la musique ici.
@@ -287,7 +287,7 @@ upstream  = none
 anticheat = none
 size_mb   = 3
 profile   = windirstat
-tested_on = the agents' build machine: raye-wine 11.21-1~raye5 and its standard space, on a virtual screen with no graphics card, sound to a null device
+tested_on = the agents' build machine: slate-wine 11.21-1~slate5 and its standard space, on a virtual screen with no graphics card, sound to a null device
 tested_at = 2026-11-19
 why_en    = Installs quietly, scans the disk and draws its map here.
 why_fr    = S'installe sans fenêtre, analyse le disque et dessine sa carte ici.
@@ -300,7 +300,7 @@ upstream  = none
 anticheat = none
 size_mb   = 22
 profile   = total-commander
-tested_on = the agents' build machine: raye-wine 11.21-1~raye5 and its standard space, on a virtual screen with no graphics card, sound to a null device
+tested_on = the agents' build machine: slate-wine 11.21-1~slate5 and its standard space, on a virtual screen with no graphics card, sound to a null device
 tested_at = 2026-11-19
 why_en    = Installs quietly and opens with both panes listing your files here.
 why_fr    = S'installe sans fenêtre et s'ouvre avec ses deux volets qui listent vos fichiers ici.
@@ -313,7 +313,7 @@ upstream  = none
 anticheat = none
 size_mb   = 25
 profile   = foobar2000
-tested_on = the agents' build machine: raye-wine 11.21-1~raye5 and its standard space, on a virtual screen with no graphics card, sound to a null device
+tested_on = the agents' build machine: slate-wine 11.21-1~slate5 and its standard space, on a virtual screen with no graphics card, sound to a null device
 tested_at = 2026-11-19
 why_en    = Installs quietly, opens and plays music here.
 why_fr    = S'installe sans fenêtre, s'ouvre et lit la musique ici.
@@ -326,7 +326,7 @@ upstream  = none
 anticheat = none
 size_mb   = 45
 profile   = winamp
-tested_on = the agents' build machine: raye-wine 11.21-1~raye5 and its standard space, on a virtual screen with no graphics card, sound to a null device
+tested_on = the agents' build machine: slate-wine 11.21-1~slate5 and its standard space, on a virtual screen with no graphics card, sound to a null device
 tested_at = 2026-11-19
 why_en    = Installs quietly, opens and plays music here.
 why_fr    = S'installe sans fenêtre, s'ouvre et lit la musique ici.
@@ -339,7 +339,7 @@ upstream  = none
 anticheat = none
 size_mb   = 90
 profile   = heidisql
-tested_on = the agents' build machine: raye-wine 11.21-1~raye5 and its standard space, on a virtual screen with no graphics card, sound to a null device
+tested_on = the agents' build machine: slate-wine 11.21-1~slate5 and its standard space, on a virtual screen with no graphics card, sound to a null device
 tested_at = 2026-11-19
 why_en    = Installs quietly and opens a database here (checked with an SQLite file).
 why_fr    = S'installe sans fenêtre et ouvre une base de données ici (vérifié avec un fichier SQLite).
@@ -352,7 +352,7 @@ upstream  = none
 anticheat = none
 size_mb   = 515
 profile   = sharex
-tested_on = the agents' build machine: raye-wine 11.21-1~raye5 and its standard space, on a virtual screen with no graphics card, sound to a null device
+tested_on = the agents' build machine: slate-wine 11.21-1~slate5 and its standard space, on a virtual screen with no graphics card, sound to a null device
 tested_at = 2026-11-19
 why_en    = Installs quietly and takes screenshots here; on Wayland it sees only the windows of Windows programs.
 why_fr    = S'installe sans fenêtre et fait des captures d'écran ici ; sous Wayland il ne voit que les fenêtres des programmes Windows.
@@ -365,7 +365,7 @@ upstream  = none
 anticheat = none
 size_mb   = 435
 profile   = itunes
-tested_on = the agents' build machine: raye-wine 11.21-1~raye5 and its standard space, on a virtual screen with no graphics card, sound to a null device
+tested_on = the agents' build machine: slate-wine 11.21-1~slate5 and its standard space, on a virtual screen with no graphics card, sound to a null device
 tested_at = 2026-11-19
 why_en    = Plays and organizes your music here; iPhone sync and backups can't work, they need Apple's USB driver.
 why_fr    = Lit et range votre musique ici ; la synchronisation et les sauvegardes d'iPhone ne marchent pas, elles demandent le pilote USB d'Apple.

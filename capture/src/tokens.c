@@ -24,11 +24,11 @@ char *rcap_tokens_path( void )
 
     if (state && state[0] == '/')
     {
-        if (asprintf( &path, "%s/raye/capture/restore-tokens", state ) < 0) return NULL;
+        if (asprintf( &path, "%s/slate/capture/restore-tokens", state ) < 0) return NULL;
     }
     else if (home)
     {
-        if (asprintf( &path, "%s/.local/state/raye/capture/restore-tokens", home ) < 0) return NULL;
+        if (asprintf( &path, "%s/.local/state/slate/capture/restore-tokens", home ) < 0) return NULL;
     }
     else return NULL;
     return path;

@@ -4,10 +4,10 @@
     python3 -I -B -m unittest discover -s tests
 
 When a Windows program crashes, the dialog says why it can happen and
-links to the page of the Raye website that lists what the layer does not
+links to the page of the Slate website that lists what the layer does not
 provide yet and what to try. The English dialog links to the English
 page, the French one to the French page, and neither sends the user to
-a site that is not Raye's.
+a site that is not Slate's.
 """
 import pathlib
 import re
@@ -20,8 +20,8 @@ PATCH = ROOT / "patches" / "base" / "0003-crash-dialog.patch"
 NAMES = ROOT / "tools" / "names-fr.tsv"
 FRENCH_PATCH = ROOT / "patches" / "base" / "0009-french-names.patch"
 
-EN_HELP = "https://rayelinux.com/en/windows-programs/#missing"
-FR_HELP = "https://rayelinux.com/programmes-windows/#missing"
+EN_HELP = "https://slateos.invalid/en/windows-programs/#missing"
+FR_HELP = "https://slateos.invalid/programmes-windows/#missing"
 
 
 def added_rc_lines():
@@ -48,10 +48,10 @@ class CrashDialogHelp(unittest.TestCase):
         text = "\n".join(added_rc_lines())
         self.assertIn('<a href=\\"%s\\">' % EN_HELP, text)
 
-    def test_no_link_leaves_raye(self):
+    def test_no_link_leaves_slate(self):
         for line in added_rc_lines():
             for url in re.findall(r'href=\\"([^"\\]+)', line):
-                self.assertTrue(url.startswith("https://rayelinux.com/"), url)
+                self.assertTrue(url.startswith("https://slateos.invalid/"), url)
 
     def test_the_french_dialog_links_to_the_french_page(self):
         row = crash_row()

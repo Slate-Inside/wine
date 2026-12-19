@@ -80,7 +80,7 @@ static int call_request( struct rcap_session *s, const char *method, GVariant *a
                                          NULL, G_DBUS_CALL_FLAGS_NONE, -1, NULL, &error );
     if (!reply)
     {
-        fprintf( stderr, "raye-capture: %s failed: %s\n", method, error->message );
+        fprintf( stderr, "slate-capture: %s failed: %s\n", method, error->message );
         g_error_free( error );
         g_dbus_connection_signal_unsubscribe( s->bus, sub );
         g_free( path );
@@ -125,7 +125,7 @@ static guint32 cursor_modes( struct rcap_session *s )
  */
 static void register_app( struct rcap_session *s )
 {
-    const char *id = getenv( "RAYE_WINDOWS_APP_ID" );
+    const char *id = getenv( "SLATE_WINDOWS_APP_ID" );
     GVariant *reply;
 
     if (!id || !g_application_id_is_valid( id )) return;
@@ -182,7 +182,7 @@ int rcap_portal_start( struct rcap_session *s, int *pw_fd )
     g_free( address );
     if (!s->bus)
     {
-        fprintf( stderr, "raye-capture: no session bus: %s\n", error->message );
+        fprintf( stderr, "slate-capture: no session bus: %s\n", error->message );
         g_error_free( error );
         free( tokens );
         return -ENOENT;
@@ -248,7 +248,7 @@ int rcap_portal_start( struct rcap_session *s, int *pw_fd )
                                                            NULL, &fds, NULL, &error );
     if (!reply)
     {
-        fprintf( stderr, "raye-capture: OpenPipeWireRemote failed: %s\n", error->message );
+        fprintf( stderr, "slate-capture: OpenPipeWireRemote failed: %s\n", error->message );
         g_error_free( error );
         ret = -EPIPE;
         goto done;

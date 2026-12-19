@@ -6,8 +6,8 @@ session holds nothing else. The source is now a bitmap filled from the
 portal streams, once the user has shared the screens. Reads smaller than
 a quarter of a screen never open the picker, and neither does a read the
 user did not ask for: the picker comes after a click, a key or a
-hotkey of the program, or when it keeps reading like a recorder (libraye-capture's
-rcap_gdi_read_asks decides). RAYE_SCREEN_CAPTURE_GDI=0 turns it off.
+hotkey of the program, or when it keeps reading like a recorder (libslate-capture's
+rcap_gdi_read_asks decides). SLATE_SCREEN_CAPTURE_GDI=0 turns it off.
 ---
 diff --git a/dlls/win32u/Makefile.in b/dlls/win32u/Makefile.in
 index 454fb25..72c3265 100644
@@ -98,7 +98,7 @@ index 0000000..682731a
 + * GDI reads of the screen (BitBlt from GetDC(0) and friends), answered with
 + * what the desktop really shows, through the system share picker.
 + *
-+ * Copyright 2026 Raye Linux
++ * Copyright 2026 SlateOS
 + *
 + *
 + * This library is free software; you can redistribute it and/or
@@ -135,7 +135,7 @@ index 0000000..682731a
 +
 +WINE_DEFAULT_DEBUG_CHANNEL(bitblt);
 +
-+/* from raye-capture.h */
++/* from slate-capture.h */
 +struct rcap_rect { int x, y, width, height; };
 +struct rcap_frame_info
 +{
@@ -173,10 +173,10 @@ index 0000000..682731a
 +
 +static void load_library(void)
 +{
-+    const char *env = getenv( "RAYE_SCREEN_CAPTURE_GDI" );
++    const char *env = getenv( "SLATE_SCREEN_CAPTURE_GDI" );
 +
 +    if (env && env[0] == '0') return;
-+    if (!(library = dlopen( "libraye-capture.so.1", RTLD_NOW ))) return;
++    if (!(library = dlopen( "libslate-capture.so.1", RTLD_NOW ))) return;
 +    if (!(p_open = dlsym( library, "rcap_session_open" )) ||
 +        !(p_unref = dlsym( library, "rcap_session_unref" )) ||
 +        !(p_state = dlsym( library, "rcap_session_state" )) ||

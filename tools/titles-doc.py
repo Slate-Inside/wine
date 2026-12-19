@@ -4,7 +4,7 @@
 
     tools/titles-doc.py games.json
 
-Read from the titles files through raye-windows-titles, so the doc says
+Read from the titles files through slate-windows-titles, so the doc says
 what the Store says. games.json (the same Are We Anti-Cheat Yet? list
 00-upstream.titles was made from) only adds each game's Steam number.
 """
@@ -22,9 +22,9 @@ AWACY = "areweanticheatyet.com games.json @ 6c26305efc3dccdbf84ebf55a2d6118c2778
 
 
 def load_titles():
-    os.environ["RAYE_WINDOWS_TITLES_PATH"] = os.path.join(WINDOWS, "titles")
-    path = os.path.join(WINDOWS, "raye-windows-titles")
-    loader = importlib.machinery.SourceFileLoader("raye_windows_titles", path)
+    os.environ["SLATE_WINDOWS_TITLES_PATH"] = os.path.join(WINDOWS, "titles")
+    path = os.path.join(WINDOWS, "slate-windows-titles")
+    loader = importlib.machinery.SourceFileLoader("slate_windows_titles", path)
     mod = importlib.util.module_from_spec(importlib.util.spec_from_loader(loader.name, loader))
     loader.exec_module(mod)
     return mod.load()
@@ -60,7 +60,7 @@ def main():
         out.append("| %s | %s | %s |" % (t["name"], t["why_fr"], t.get("source", "")))
 
     out += ["\n### Anti-triche activé pour Linux par l'éditeur, vendus sur Steam (%d)\n" % len(on_steam),
-            "Chemin : Steam pour Raye (Store) puis Proton. Aucun n'a encore été joué sur Raye.\n",
+            "Chemin : Steam pour Slate (Store) puis Proton. Aucun n'a encore été joué sur Slate.\n",
             "| Titre | Anti-triche | Steam |", "|---|---|---|"]
     for t in on_steam:
         app = steam[t["id"]]

@@ -3,12 +3,12 @@
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
 
-#ifndef RAYE_CAPTURE_PRIVATE_H
-#define RAYE_CAPTURE_PRIVATE_H
+#ifndef SLATE_CAPTURE_PRIVATE_H
+#define SLATE_CAPTURE_PRIVATE_H
 
 #include <stddef.h>
 #include <stdint.h>
-#include "raye-capture.h"
+#include "slate-capture.h"
 
 /* match.c: which shared stream shows which screen */
 void rcap_match_monitors( const struct rcap_rect *streams, int stream_count,

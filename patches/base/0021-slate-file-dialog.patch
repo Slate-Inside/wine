@@ -1,12 +1,12 @@
-Subject: comdlg32: Raye's file dialog for Open, Save and folders
+Subject: comdlg32: Slate's file dialog for Open, Save and folders
 
 A program asking for a file or a folder gets the desktop's own dialog,
-shown by raye-file-dialog, in place of the one the layer draws:
+shown by slate-file-dialog, in place of the one the layer draws:
 GetOpenFileName, GetSaveFileName (both kinds) and IFileDialog. The
 program keeps repainting while it is up, and the person's folders come
 back through the space's links (C:\users\<name>\Documents\...). A dialog
 with the program's own template or extra choices keeps the usual one,
-and so does everything when the helper is missing or RAYE_FILE_DIALOG=off.
+and so does everything when the helper is missing or SLATE_FILE_DIALOG=off.
 ---
 diff --git a/dlls/comdlg32/Makefile.in b/dlls/comdlg32/Makefile.in
 index 4de12ae..93c3a69 100644
@@ -28,7 +28,7 @@ index 79c951d..046e6d8 100644
  extern BOOL GetFileName31A( OPENFILENAMEA *lpofn, UINT dlgType );
  extern BOOL GetFileName31W( OPENFILENAMEW *lpofn, UINT dlgType );
  
-+/* Raye's file dialog (nativedlg.c) */
++/* Slate's file dialog (nativedlg.c) */
 +struct native_dialog
 +{
 +    enum { NATIVE_OPEN, NATIVE_OPEN_MULTIPLE, NATIVE_SAVE, NATIVE_FOLDER } mode;
@@ -56,7 +56,7 @@ index 286b9f4..d110e3f 100644
   *
   * Call GetFileName95 with this structure and clean the memory.
   */
-+/* Raye's file dialog in place of this one; -1 when it is not shown */
++/* Slate's file dialog in place of this one; -1 when it is not shown */
 +static int native_ofn(FileOpenDlgInfos *info, UINT dlg_type)
 +{
 +    OPENFILENAMEW *ofn = info->ofnInfos;
@@ -269,7 +269,7 @@ index d8c64a2..ebcb0c7 100644
 +    return path;
 +}
 +
-+/* Raye's file dialog in place of this one; E_NOTIMPL when it is not shown */
++/* Slate's file dialog in place of this one; E_NOTIMPL when it is not shown */
 +static HRESULT native_show(FileDialogImpl *This, HWND owner)
 +{
 +    struct native_dialog req = { 0 };
@@ -403,9 +403,9 @@ index 0000000..c67c156
 +++ b/dlls/comdlg32/nativedlg.c
 @@ -0,0 +1,335 @@
 +/*
-+ * Raye's file dialog for Windows programs
++ * Slate's file dialog for Windows programs
 + *
-+ * Copyright 2026 Raye Linux
++ * Copyright 2026 SlateOS
 + *
 + * This library is free software; you can redistribute it and/or
 + * modify it under the terms of the GNU Lesser General Public
@@ -423,11 +423,11 @@ index 0000000..c67c156
 + */
 +
 +/*
-+ * The Open, Save and folder dialogs are handed to raye-file-dialog, which
++ * The Open, Save and folder dialogs are handed to slate-file-dialog, which
 + * shows the desktop's own dialog. The program's window stays disabled and
 + * keeps repainting while it is up, as with any modal dialog. When the
 + * helper is missing or cannot show anything, the caller draws the usual
-+ * dialog. RAYE_FILE_DIALOG=off turns this off, any other value names the
++ * dialog. SLATE_FILE_DIALOG=off turns this off, any other value names the
 + * helper.
 + */
 +
@@ -451,7 +451,7 @@ index 0000000..c67c156
 +
 +WINE_DEFAULT_DEBUG_CHANNEL(commdlg);
 +
-+#define HELPER "/opt/raye-wine/bin/raye-file-dialog"
++#define HELPER "/opt/slate-wine/bin/slate-file-dialog"
 +
 +struct args
 +{
@@ -510,7 +510,7 @@ index 0000000..c67c156
 +BOOL native_file_dialog_enabled(void)
 +{
 +    WCHAR value[8];
-+    DWORD len = GetEnvironmentVariableW(L"RAYE_FILE_DIALOG", value, ARRAY_SIZE(value));
++    DWORD len = GetEnvironmentVariableW(L"SLATE_FILE_DIALOG", value, ARRAY_SIZE(value));
 +    if (len && len < ARRAY_SIZE(value) && (!wcsicmp(value, L"off") || !wcscmp(value, L"0")))
 +        return FALSE;
 +    return TRUE;
@@ -519,7 +519,7 @@ index 0000000..c67c156
 +static char *helper_path(void)
 +{
 +    WCHAR value[MAX_PATH];
-+    DWORD len = GetEnvironmentVariableW(L"RAYE_FILE_DIALOG", value, ARRAY_SIZE(value));
++    DWORD len = GetEnvironmentVariableW(L"SLATE_FILE_DIALOG", value, ARRAY_SIZE(value));
 +    if (len && len < ARRAY_SIZE(value) && value[0] == '/') return to_utf8(value);
 +    return strdup(HELPER);
 +}

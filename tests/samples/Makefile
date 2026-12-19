@@ -1,4 +1,4 @@
-# Small Windows programs used to check raye-wine by hand or in the test VM.
+# Small Windows programs used to check slate-wine by hand or in the test VM.
 #   make            build the .exe files (needs the mingw-w64 compilers)
 CC = x86_64-w64-mingw32-gcc
 CC32 = i686-w64-mingw32-gcc

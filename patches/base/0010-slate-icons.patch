@@ -1,8 +1,8 @@
-Subject: winecfg, user32: the Raye eye instead of the old logo
+Subject: winecfg, user32: the SlateOS logo instead of the old logo
 
 The settings icon, the picture on their About page and the default
-icon for windows that have none (IDI_WINLOGO) show the Raye eye. The
-pictures are the theme's raye-eye PNGs (16, 32, 48 and 256 px).
+icon for windows that have none (IDI_WINLOGO) show the SlateOS logo. The
+pictures are the theme's slate-eye PNGs (16, 32, 48 and 256 px).
 ---
 diff --git a/dlls/user32/resources/oic_winlogo.ico b/dlls/user32/resources/oic_winlogo.ico
 index ea183d07bf69e7b4cac5298de0e29b90e1e46abb..56a1971fb807a288a6a76391f80cf5cbcad8ec55 100644
