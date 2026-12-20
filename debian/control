@@ -1,7 +1,7 @@
 Source: slate-wine
 Section: otherosfs
 Priority: optional
-Maintainer: SlateOS Team <bonjour@slateos.invalid>
+Maintainer: SlateOS Team <bonjour@slateinside.com>
 Build-Depends: debhelper-compat (= 13),
                gcc-mingw-w64-i686, gcc-mingw-w64-x86-64,
                g++-mingw-w64-i686, g++-mingw-w64-x86-64,

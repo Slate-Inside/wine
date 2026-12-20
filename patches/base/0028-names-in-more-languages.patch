@@ -503,12 +503,12 @@ diff --git a/po/es.po b/po/es.po
 -"de Aplicaciones</a> consejos sobre cómo ejecutar esta aplicación."
 +"This can be caused by a problem in the program, or by a part of Windows that "
 +"Slate does not provide yet. <a href=\""
-+"https://slateos.invalid/en/windows-programs/#missing\">See what you can "
++"https://slateinside.com/en/windows-programs/#missing\">See what you can "
 +"try</a>."
 +msgstr ""
 +"Puede deberse a un problema del programa o a una parte de Windows que Slate "
 +"todavía no proporciona. <a href=\""
-+"https://slateos.invalid/en/windows-programs/#missing\">Mira qué puedes "
++"https://slateinside.com/en/windows-programs/#missing\">Mira qué puedes "
 +"probar</a>."
  
  #: programs/winedbg/winedbg.rc:63
@@ -1127,12 +1127,12 @@ diff --git a/po/de.po b/po/de.po
 -"Tipps zum Ausführen der Anwendung einholen."
 +"This can be caused by a problem in the program, or by a part of Windows that "
 +"Slate does not provide yet. <a href=\""
-+"https://slateos.invalid/en/windows-programs/#missing\">See what you can "
++"https://slateinside.com/en/windows-programs/#missing\">See what you can "
 +"try</a>."
 +msgstr ""
 +"Ursache kann ein Problem im Programm sein oder ein Teil von Windows, den "
 +"Slate noch nicht bereitstellt. <a href=\""
-+"https://slateos.invalid/en/windows-programs/#missing\">Lösungsvorschläge "
++"https://slateinside.com/en/windows-programs/#missing\">Lösungsvorschläge "
 +"anzeigen</a>."
  
  #: programs/winedbg/winedbg.rc:63
@@ -1750,12 +1750,12 @@ diff --git a/po/pt_BR.po b/po/pt_BR.po
 -"</a> para dicas de como rodar este aplicativo."
 +"This can be caused by a problem in the program, or by a part of Windows that "
 +"Slate does not provide yet. <a href=\""
-+"https://slateos.invalid/en/windows-programs/#missing\">See what you can "
++"https://slateinside.com/en/windows-programs/#missing\">See what you can "
 +"try</a>."
 +msgstr ""
 +"Isso pode ser causado por um problema no programa ou por uma parte do "
 +"Windows que o Slate ainda não oferece. <a href=\""
-+"https://slateos.invalid/en/windows-programs/#missing\">Veja o que você pode "
++"https://slateinside.com/en/windows-programs/#missing\">Veja o que você pode "
 +"tentar</a>."
  
  #: programs/winedbg/winedbg.rc:63
@@ -2385,12 +2385,12 @@ diff --git a/po/it.po b/po/it.po
 -"applicazione."
 +"This can be caused by a problem in the program, or by a part of Windows that "
 +"Slate does not provide yet. <a href=\""
-+"https://slateos.invalid/en/windows-programs/#missing\">See what you can "
++"https://slateinside.com/en/windows-programs/#missing\">See what you can "
 +"try</a>."
 +msgstr ""
 +"Può essere causato da un problema del programma o da una parte di Windows "
 +"che Slate non fornisce ancora. <a href=\""
-+"https://slateos.invalid/en/windows-programs/#missing\">Scopri cosa puoi "
++"https://slateinside.com/en/windows-programs/#missing\">Scopri cosa puoi "
 +"provare</a>."
  
  #: programs/winedbg/winedbg.rc:63

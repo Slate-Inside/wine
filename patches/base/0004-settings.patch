@@ -1,7 +1,7 @@
 Subject: winecfg: Windows programs settings
 
 Titles, the About page and a few labels name the settings "Windows
-programs". The About page links to slateos.invalid and draws its title in
+programs". The About page links to slateinside.com and draws its title in
 Slate grey.
 ---
 diff --git a/programs/winecfg/about.c b/programs/winecfg/about.c
@@ -52,7 +52,7 @@ index c18ae02..65b458b 100644
 -    CONTROL         "#msgctxt#do not translate#<a href=\"https://www.winehq.org\">https://www.winehq.org</a>",IDC_ABT_WEB_LINK,"SysLink", LWS_TRANSPARENT, 105,53,106,8
 +    LTEXT           "Windows programs",IDC_ABT_TITLE_TEXT,105,22,150,20
 +    LTEXT           "",IDC_ABT_PANEL_TEXT,105,43,140,8
-+    CONTROL         "#msgctxt#do not translate#<a href=\"https://slateos.invalid\">slateos.invalid</a>",IDC_ABT_WEB_LINK,"SysLink", LWS_TRANSPARENT, 105,53,106,8
++    CONTROL         "#msgctxt#do not translate#<a href=\"https://slateinside.com\">slateinside.com</a>",IDC_ABT_WEB_LINK,"SysLink", LWS_TRANSPARENT, 105,53,106,8
      LTEXT           "This program is free software; you can redistribute it and/or modify it under the terms of the GNU Lesser General Public License as published by the Free Software Foundation; either version 2.1 of the License, or (at your option) any later version.",
                      IDC_ABT_LICENSE_TEXT,105,64,145,66
      GROUPBOX        "Windows registration information", IDC_STATIC, 15, 155, 230, 55

@@ -52,7 +52,7 @@ index 6f2f7d1..b9dc9d0 100644
 -    CONTROL         "This can be caused by a problem in the program or a deficiency in Wine. \
 -                    You may want to check the <a href=\"https://appdb.winehq.org\">Application Database</a> \
 -                    for tips about running this application.",
-+    CONTROL         "This can be caused by a problem in the program, or by a part of Windows that Slate does not provide yet. <a href=\"https://slateos.invalid/en/windows-programs/#missing\">See what you can try</a>.",
++    CONTROL         "This can be caused by a problem in the program, or by a part of Windows that Slate does not provide yet. <a href=\"https://slateinside.com/en/windows-programs/#missing\">See what you can try</a>.",
                      IDC_STATIC_TXT2,"SysLink",0,27,60,224,100
      DEFPUSHBUTTON   "Close", IDOK, 205, 151, 60, 16, WS_TABSTOP
      PUSHBUTTON      "Show &Details", ID_DETAILS, 140, 151, 60, 16, WS_TABSTOP

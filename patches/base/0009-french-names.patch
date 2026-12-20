@@ -632,7 +632,7 @@ diff --git a/po/fr.po b/po/fr.po
 -"may want to check the <a href=\"https://appdb.winehq.org\">Application "
 -"Database</a> for tips about running this application."
 +"This can be caused by a problem in the program, or by a part of Windows that "
-+"Slate does not provide yet. <a href=\"https://slateos.invalid/en/windows-"
++"Slate does not provide yet. <a href=\"https://slateinside.com/en/windows-"
 +"programs/#missing\">See what you can try</a>."
  msgstr ""
 -"Cela peut être causé par une erreur dans le programme ou un défaut dans "
@@ -640,7 +640,7 @@ diff --git a/po/fr.po b/po/fr.po
 -"données d'applications</a> pour obtenir des conseils sur la façon d'exécuter "
 -"cette application."
 +"Cela peut venir d'un problème dans le programme, ou d'une partie de Windows "
-+"que Slate ne fournit pas encore. <a href=\"https://slateos.invalid/programmes-"
++"que Slate ne fournit pas encore. <a href=\"https://slateinside.com/programmes-"
 +"windows/#missing\">Voir ce que vous pouvez essayer</a>."
  
  #: programs/winedbg/winedbg.rc:63

@@ -20,8 +20,8 @@ PATCH = ROOT / "patches" / "base" / "0003-crash-dialog.patch"
 NAMES = ROOT / "tools" / "names-fr.tsv"
 FRENCH_PATCH = ROOT / "patches" / "base" / "0009-french-names.patch"
 
-EN_HELP = "https://slateos.invalid/en/windows-programs/#missing"
-FR_HELP = "https://slateos.invalid/programmes-windows/#missing"
+EN_HELP = "https://slateinside.com/en/windows-programs/#missing"
+FR_HELP = "https://slateinside.com/programmes-windows/#missing"
 
 
 def added_rc_lines():
@@ -51,7 +51,7 @@ class CrashDialogHelp(unittest.TestCase):
     def test_no_link_leaves_slate(self):
         for line in added_rc_lines():
             for url in re.findall(r'href=\\"([^"\\]+)', line):
-                self.assertTrue(url.startswith("https://slateos.invalid/"), url)
+                self.assertTrue(url.startswith("https://slateinside.com/"), url)
 
     def test_the_french_dialog_links_to_the_french_page(self):
         row = crash_row()
